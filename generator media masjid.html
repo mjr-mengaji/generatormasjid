@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Generator Media MJR — Masjid Jabal Rahmah</title>
+  <style>
+    :root {
+      --g: #175b43;
+      --g2: #247354;
+      --ink: #1d2924;
+      --muted: #65736c;
+      --line: #dce5df;
+      --bg: #f3f6f4;
+      --white: #ffffff;
+      --soft: #eaf2ed;
+      --danger: #a33b36;
+      --accent-bg: #f0fdfa;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    header.app-header {
+      background: linear-gradient(120deg, #123f30, #267354);
+      color: #fff;
+      padding: 20px 16px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .wrap { max-width: 1200px; margin: auto; padding: 0 16px; }
+    header.app-header h1 { font-size: 22px; margin: 0 0 4px; }
+    header.app-header p { margin: 0 0 16px; color: #e0eee6; font-size: 14px; }
+
+    /* NAV TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 0;
+      background: rgba(255,255,255,0.14);
+      color: #eef6f1;
+      padding: 11px 16px;
+      border-radius: 10px 10px 0 0;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.24); }
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--g);
+    }
+
+    main { padding: 22px 0 46px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(23, 60, 42, 0.04);
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 14px;
+      color: var(--g);
+      border-bottom: 2px solid var(--soft);
+      padding-bottom: 8px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin: 0 0 5px;
+      color: #2f3e37;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #cbd8d0;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    input:disabled { background: #f1f4f2; color: var(--muted); }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--g2);
+      box-shadow: 0 0 0 3px rgba(36, 115, 84, 0.14);
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .field { margin-bottom: 12px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.92; }
+    .primary { background: var(--g); color: #fff; }
+    .secondary { background: var(--soft); color: var(--g); }
+    .danger { background: #faeceb; color: var(--danger); }
+    .ghost { background: #f1f4f2; color: #34443b; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 9px; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+
+    /* TAB 1 & TAB 2: DAY CHIPS */
+    .days { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .day {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .day.active { background: var(--g); color: #fff; border-color: var(--g); }
+
+    .session-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .session-chip {
+      border: 1px solid #b6ddd3;
+      background: #fff;
+      color: var(--g);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .session-chip.active {
+      background: var(--g2);
+      color: #fff;
+      border-color: var(--g2);
+    }
+
+    .session, .card-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px;
+      margin: 10px 0;
+      background: #fbfdfb;
+    }
+    .session-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .checks { display: flex; gap: 14px; flex-wrap: wrap; margin: 12px 0; }
+    .checks label { display: flex; align-items: center; gap: 6px; font-weight: 500; margin: 0; font-size: 13px; }
+    .checks input { width: auto; }
+    .preview-sticky { position: sticky; top: 14px; }
+    .output-box {
+      white-space: pre-wrap;
+      background: #f8faf8;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px;
+      min-height: 280px;
+      font: 13.5px/1.6 Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .code-area {
+      width: 100%;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      font: 12px/1.5 Consolas, Monaco, "Courier New", monospace;
+      resize: vertical;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    /* TAB 2: LIVE */
+    .preset-box {
+      background: var(--accent-bg);
+      border: 1px solid #99f6e4;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .preset-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .output-group { margin-bottom: 16px; }
+    .output-group:last-child { margin-bottom: 0; }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .output-header span { font-size: 13.5px; font-weight: 700; }
+    .output-area {
+      width: 100%;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    details {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+    summary { font-size: 13px; font-weight: 700; cursor: pointer; color: var(--g); }
+    .sub-heading {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--g2);
+      font-weight: 800;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    /* TAB 3: INFAQ */
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 9px; }
+    .summary2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
+    .stat { background: #f5f8f6; border: 1px solid var(--line); border-radius: 11px; padding: 11px; }
+    .stat span { display: block; color: var(--muted); font-size: 12px; }
+    .stat strong { display: block; font-size: 16px; margin-top: 2px; overflow-wrap: anywhere; }
+    .donation {
+      display: grid;
+      grid-template-columns: 74px 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      border: 1px solid var(--line);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 8px 0;
+    }
+    .donation .field { margin: 0; }
+    .donation input { padding: 8px; }
+    .warning {
+      background: #fff7e7;
+      border: 1px solid #f1d8a7;
+      color: #704d12;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+    .info-box {
+      background: var(--accent-bg);
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+    }
+    @media (max-width: 540px) {
+      .grid2, .grid3, .summary, .summary2 { grid-template-columns: 1fr; }
+      .donation { grid-template-columns: 70px 1fr; }
+      .donation .amount { grid-column: 2; }
+      .donation .remove { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap">
+    <h1>Pusat Generator Media MJR</h1>
+    <p>Masjid Jabal Rahmah — Bengkong Nusantara, Batam (4 Alat dalam 1 Halaman)</p>
+    <div class="tabs">
+      <button class="tab-btn" data-tab="tab-flyer">📢 Caption Flyer Kajian</button>
+      <button class="tab-btn" data-tab="tab-live">🔴 Deskripsi Live & Link Sebar</button>
+      <button class="tab-btn" data-tab="tab-infaq">💝 Update Infaq Karpet</button>
+      <button class="tab-btn active" data-tab="tab-web">🌐 Update Website MJR</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== TAB 1: CAPTION FLYER KAJIAN ==================== -->
+  <section id="tab-flyer" class="tab-pane">
+    <div class="layout">
+      <div class="panel">
+        <h2>1. Pilih hari kajian</h2>
+        <div class="days" id="flyer-days"></div>
+        <div class="field">
+          <label for="flyer-dayTitle">Judul hari / label jadwal</label>
+          <input id="flyer-dayTitle" placeholder="Contoh: JADWAL KAJIAN HARI SENIN" />
+        </div>
+        <div class="field">
+          <label for="flyer-opening">Kalimat pembuka</label>
+          <textarea id="flyer-opening" placeholder="Contoh: InsyaAllah, akan dilaksanakan kajian rutin..."></textarea>
+        </div>
+        <hr />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <h2 style="margin:0;border:0;padding:0">2. Materi dan pemateri</h2>
+          <button class="secondary" id="flyer-addSession" type="button">+ Tambah kajian</button>
+        </div>
+        <div id="flyer-sessions"></div>
+        <hr />
+        <h2>3. Pengaturan caption</h2>
+        <div class="grid2">
+          <div class="field"><label for="flyer-location">Lokasi</label><input id="flyer-location" /></div>
+          <div class="field"><label for="flyer-audience">Keterangan peserta</label><input id="flyer-audience" /></div>
+        </div>
+        <div class="field"><label for="flyer-invitation">Ajakan / kalimat penutup utama</label><textarea id="flyer-invitation"></textarea></div>
+        <div class="field"><label for="flyer-closing">Penutup tambahan</label><input id="flyer-closing" /></div>
+        <div class="field"><label for="flyer-hashtags">Hashtag</label><input id="flyer-hashtags" /></div>
+        <div class="checks">
+          <label><input type="checkbox" id="flyer-bismillah" /> Tampilkan Bismillah</label>
+          <label><input type="checkbox" id="flyer-showTitle" checked /> Tampilkan judul hari</label>
+          <label><input type="checkbox" id="flyer-showOpening" checked /> Tampilkan pembuka</label>
+          <label><input type="checkbox" id="flyer-showDescription" checked /> Tampilkan deskripsi materi</label>
+          <label><input type="checkbox" id="flyer-showAudience" checked /> Tampilkan keterangan peserta</label>
+          <label><input type="checkbox" id="flyer-showInvitation" checked /> Tampilkan ajakan</label>
+          <label><input type="checkbox" id="flyer-showClosing" checked /> Tampilkan penutup</label>
+          <label><input type="checkbox" id="flyer-showHashtags" checked /> Tampilkan hashtag</label>
+        </div>
+        <div class="actions">
+          <button class="primary" id="flyer-save" type="button">💾 Simpan perubahan</button>
+          <button class="secondary" id="flyer-reset" type="button">↺ Kembalikan data awal</button>
+        </div>
+        <p class="note" id="flyer-status">Perubahan disimpan di browser perangkat ini.</p>
+      </div>
+
+      <div class="panel preview-sticky">
+        <h2>4. Preview caption flyer</h2>
+        <div id="flyer-output" class="output-box" aria-live="polite"></div>
+        <div class="actions">
+          <button class="primary" id="flyer-copy" type="button">Salin caption</button>
+          <button class="secondary" id="flyer-download" type="button">Unduh caption .txt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: DESKRIPSI LIVE & LINK SEBAR ==================== -->
+  <section id="tab-live" class="tab-pane">
+    <div class="layout">
+      <div class="panel">
+        <h2>1. Isi & Edit Data Kajian Live</h2>
+        <div class="preset-box">
+          <div class="preset-head">
+            <label style="margin:0;color:#0f766e;">Pilih Hari Kajian</label>
+            <button class="secondary" type="button" id="live-btnQuickAdd" style="padding:5px 10px;font-size:12px;">➕ Tambah Kajian Baru</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <select id="live-daySelect"></select>
+          </div>
+          <div id="live-sessionWrap">
+            <label style="font-size:12px;color:#0f766e;margin-bottom:4px;">Kajian di hari ini:</label>
+            <div class="session-chips" id="live-sessionChips"></div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="live-labelJudul">Label Hari (untuk pengelompokan)</label>
+            <input type="text" id="live-labelJudul" placeholder="Contoh: Senin malam" />
+          </div>
+          <div class="field">
+            <label for="live-jenisAcara">Header Link Sebar</label>
+            <input type="text" id="live-jenisAcara" value="LIVE KAJIAN RUTIN" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="live-judul">Judul / Kitab Kajian</label>
+          <input type="text" id="live-judul" />
+        </div>
+
+        <div class="field">
+          <label for="live-ustadz">Nama Ustadz / Pemateri</label>
+          <input type="text" id="live-ustadz" />
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="live-hari">Hari / Jadwal</label>
+            <input type="text" id="live-hari" />
+          </div>
+          <div class="field">
+            <label for="live-waktu">Jam / Waktu</label>
+            <input type="text" id="live-waktu" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="live-linkYT">Link YouTube (untuk Link Sebar)</label>
+          <input type="url" id="live-linkYT" placeholder="https://youtube.com/live/..." />
+        </div>
+
+        <div class="field">
+          <label for="live-linkFB">Link Facebook (untuk Link Sebar)</label>
+          <input type="url" id="live-linkFB" placeholder="https://facebook.com/..." />
+        </div>
+
+        <div class="field">
+          <label for="live-hadits">Pengingat / Hadits (Otomatis sesuai kajian)</label>
+          <textarea id="live-hadits" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="live-doa">Doa Penutup (Otomatis sesuai kajian)</label>
+          <textarea id="live-doa" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="live-hashtags">Hashtags</label>
+          <input type="text" id="live-hashtags" />
+        </div>
+
+        <details>
+          <summary>Pengaturan Tambahan (Lokasi, Sosmed & Donasi)</summary>
+          <div style="margin-top: 12px;">
+            <div class="field"><label for="live-lokasi">Lokasi</label><textarea id="live-lokasi" rows="2"></textarea></div>
+            <div class="field"><label for="live-sosmed">Sosial Media (di Caption)</label><textarea id="live-sosmed" rows="3"></textarea></div>
+            <div class="field"><label for="live-donasi">Info Donasi (di Caption)</label><textarea id="live-donasi" rows="2"></textarea></div>
+            <button class="primary" type="button" id="live-btnSaveSettings">Simpan Pengaturan Tambahan</button>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="primary" type="button" id="live-btnSave">💾 Simpan Perubahan</button>
+          <button class="secondary" type="button" id="live-btnAddNew">➕ Simpan sbg Jadwal Baru</button>
+          <button class="ghost" type="button" id="live-btnClearLinks">Kosongkan Link</button>
+          <button class="danger" type="button" id="live-btnDelete">🗑️ Hapus Jadwal</button>
+          <button class="danger" type="button" id="live-btnResetAll">↺ Reset Default</button>
+        </div>
+        <p class="note">*Perubahan disimpan otomatis di localStorage browser.</p>
+      </div>
+
+      <div class="panel preview-sticky">
+        <h2>2. Hasil Siap Salin</h2>
+        <div class="output-group">
+          <div class="output-header">
+            <span>📌 Judul Kajian</span>
+            <button class="primary" type="button" onclick="copyById('live-outJudul', 'Judul kajian disalin!')">Salin Judul</button>
+          </div>
+          <textarea id="live-outJudul" class="output-area" rows="2" readonly></textarea>
+        </div>
+
+        <div class="output-group">
+          <div class="output-header">
+            <span>📝 Caption / Description</span>
+            <button class="primary" type="button" onclick="copyById('live-outCaption', 'Caption disalin!')">Salin Caption</button>
+          </div>
+          <textarea id="live-outCaption" class="output-area" rows="15" readonly></textarea>
+        </div>
+
+        <div class="output-group">
+          <div class="output-header">
+            <span>📢 Link Sebar (WhatsApp / Telegram)</span>
+            <button class="primary" type="button" onclick="copyById('live-outLinkSebar', 'Link sebar disalin!')">Salin Link Sebar</button>
+          </div>
+          <textarea id="live-outLinkSebar" class="output-area" rows="11" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: UPDATE INFAQ KARPET ==================== -->
+  <section id="tab-infaq" class="tab-pane">
+    <div class="layout">
+      <div class="panel">
+        <h2>1. Informasi pengadaan</h2>
+        <div class="field"><label>Judul pengumuman</label><input id="inf-headline" /></div>
+        <div class="field"><label>Nama masjid / panitia</label><input id="inf-org" /></div>
+        <div class="grid2">
+          <div class="field"><label>Harga per meter (Rp)</label><input id="inf-priceM" type="number" min="0" /></div>
+          <div class="field"><label>Jumlah meter kebutuhan</label><input id="inf-meters" type="number" min="0" /></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Target kebutuhan (otomatis)</label><input id="inf-targetView" disabled /></div>
+          <div class="field"><label>Saldo awal terkumpul (Rp)</label><input id="inf-opening" type="number" min="0" /></div>
+        </div>
+        <div class="field"><label>Meter karpet yang sudah dibeli</label><input id="inf-bought" type="number" min="0" /></div>
+        <div class="field"><label>Narasi pembuka</label><textarea id="inf-intro"></textarea></div>
+        <div class="field"><label>Kalimat doa / penutup</label><textarea id="inf-prayer"></textarea></div>
+        <hr />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2 style="margin:0;border:0;padding:0">2. Daftar donasi</h2>
+          <button class="secondary" id="inf-add" type="button">+ Tambah donasi</button>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="field"><label>Nomor awal</label><input id="inf-startNo" type="number" min="0" /></div>
+          <div class="field" style="display:flex;align-items:end">
+            <button class="ghost" id="inf-renum" type="button" style="width:100%">Atur ulang nomor dari nomor awal</button>
+          </div>
+        </div>
+        <div id="inf-donations"></div>
+        <div class="actions"><button class="danger" id="inf-clearDonations" type="button">Hapus semua daftar</button></div>
+        <hr />
+        <h2>3. Informasi penyaluran</h2>
+        <div class="field"><label>Nama bank</label><input id="inf-bank" /></div>
+        <div class="field"><label>Nomor rekening</label><input id="inf-account" /></div>
+        <div class="field"><label>Atas nama rekening</label><input id="inf-accountName" /></div>
+        <div class="grid2">
+          <div class="field"><label>Kontak ikhwan</label><input id="inf-cpBro" /></div>
+          <div class="field"><label>Link WhatsApp ikhwan</label><input id="inf-waBro" /></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Kontak akhwat</label><input id="inf-cpSis" /></div>
+          <div class="field"><label>Link WhatsApp akhwat</label><input id="inf-waSis" /></div>
+        </div>
+        <div class="field"><label>Nama panitia / penanggung jawab</label><input id="inf-committee" /></div>
+        <div class="field"><label>Hashtag (opsional)</label><input id="inf-hashtags" /></div>
+        <div class="actions">
+          <button class="primary" id="inf-save" type="button">💾 Simpan data</button>
+          <button class="secondary" id="inf-reset" type="button">↺ Kembalikan data contoh</button>
+        </div>
+        <p class="note" id="inf-status">Data tersimpan di browser perangkat ini setelah menekan Simpan Data.</p>
+      </div>
+
+      <div class="panel preview-sticky">
+        <h2>4. Ringkasan perolehan</h2>
+        <div class="summary">
+          <div class="stat"><span>Kebutuhan</span><strong id="inf-vTarget">Rp0</strong></div>
+          <div class="stat"><span>Terkumpul</span><strong id="inf-vCollected">Rp0</strong></div>
+          <div class="stat"><span>Kekurangan</span><strong id="inf-vRemaining">Rp0</strong></div>
+        </div>
+        <div class="summary2">
+          <div class="stat"><span>Bisa dibeli</span><strong id="inf-vBuyable">0 meter</strong></div>
+          <div class="stat"><span>Sisa belum cukup 1m</span><strong id="inf-vLeftover">Rp0</strong></div>
+        </div>
+        <div class="stat" style="margin-bottom:14px">
+          <span>Persentase tercapai</span>
+          <strong id="inf-vPercent">0%</strong>
+          <div style="height:8px;background:#e3ebe5;border-radius:99px;margin-top:8px;overflow:hidden">
+            <div id="inf-bar" style="height:100%;width:0%;background:var(--g);border-radius:99px"></div>
+          </div>
+        </div>
+        <div id="inf-warning" class="warning" hidden></div>
+        <h2>Preview pengumuman</h2>
+        <div id="inf-output" class="output-box" aria-live="polite"></div>
+        <div class="actions">
+          <button class="primary" id="inf-copy" type="button">Salin pengumuman</button>
+          <button class="secondary" id="inf-download" type="button">Unduh .txt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: UPDATE WEBSITE MJR ==================== -->
+  <section id="tab-web" class="tab-pane active">
+    <div class="layout">
+      <div class="panel">
+        <h2>1. Edit Konten, Tulisan & Font Website MJR</h2>
+        <div class="info-box">
+          <strong>Cara pakai:</strong> Ubah font, teks, logo, donasi, dokumentasi, atau kajian di bawah, lalu klik <strong>Salin Full index.html</strong> atau <strong>Unduh index.html</strong> di kanan. Langsung ganti seluruh isi file <code>index.html</code> di GitHub/VS Code kamu. Logo tab browser (<em>favicon</em>) otomatis mengikuti kolom <strong>File Logo</strong>.
+        </div>
+
+        <details open>
+          <summary>A. Pilihan Font Website (Google Fonts)</summary>
+          <div style="margin-top:10px">
+            <div class="field">
+              <label>Jenis Font Utama Website</label>
+              <select id="web-font_family">
+                <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern, Bersih — Default)</option>
+                <option value="Inter">Inter (Minimalis, Profesional)</option>
+                <option value="Poppins">Poppins (Bulat, Ramah, Kekinian)</option>
+                <option value="Montserrat">Montserrat (Tegas, Geometris)</option>
+                <option value="DM Sans">DM Sans (Rapi, Ringkas)</option>
+                <option value="Outfit">Outfit (Modern, Elegan)</option>
+                <option value="Lora">Lora (Serif Klasik, Tenang)</option>
+                <option value="Merriweather">Merriweather (Serif Formal, Mudah Dibaca)</option>
+                <option value="Playfair Display">Playfair Display (Serif Mewah)</option>
+                <option value="Amiri">Amiri (Nuansa Islami / Klasik)</option>
+                <option value="Cairo">Cairo (Modern, Tegas, Mendukung Arab)</option>
+              </select>
+            </div>
+            <p class="note" style="margin-top:0">Font yang dipilih akan otomatis dimuat dari Google Fonts dan diterapkan ke seluruh halaman website.</p>
+          </div>
+        </details>
+
+        <details open>
+          <summary>B. Semua Tulisan & Label Website</summary>
+          <div style="margin-top:10px">
+            <div class="sub-heading">Menu Navigasi Atas</div>
+            <div class="grid3">
+              <div class="field"><label>Menu 1</label><input data-wtxt="nav_beranda"></div>
+              <div class="field"><label>Menu 2</label><input data-wtxt="nav_jadwal"></div>
+              <div class="field"><label>Menu 3</label><input data-wtxt="nav_kajian"></div>
+              <div class="field"><label>Menu 4</label><input data-wtxt="nav_donasi"></div>
+              <div class="field"><label>Menu 5</label><input data-wtxt="nav_dok"></div>
+              <div class="field"><label>Menu 6</label><input data-wtxt="nav_kontak"></div>
+            </div>
+            <div class="field"><label>Tombol CTA Header (Kanan Atas)</label><input data-wtxt="nav_cta"></div>
+
+            <div class="sub-heading">Bagian Hero (Banner Utama)</div>
+            <div class="field"><label>Salam / Badge Atas Hero</label><input data-wtxt="hero_badge"></div>
+            <div class="grid3">
+              <div class="field"><label>Judul Utama (Awal)</label><input data-wtxt="hero_title_1"></div>
+              <div class="field"><label>Judul (Warna Hijau)</label><input data-wtxt="hero_title_accent"></div>
+              <div class="field"><label>Judul (Akhir)</label><input data-wtxt="hero_title_2"></div>
+            </div>
+            <div class="field"><label>Deskripsi Hero</label><textarea data-wtxt="hero_desc" rows="2"></textarea></div>
+            <div class="grid2">
+              <div class="field"><label>Tombol Hero 1 (Putih)</label><input data-wtxt="hero_btn_1"></div>
+              <div class="field"><label>Tombol Hero 2 (Hijau)</label><input data-wtxt="hero_btn_2"></div>
+            </div>
+
+            <div class="sub-heading">Bagian Jadwal Sholat</div>
+            <div class="grid2">
+              <div class="field"><label>Judul Bagian</label><input data-wtxt="sholat_title"></div>
+              <div class="field"><label>Label Sholat Berikutnya</label><input data-wtxt="sholat_next_label"></div>
+            </div>
+
+            <div class="sub-heading">Bagian Agenda Kajian</div>
+            <div class="grid2">
+              <div class="field"><label>Badge Kajian</label><input data-wtxt="kajian_badge"></div>
+              <div class="field"><label>Judul Bagian Kajian</label><input data-wtxt="kajian_title"></div>
+            </div>
+            <div class="field"><label>Subjudul Kajian</label><textarea data-wtxt="kajian_desc" rows="2"></textarea></div>
+            <div class="grid2">
+              <div class="field"><label>Teks Tombol Kartu Kajian</label><input data-wtxt="kajian_btn"></div>
+              <div class="field"><label>Teks Kosong (Jika tidak ada)</label><input data-wtxt="kajian_empty"></div>
+            </div>
+
+            <div class="sub-heading">Bagian Infaq & QRIS Utama</div>
+            <div class="grid2">
+              <div class="field"><label>Badge Infaq</label><input data-wtxt="infaq_badge"></div>
+              <div class="field"><label>Judul Infaq</label><input data-wtxt="infaq_title"></div>
+            </div>
+            <div class="field"><label>Deskripsi Infaq</label><textarea data-wtxt="infaq_desc" rows="2"></textarea></div>
+            <div class="grid3">
+              <div class="field"><label>Tombol Salin Rek</label><input data-wtxt="infaq_copy_btn"></div>
+              <div class="field"><label>Judul Kotak QRIS</label><input data-wtxt="qris_box_title"></div>
+              <div class="field"><label>Tombol Perbesar QRIS</label><input data-wtxt="qris_btn"></div>
+            </div>
+            <div class="field"><label>Pesan Notifikasi Toast Saat Salin Rekening</label><input data-wtxt="toast_copy_msg"></div>
+
+            <div class="sub-heading">Bagian Program Donasi</div>
+            <div class="grid2">
+              <div class="field"><label>Badge Donasi</label><input data-wtxt="donasi_badge"></div>
+              <div class="field"><label>Judul Donasi</label><input data-wtxt="donasi_title"></div>
+            </div>
+            <div class="field"><label>Subjudul Donasi</label><textarea data-wtxt="donasi_desc" rows="2"></textarea></div>
+            <div class="field"><label>Teks Link di Kartu Donasi</label><input data-wtxt="donasi_cta"></div>
+
+            <div class="sub-heading">Bagian Dokumentasi</div>
+            <div class="grid2">
+              <div class="field"><label>Badge Dokumentasi</label><input data-wtxt="dok_badge"></div>
+              <div class="field"><label>Judul Dokumentasi</label><input data-wtxt="dok_title"></div>
+            </div>
+            <div class="field"><label>Subjudul Dokumentasi</label><textarea data-wtxt="dok_desc" rows="2"></textarea></div>
+
+            <div class="sub-heading">Bagian Footer (Bawah)</div>
+            <div class="field"><label>Deskripsi Singkat Masjid di Footer</label><textarea data-wtxt="footer_desc" rows="2"></textarea></div>
+            <div class="grid2">
+              <div class="field"><label>Judul Kolom Alamat</label><input data-wtxt="footer_addr_title"></div>
+              <div class="field"><label>Judul Kolom Medsos</label><input data-wtxt="footer_social_title"></div>
+            </div>
+            <div class="field"><label>Teks Tambahan Kanan Bawah Footer</label><input data-wtxt="footer_note"></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>C. Program Donasi & Slide Infaq Beranda</summary>
+          <div style="margin-top:10px">
+            <div id="web-donasi-list"></div>
+            <button type="button" class="secondary" id="web-add-donasi">+ Tambah Program Donasi</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>D. Dokumentasi Kegiatan (Foto / Galeri)</summary>
+          <div style="margin-top:10px">
+            <p class="note" style="margin-top:0">Untuk kolom <strong>Gambar</strong>, isi nama file yang sudah di-upload ke GitHub (contoh: <code>kegiatan-1.jpg</code>) atau paste link URL gambar (<code>https://...</code>).</p>
+            <div id="web-dok-list"></div>
+            <button type="button" class="secondary" id="web-add-dok">+ Tambah Dokumentasi</button>
+          </div>
+        </details>
+
+        <details>
+          <summary>E. Daftar Kajian Website (Sudah Sinkron 15 Kajian)</summary>
+          <div style="margin-top:10px">
+            <div class="actions" style="margin-top:0;margin-bottom:10px">
+              <button type="button" class="primary" id="web-sync-live">🔄 Sinkronkan dari Tab Live</button>
+              <button type="button" class="secondary" id="web-add-kajian">+ Tambah Kajian Website</button>
+            </div>
+            <div id="web-kajian-list"></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>F. Jadwal Sholat, Identitas, Logo & Rekening</summary>
+          <div style="margin-top:12px">
+            <div class="grid2">
+              <div class="field"><label>Nama Masjid</label><input id="web-nama_masjid"></div>
+              <div class="field"><label>Tagline</label><input id="web-tagline"></div>
+            </div>
+            <div class="field"><label>Alamat</label><textarea id="web-alamat" rows="2"></textarea></div>
+            <div class="grid2">
+              <div class="field"><label>Email</label><input id="web-email"></div>
+              <div class="field"><label>File Logo & Favicon Tab (di GitHub / URL)</label><input id="web-logo_url"></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>Banner Hero (kosongkan = default)</label><input id="web-banner_url"></div>
+              <div class="field"><label>File QRIS (di GitHub / URL)</label><input id="web-qris_url"></div>
+            </div>
+            <div class="grid3">
+              <div class="field"><label>Bank</label><input id="web-nama_bank"></div>
+              <div class="field"><label>No. Rekening</label><input id="web-nomor_rekening"></div>
+              <div class="field"><label>Atas Nama</label><input id="web-atas_nama"></div>
+            </div>
+            <div class="grid3">
+              <div class="field"><label>Instagram URL</label><input id="web-ig"></div>
+              <div class="field"><label>YouTube URL</label><input id="web-yt"></div>
+              <div class="field"><label>WhatsApp URL</label><input id="web-wa"></div>
+            </div>
+            <label style="margin-top:6px">Jadwal Sholat (Jam WIB)</label>
+            <div id="web-sholat-list" class="grid3"></div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="primary" type="button" id="web-save">💾 Simpan ke Browser</button>
+          <button class="danger" type="button" id="web-reset">↺ Reset ke Data Default Terbaru</button>
+        </div>
+        <p class="note" id="web-status">Semua perubahan otomatis membentuk ulang file <code>index.html</code> utuh di sebelah kanan.</p>
+      </div>
+
+      <div class="panel preview-sticky">
+        <h2>2. File <code>index.html</code> Lengkap Siap Pakai</h2>
+        <div class="output-header">
+          <span>Dari <code>&lt;!DOCTYPE html&gt;</code> s.d. <code>&lt;/html&gt;</code></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="primary" type="button" onclick="copyById('web-code-out', 'Full index.html berhasil disalin!')">Salin Full index.html</button>
+            <button class="secondary" type="button" id="web-download-html">Unduh index.html</button>
+          </div>
+        </div>
+        <textarea id="web-code-out" class="code-area" rows="26" readonly></textarea>
+        <p class="note">Kamu bisa langsung klik <strong>Unduh index.html</strong> untuk di-upload ke GitHub, atau klik <strong>Salin Full index.html</strong> lalu timpa seluruh isi file di editor.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast">Tersalin!</div>
+
+<script>
+  /* ==================== GLOBAL UTILS & TABS ==================== */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  async function copyTextValue(text, msg = "Berhasil disalin!") {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    showToast(msg);
+  }
+
+  function copyById(id, msg) {
+    copyTextValue($(id).value, msg);
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      $(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  /* ==================== TAB 1: CAPTION FLYER ==================== */
+  (function initFlyer() {
+    const KEY = "mjrCaptionCustom";
+    const defaultData = {
+      location: "Masjid Jabal Rahmah, Bengkong Nusantara – Batam",
+      audience: "Terbuka untuk umum, muslimin dan muslimah. GRATIS!",
+      invitation: "Mari manfaatkan kesempatan ini untuk menuntut ilmu agama. Ajak keluarga, kerabat, dan sahabat untuk hadir bersama.",
+      closing: "Jazakumullahu khairan.",
+      hashtags: "#MasjidJabalRahmah #KajianRutin #MajelisIlmu #BatamMengaji",
+      bismillah: false, showTitle: true, showOpening: true, showDescription: true,
+      showAudience: true, showInvitation: true, showClosing: true, showHashtags: true,
+      days: [
+        { name: "Senin", title: "JADWAL KAJIAN HARI SENIN", opening: "InsyaAllah, akan dilaksanakan kajian rutin bersama:", sessions: [{ title: "Tahsin Al-Qur'an Al-Karim", speaker: "Ustadz Abu Fawwaz", time: "Ba'da Maghrib s.d. selesai", description: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf." }] },
+        { name: "Selasa", title: "JADWAL KAJIAN HARI SELASA", opening: "InsyaAllah, akan dilaksanakan kajian rutin bersama:", sessions: [{ title: "Al-Wajiz Fii Fiqhis Sunnah", speaker: "Ustadz Muhammad Thoha, Lc.", time: "Ba'da Maghrib s.d. selesai", description: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah." }] },
+        { name: "Rabu", title: "JADWAL KAJIAN HARI RABU", opening: "InsyaAllah, akan dilaksanakan kajian rutin bersama:", sessions: [{ title: "Syarah Aqidah Thahawiyah", speaker: "Ustadz Rahmat Nur Hidayat", time: "Ba'da Maghrib s.d. selesai", description: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi." }] },
+        { name: "Kamis", title: "JADWAL KAJIAN HARI KAMIS", opening: "InsyaAllah, akan dilaksanakan kajian rutin bersama:", sessions: [{ title: "Al-Ishbah Fii Bayan Manhaj Salaf", speaker: "Ustadz Abu Nida", time: "Ba'da Maghrib s.d. selesai", description: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat." }] },
+        { name: "Jumat", title: "JADWAL KAJIAN HARI JUMAT", opening: "InsyaAllah, akan dilaksanakan kajian rutin bersama:", sessions: [{ title: "Suwar Min Hayati Shahabah", speaker: "Ustadz Ahmad Wahib", time: "Ba'da Maghrib s.d. selesai", description: "Kisah kehidupan para sahabat Nabi ﷺ yang penuh keteladanan dan pelajaran berharga." }] },
+        { name: "Sabtu", title: "JADWAL KAJIAN HARI SABTU", opening: "InsyaAllah, berikut kajian rutin yang akan dilaksanakan:", sessions: [
+          { title: "Silsilah A'malul Qulub", speaker: "Ustadz Rahmat Nur Hidayat", time: "Ba'da Shubuh s.d. selesai", description: "Pembahasan amalan-amalan hati seperti ikhlas, tawakal, cinta, takut, dan berharap kepada Allah." },
+          { title: "Tafsir Al-Qur'an Al-Karim", speaker: "Ustadz Ferry Ansori", time: "Ba'da Maghrib s.d. selesai", description: "Penjelasan makna ayat-ayat Al-Qur'an agar dapat dipahami dan diamalkan dalam kehidupan." },
+          { title: "Ahadits Ishlahil Qulub", speaker: "Ustadz Abu Fairuz, M.A.", time: "Ba'da Maghrib s.d. selesai", description: "Kajian hadis-hadis Nabi ﷺ tentang penyucian, perbaikan, dan amalan hati." }
+        ]},
+        { name: "Ahad", title: "JADWAL KAJIAN HARI AHAD", opening: "InsyaAllah, berikut kajian rutin yang akan dilaksanakan:", sessions: [
+          { title: "Syarah Kitab Al-Kabair", speaker: "Ustadz Abu Nida", time: "Ba'da Shubuh s.d. selesai", description: "Penjelasan tentang dosa-dosa besar, bahaya dan akibatnya, serta peringatan agar seorang muslim menjauhinya." },
+          { title: "Syarah Kitab Riyadhush Shalihin", speaker: "Ustadz Abu Ahmad Supiandi", time: "Ba'da Maghrib s.d. selesai", description: "Penjelasan hadis-hadis pilihan tentang keimanan, ibadah, akhlak, dan amalan saleh." }
+        ]}
+      ]
+    };
+
+    let data;
+    try { data = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(JSON.stringify(defaultData)); }
+    catch (e) { data = JSON.parse(JSON.stringify(defaultData)); }
+    let active = 0;
+
+    function pullGlobal() {
+      ["location", "audience", "invitation", "closing", "hashtags"].forEach(k => data[k] = $("flyer-" + k).value);
+      ["bismillah", "showTitle", "showOpening", "showDescription", "showAudience", "showInvitation", "showClosing", "showHashtags"].forEach(k => data[k] = $("flyer-" + k).checked);
+    }
+    function pushGlobal() {
+      ["location", "audience", "invitation", "closing", "hashtags"].forEach(k => $("flyer-" + k).value = data[k] || "");
+      ["bismillah", "showTitle", "showOpening", "showDescription", "showAudience", "showInvitation", "showClosing", "showHashtags"].forEach(k => $("flyer-" + k).checked = !!data[k]);
+    }
+    function renderDays() {
+      $("flyer-days").innerHTML = data.days.map((d, i) => `<button type="button" class="day ${i === active ? "active" : ""}" data-fday="${i}">${esc(d.name)}</button>`).join("");
+      document.querySelectorAll("[data-fday]").forEach(b => b.onclick = () => { pullGlobal(); active = +b.dataset.fday; renderAll(); });
+    }
+    function renderSessions() {
+      const d = data.days[active];
+      $("flyer-dayTitle").value = d.title || "";
+      $("flyer-opening").value = d.opening || "";
+      $("flyer-sessions").innerHTML = d.sessions.map((s, i) => `
+        <div class="session">
+          <div class="session-top"><strong>Kajian ${i + 1}</strong><button class="danger" data-fremove="${i}" type="button">Hapus kajian</button></div>
+          <div class="field"><label>Nama kajian / kitab</label><input data-ffield="title" data-findex="${i}" value="${esc(s.title)}"></div>
+          <div class="field"><label>Nama pemateri</label><input data-ffield="speaker" data-findex="${i}" value="${esc(s.speaker)}"></div>
+          <div class="field"><label>Waktu kajian</label><input data-ffield="time" data-findex="${i}" value="${esc(s.time)}"></div>
+          <div class="field"><label>Deskripsi materi</label><textarea data-ffield="description" data-findex="${i}">${esc(s.description)}</textarea></div>
+        </div>`).join("") || `<p class="note">Belum ada materi. Klik “Tambah kajian”.</p>`;
+      document.querySelectorAll("[data-ffield]").forEach(el => el.addEventListener("input", () => {
+        d.sessions[+el.dataset.findex][el.dataset.ffield] = el.value;
+        updatePreview();
+      }));
+      document.querySelectorAll("[data-fremove]").forEach(el => el.onclick = () => {
+        d.sessions.splice(+el.dataset.fremove, 1);
+        renderSessions();
+        updatePreview();
+      });
+    }
+    function makeCaption() {
+      const d = data.days[active], parts = [];
+      if (data.bismillah) parts.push("بِسْمِ اللَّهِ");
+      parts.push("*📢 INFO KAJIAN RUTIN MASJID JABAL RAHMAH*");
+      if (data.showTitle && d.title) parts.push(`*${d.title}*`);
+      if (data.showOpening && d.opening) parts.push(d.opening);
+      d.sessions.forEach(s => {
+        let block = [];
+        if (s.title) block.push(`📖 *Materi: ${s.title}*`);
+        if (data.showDescription && s.description) block.push(s.description);
+        if (s.speaker) block.unshift(`🎙️ *Bersama: ${s.speaker}*`);
+        if (s.time) block.push(`⏰ ${s.time}`);
+        if (block.length) parts.push(block.join("\n"));
+      });
+      if (data.location) parts.push(`📍 ${data.location}`);
+      if (data.showAudience && data.audience) parts.push(`*${data.audience}*`);
+      if (data.showInvitation && data.invitation) parts.push(data.invitation);
+      if (data.showClosing && data.closing) parts.push(data.closing);
+      if (data.showHashtags && data.hashtags) parts.push(data.hashtags);
+      return parts.join("\n\n");
+    }
+    function updatePreview() { $("flyer-output").textContent = makeCaption(); }
+    function renderAll() { renderDays(); renderSessions(); pushGlobal(); updatePreview(); }
+
+    $("flyer-dayTitle").addEventListener("input", () => { data.days[active].title = $("flyer-dayTitle").value; updatePreview(); });
+    $("flyer-opening").addEventListener("input", () => { data.days[active].opening = $("flyer-opening").value; updatePreview(); });
+    ["location", "audience", "invitation", "closing", "hashtags"].forEach(k => $("flyer-" + k).addEventListener("input", () => { pullGlobal(); updatePreview(); }));
+    ["bismillah", "showTitle", "showOpening", "showDescription", "showAudience", "showInvitation", "showClosing", "showHashtags"].forEach(k => $("flyer-" + k).addEventListener("change", () => { pullGlobal(); updatePreview(); }));
+    $("flyer-addSession").onclick = () => { data.days[active].sessions.push({ title: "Nama kajian", speaker: "Nama ustadz", time: "Ba'da Maghrib s.d. selesai", description: "Deskripsi materi kajian." }); renderSessions(); updatePreview(); };
+    $("flyer-save").onclick = () => { pullGlobal(); localStorage.setItem(KEY, JSON.stringify(data)); $("flyer-status").textContent = "Perubahan berhasil disimpan di browser."; showToast("Caption Flyer disimpan!"); };
+    $("flyer-reset").onclick = () => { if (confirm("Kembalikan data Caption Flyer ke awal?")) { data = JSON.parse(JSON.stringify(defaultData)); active = 0; localStorage.removeItem(KEY); renderAll(); showToast("Data Flyer di-reset!"); } };
+    $("flyer-copy").onclick = () => copyTextValue(makeCaption(), "Caption Flyer disalin!");
+    $("flyer-download").onclick = () => {
+      const blob = new Blob([makeCaption()], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Caption_Kajian_${data.days[active].name}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    renderAll();
+  })();
+
+  /* ==================== TAB 2: DESKRIPSI LIVE (FILTER HARI) ==================== */
+  (function initLive() {
+    const KEY_J = "mjr_kajian_jadwal_v1";
+    const KEY_S = "mjr_kajian_settings_v1";
+    const defSet = {
+      lokasi: "Masjid Jabal Rahmah\nBengkong Nusantara – Batam",
+      sosmed: "▶️ Instagram: @mjr_mengaji\n▶️ YouTube: mjr_mengaji\n▶️ Facebook: Masjid Jabal Rahmah Batam",
+      donasi: "🏦 BSI — 718 33 77 218\n📲 Konfirmasi: 0813 7212 6411"
+    };
+    const defJadwal = [
+      { label: "Senin malam", judul: "Tahsin Al-Qur'an Karim", ustadz: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله", hari: "Setiap Senin Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#tahsinquran #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.”\n(HR. Al-Bukhari)", doa: "Semoga Allah ﷻ memberkahi majelis ini, memperbaiki bacaan Al-Qur’an kita, serta menjadikannya cahaya dan syafaat bagi kita di akhirat kelak." },
+      { label: "Senin malam", judul: "Kelas Tahsin Private", ustadz: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله", hari: "Setiap Senin Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#kelastahsin #tahsinquran #kajianislam #mjrmengaji #batammengaji", hadits: "“Orang yang mahir membaca Al-Qur’an akan bersama para malaikat yang mulia lagi taat. Dan orang yang membacanya dengan terbata-bata serta merasa berat, maka baginya dua pahala.”\n(HR. Al-Bukhari & Muslim)", doa: "Semoga Allah ﷻ memudahkan lisan kita dalam melafalkan ayat-ayat-Nya dengan tartil dan menjadikan setiap hurufnya sebagai pemberat amal kebaikan." },
+      { label: "Selasa malam", judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz", ustadz: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله", hari: "Setiap Selasa Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#fiqih #alwajiz #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Barang siapa yang Allah kehendaki kebaikan padanya, niscaya Allah akan memahamkannya dalam perkara agama.”\n(HR. Al-Bukhari & Muslim)", doa: "Semoga Allah ﷻ memberikan kita pemahaman yang benar dalam ilmu fiqih dan memudahkan kita mengamalkannya sesuai Al-Qur’an dan Sunnah." },
+      { label: "Rabu Malam", judul: "Kitab Aqidah Thahawiyah", ustadz: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", hari: "Setiap Rabu Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#aqidah #thahawiyah #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Barang siapa yang menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.”\n(HR. Muslim)", doa: "Semoga Allah ﷻ mengokohkan aqidah kita di atas tauhid yang murni dan menjauhkan kita dari segala kesyirikan serta penyimpangan." },
+      { label: "Kamis Malam", judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah", ustadz: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", hari: "Setiap Kamis Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#manhaj #tarbiyah #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Sebaik-baik manusia adalah generasiku (para sahabat), kemudian yang setelah mereka, kemudian yang setelah mereka.”\n(HR. Al-Bukhari & Muslim)", doa: "Semoga Allah ﷻ membimbing kita untuk istiqamah di atas manhaj salafush shalih dan memperbaiki diri serta keluarga kita dengan ilmu yang bermanfaat." },
+      { label: "Jum'at khutbah", judul: "Khutbah dan Shalat Jum'at", ustadz: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", hari: "Jum'at", waktu: "Waktu Shalat Jum'at", jenis: "LIVE KHUTBAH JUM'AT", tags: "#khutbahjumat #jumatmubarak #kajianislam #mjrmengaji #batammengaji", hadits: "“Shalat lima waktu, dari Jum’at ke Jum’at berikutnya, merupakan penghapus dosa di antara keduanya selama dosa besar dijauhi.”\n(HR. Muslim)", doa: "Semoga Allah ﷻ menerima ibadah shalat Jum’at kita, mengampuni dosa-dosa kita, dan melimpahkan keberkahan di hari yang mulia ini." },
+      { label: "Jum'at Malam", judul: "Kitab Suwar Min Hayati Tabi'in", ustadz: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله", hari: "Setiap Jum'at Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#tabiin #sirah #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Sesungguhnya pada kisah-kisah mereka itu terdapat pelajaran bagi orang-orang yang mempunyai akal.”\n(QS. Yusuf: 111)", doa: "Semoga Allah ﷻ melembutkan hati kita dengan meneladani kesabaran, ketakwaan, dan semangat para tabi’in dalam memperjuangkan agama." },
+      { label: "Sabtu Pagi", judul: "Kitab Silsilah A'malul Qulub", ustadz: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", hari: "Setiap Sabtu Pagi", waktu: "Ba’da Subuh", jenis: "LIVE KAJIAN RUTIN", tags: "#amalulqulub #tazkiyatunnafs #kajianislam #mjrmengaji #batammengaji", hadits: "“Ketahuilah bahwa di dalam tubuh terdapat segumpal daging; jika ia baik maka baiklah seluruh tubuh, jika ia rusak maka rusaklah seluruh tubuh. Ketahuilah, itu adalah hati.”\n(HR. Al-Bukhari & Muslim)", doa: "Semoga Allah ﷻ membersihkan hati kita dari sifat iri, sombong, dan riya, serta menghiasinya dengan keikhlasan dan tawakal." },
+      { label: "Sabtu Malam 1&4", judul: "Ahadits Ishlahil Qulub", ustadz: "Al-Ustadz Abu Fairuz, Lc., M.A. حَفِظَهُ الله", hari: "Sabtu Malam (Pekan 1 & 4)", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#hadits #ishlahulqulub #kajianislam #mjrmengaji #batammengaji", hadits: "“Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Allah melihat kepada hati dan amalan kalian.”\n(HR. Muslim)", doa: "Semoga Allah ﷻ senantiasa memperbaiki hati kita, mengaruniakan kelembutan jiwa, dan meneguhkan langkah kita di jalan-Nya." },
+      { label: "Sabtu Malam 2&3", judul: "Kitab Tafsir Al-Qur'an", ustadz: "Al-Ustadz Ferry Ansor, B.A. حَفِظَهُ الله", hari: "Sabtu Malam (Pekan 2 & 3)", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#tafsirquran #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Kitab (Al-Qur’an) yang Kami turunkan kepadamu penuh berkah agar mereka menghayati ayat-ayatnya dan agar orang-orang yang berakal sehat mendapat pelajaran.”\n(QS. Shad: 29)", doa: "Semoga Allah ﷻ membukakan pintu tadabbur bagi kita dalam memahami ayat-ayat Al-Qur’an serta menjadikannya pedoman hidup sehari-hari." },
+      { label: "Ahad Pagi", judul: "Syarah Kitab Al-Kabair", ustadz: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", hari: "Setiap Ahad Pagi", waktu: "Ba’da Subuh", jenis: "LIVE KAJIAN RUTIN", tags: "#alkabair #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Jika kalian menjauhi dosa-dosa besar di antara dosa-dosa yang dilarang kalian mengerjakannya, niscaya Kami hapus kesalahan-kesalahan kalian dan Kami masukkan kalian ke tempat yang mulia.”\n(QS. An-Nisa: 31)", doa: "Semoga Allah ﷻ melindungi kita dari segala dosa besar maupun kecil, menerima taubat kita, dan menganugerahkan husnul khatimah." },
+      { label: "Ahad Malam", judul: "Syarah Riyadhush Shalihin", ustadz: "Al-Ustadz Abu Ahmad Supiandi حَفِظَهُ الله", hari: "Setiap Ahad Malam", waktu: "Ba’da Maghrib", jenis: "LIVE KAJIAN RUTIN", tags: "#riyadhushshalihin #hadits #kajianislam #mjrmengaji #batammengaji", hadits: "“Allah akan memberikan cahaya kepada wajah seseorang yang mendengar hadits dariku, lalu ia menghafalnya dan menyampaikannya kepada orang lain.”\n(HR. At-Tirmidzi)", doa: "Semoga Allah ﷻ menjadikan majelis ini taman-taman surga yang menenteramkan jiwa serta memudahkan kita menghidupkan sunnah Nabi ﷺ." },
+      { label: "KAI", judul: "Kajian Islam Anak", ustadz: "Al-Ustadz Muhammad Ridwan, S.Li. حَفِظَهُ الله", hari: "Sesuai Jadwal KAI", waktu: "Pagi", jenis: "LIVE KAJIAN ISLAM ANAK", tags: "#kajiananak #kai #kajianislam #mjrmengaji #batammengaji", hadits: "“Tidak ada pemberian seorang ayah kepada anaknya yang lebih utama daripada adab yang baik.”\n(HR. At-Tirmidzi)", doa: "Semoga Allah ﷻ menjadikan anak-anak kita generasi yang shalih, berbakti kepada orang tua, cerdas, dan mencintai ilmu agama sejak dini." },
+      { label: "KAI", judul: "Kajian Islam Anak", ustadz: "Al-Ustadz Zulkifli, S.Pd., Gr. حَفِظَهُ الله", hari: "Sesuai Jadwal KAI", waktu: "Pagi", jenis: "LIVE KAJIAN ISLAM ANAK", tags: "#kajiananak #kai #kajianislam #mjrmengaji #batammengaji", hadits: "“Muliakanlah anak-anak kalian dan perbaikilah adab mereka.”\n(HR. Ibnu Majah)", doa: "Semoga Allah ﷻ memberkahi tumbuh kembang anak-anak kita, memudahkan mereka menghafal dan mengamalkan ajaran Islam dengan gembira." },
+      { label: "Kajian Muslimah", judul: "Kajian Muslimah", ustadz: "Al-Ustadz Mardoni Saputra, Lc. حَفِظَهُ الله", hari: "Setiap Hari (Sesuai Jadwal)", waktu: "Ba’da Dhuha / Pagi", jenis: "LIVE KAJIAN MUSLIMAH", tags: "#kajianmuslimah #muslimah #kajianislam #mjrmengaji #batammengaji", hadits: "“Menuntut ilmu itu wajib atas setiap muslim (laki-laki maupun perempuan).”\n(HR. Ibnu Majah)", doa: "Semoga Allah ﷻ menjadikan para muslimah sebagai wanita yang shalihah, penyejuk mata bagi keluarga, dan senantiasa istiqamah di atas ketaatan." },
+      { label: "Tabligh Akbar", judul: "Untukmu yang Ingin Masuk Surga", ustadz: "Al-Ustadz Farhan Abu Furaihan حَفِظَهُ الله", hari: "Sesuai Jadwal Tabligh Akbar", waktu: "Ba’da Maghrib", jenis: "LIVE TABLIGH AKBAR", tags: "#tablighakbar #kajianislam #ahlussunnah #mjrmengaji #batammengaji", hadits: "“Semua umatku akan masuk surga kecuali yang enggan. Siapa yang menaatiku maka ia masuk surga, dan siapa yang mendurhakaiku maka sungguh ia telah enggan.”\n(HR. Al-Bukhari)", doa: "Semoga Allah ﷻ mengumpulkan kita semua di surga-Nya kelak, melimpahkan taufik dan hidayah-Nya, serta memberkahi seluruh kaum muslimin." }
+    ];
+
+    let jadwal = (() => {
+      try { const s = JSON.parse(localStorage.getItem(KEY_J)); if (Array.isArray(s) && s.length) return s; } catch (e) {}
+      return JSON.parse(JSON.stringify(defJadwal));
+    })();
+    let settings = (() => {
+      try { const s = JSON.parse(localStorage.getItem(KEY_S)); if (s) return { ...defSet, ...s }; } catch (e) {}
+      return { ...defSet };
+    })();
+
+    const ids = ["labelJudul", "jenisAcara", "judul", "ustadz", "hari", "waktu", "linkYT", "linkFB", "lokasi", "sosmed", "donasi", "hadits", "doa", "hashtags"];
+    const DAY_ORDER = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Ahad", "KAI", "Muslimah", "Tabligh Akbar", "Lainnya"];
+    let activeDay = "Senin";
+    let activeIdx = 0;
+
+    function getDayGroup(item) {
+      const txt = `${item.label || ""} ${item.hari || ""}`.toLowerCase();
+      if (txt.includes("senin")) return "Senin";
+      if (txt.includes("selasa")) return "Selasa";
+      if (txt.includes("rabu")) return "Rabu";
+      if (txt.includes("kamis")) return "Kamis";
+      if (txt.includes("jum'at") || txt.includes("jumat")) return "Jumat";
+      if (txt.includes("sabtu")) return "Sabtu";
+      if (txt.includes("ahad") || txt.includes("minggu")) return "Ahad";
+      if (txt.includes("kai") || txt.includes("anak")) return "KAI";
+      if (txt.includes("muslimah")) return "Muslimah";
+      if (txt.includes("tabligh")) return "Tabligh Akbar";
+      return "Lainnya";
+    }
+
+    function renderDayNav(preferredIdx = null) {
+      const groups = {};
+      jadwal.forEach((item, idx) => {
+        const g = getDayGroup(item);
+        if (!groups[g]) groups[g] = [];
+        groups[g].push({ item, idx });
+      });
+
+      const availableDays = DAY_ORDER.filter(d => groups[d] && groups[d].length > 0);
+      if (preferredIdx !== null && jadwal[preferredIdx]) {
+        activeDay = getDayGroup(jadwal[preferredIdx]);
+        activeIdx = preferredIdx;
+      } else if (!groups[activeDay]) {
+        activeDay = availableDays[0] || "Senin";
+        activeIdx = groups[activeDay] ? groups[activeDay][0].idx : 0;
+      }
+
+      const sel = $("live-daySelect");
+      sel.innerHTML = availableDays.map(day =>
+        `<option value="${esc(day)}" ${day === activeDay ? "selected" : ""}>${esc(day)}</option>`
+      ).join("");
+
+      sel.onchange = () => {
+        activeDay = sel.value;
+        activeIdx = groups[activeDay][0].idx;
+        renderDayNav(activeIdx);
+        loadPreset();
+      };
+
+      const list = groups[activeDay] || [];
+      if (!list.some(x => x.idx === activeIdx) && list.length > 0) {
+        activeIdx = list[0].idx;
+      }
+
+      $("live-sessionChips").innerHTML = list.map(({ item, idx }) => {
+        const shortName = item.judul || item.label || "Kajian";
+        const shortUst = (item.ustadz || "").replace(" حَفِظَهُ الله", "").replace("Al-Ustadz ", "Ust. ");
+        return `<button type="button" class="session-chip ${idx === activeIdx ? "active" : ""}" data-lidx="${idx}">${esc(shortName)} — ${esc(shortUst)}</button>`;
+      }).join("");
+
+      $("live-sessionWrap").style.display = list.length > 0 ? "block" : "none";
+
+      document.querySelectorAll("[data-lidx]").forEach(btn => {
+        btn.onclick = () => {
+          activeIdx = +btn.dataset.lidx;
+          document.querySelectorAll("[data-lidx]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadPreset();
+        };
+      });
+    }
+
+    function loadSettingsUI() {
+      $("live-lokasi").value = settings.lokasi;
+      $("live-sosmed").value = settings.sosmed;
+      $("live-donasi").value = settings.donasi;
+    }
+
+    function loadPreset() {
+      const it = jadwal[activeIdx];
+      if (!it) return;
+      $("live-labelJudul").value = it.label || "";
+      $("live-judul").value = it.judul || "";
+      $("live-ustadz").value = it.ustadz || "";
+      $("live-hari").value = it.hari || "";
+      $("live-waktu").value = it.waktu || "";
+      $("live-jenisAcara").value = it.jenis || "LIVE KAJIAN RUTIN";
+      $("live-hashtags").value = it.tags || "";
+      $("live-hadits").value = it.hadits || "";
+      $("live-doa").value = it.doa || "";
+      gen();
+    }
+
+    function getItem() {
+      return {
+        label: $("live-labelJudul").value.trim(),
+        judul: $("live-judul").value.trim(),
+        ustadz: $("live-ustadz").value.trim(),
+        hari: $("live-hari").value.trim(),
+        waktu: $("live-waktu").value.trim(),
+        jenis: $("live-jenisAcara").value.trim() || "LIVE KAJIAN RUTIN",
+        tags: $("live-hashtags").value.trim(),
+        hadits: $("live-hadits").value.trim(),
+        doa: $("live-doa").value.trim()
+      };
+    }
+
+    function gen() {
+      const jns = $("live-jenisAcara").value.trim() || "LIVE KAJIAN RUTIN";
+      const jdl = $("live-judul").value.trim();
+      const ust = $("live-ustadz").value.trim();
+      const hri = $("live-hari").value.trim();
+      const wkt = $("live-waktu").value.trim();
+      const yt = $("live-linkYT").value.trim();
+      const fb = $("live-linkFB").value.trim();
+      const lok = $("live-lokasi").value.trim();
+      const sos = $("live-sosmed").value.trim();
+      const don = $("live-donasi").value.trim();
+      const hdt = $("live-hadits").value.trim();
+      const doa = $("live-doa").value.trim();
+      const tag = $("live-hashtags").value.trim();
+
+      $("live-outJudul").value = ust ? `${jdl} Bersama: ${ust}` : jdl;
+      $("live-outCaption").value = `📖 LIVE KAJIAN ISLAM\n${jdl}\n\n🎙️ Bersama:\n${ust}\n\n🗓️ ${hri}\n⏰ ${wkt}\n📍 ${lok}\n\n📡 Saksikan LIVE melalui:\n${sos}\n\n💝 Dukung pembangunan Masjid Jabal Rahmah:\n${don}\n\n📚 ${hdt}\n\n🤲 ${doa}\n\n${tag}`;
+      $("live-outLinkSebar").value = `🔴 ${jns}\n\n📖 ${jdl}\n🎙️ Bersama:\n${ust}\n\n🗓️ ${hri}\n⏰ ${wkt}\n📍 ${lok}\n\n📺 Saksikan LIVE melalui:\n▶️ YouTube: ${yt}\n▶️ Facebook: ${fb}\n\n📢 Mari simak dan sebarkan, semoga menjadi amal jariyah dan sebab bertambahnya ilmu yang bermanfaat.\n\n🤲 Baarakallahu fiikum`;
+    }
+
+    $("live-btnQuickAdd").onclick = () => {
+      $("live-labelJudul").value = activeDay;
+      $("live-judul").value = "";
+      $("live-ustadz").value = "";
+      $("live-hari").value = `Setiap ${activeDay}`;
+      $("live-waktu").value = "Ba’da Maghrib";
+      $("live-jenisAcara").value = "LIVE KAJIAN RUTIN";
+      $("live-linkYT").value = "";
+      $("live-linkFB").value = "";
+      $("live-judul").focus();
+      gen();
+      showToast("Silakan isi kajian baru lalu klik 'Simpan sbg Jadwal Baru'");
+    };
+
+    ids.forEach(k => $("live-" + k).addEventListener("input", gen));
+    $("live-btnSave").onclick = () => {
+      jadwal[activeIdx] = getItem();
+      localStorage.setItem(KEY_J, JSON.stringify(jadwal));
+      renderDayNav(activeIdx);
+      showToast("Perubahan jadwal disimpan!");
+    };
+    $("live-btnAddNew").onclick = () => {
+      const it = getItem();
+      if (!it.judul) return showToast("Isi judul kajian dulu!");
+      jadwal.push(it);
+      activeIdx = jadwal.length - 1;
+      localStorage.setItem(KEY_J, JSON.stringify(jadwal));
+      renderDayNav(activeIdx);
+      showToast("Jadwal baru ditambahkan!");
+    };
+    $("live-btnDelete").onclick = () => {
+      if (jadwal.length <= 1) return showToast("Minimal harus ada 1 jadwal!");
+      if (!confirm(`Hapus "${jadwal[activeIdx].judul}"?`)) return;
+      jadwal.splice(activeIdx, 1);
+      localStorage.setItem(KEY_J, JSON.stringify(jadwal));
+      renderDayNav(Math.max(0, activeIdx - 1));
+      loadPreset();
+      showToast("Jadwal dihapus!");
+    };
+    $("live-btnSaveSettings").onclick = () => {
+      settings = { lokasi: $("live-lokasi").value.trim(), sosmed: $("live-sosmed").value.trim(), donasi: $("live-donasi").value.trim() };
+      localStorage.setItem(KEY_S, JSON.stringify(settings));
+      gen();
+      showToast("Pengaturan tambahan disimpan!");
+    };
+    $("live-btnClearLinks").onclick = () => { $("live-linkYT").value = ""; $("live-linkFB").value = ""; gen(); };
+    $("live-btnResetAll").onclick = () => {
+      if (!confirm("Reset semua jadwal live ke default?")) return;
+      localStorage.removeItem(KEY_J);
+      localStorage.removeItem(KEY_S);
+      jadwal = JSON.parse(JSON.stringify(defJadwal));
+      settings = { ...defSet };
+      loadSettingsUI();
+      renderDayNav(0);
+      loadPreset();
+      showToast("Data Live di-reset!");
+    };
+
+    window.MJR_GET_LIVE_JADWAL = () => jadwal;
+
+    loadSettingsUI();
+    renderDayNav(0);
+    loadPreset();
+  })();
+
+  /* ==================== TAB 3: UPDATE INFAQ KARPET ==================== */
+  (function initInfaq() {
+    const KEY = "mjrCarpetFund";
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const initial = {
+      headline: "UPDATE INFAQ PENGADAAN KARPET TAHAP 1 MASJID JABAL RAHMAH",
+      org: "Pengurus Masjid Jabal Rahmah Bengkong Nusantara Batam",
+      priceM: 1050000, meters: 568, bought: 0, startNo: 21, opening: 0,
+      intro: "Kami dari Pengurus Masjid Jabal Rahmah Bengkong Nusantara Batam, membuka kesempatan bagi kaum muslimin dan muslimah sekalian untuk ikut serta dalam amal jariyah, yaitu pengadaan karpet tahap 1 Masjid Jabal Rahmah.",
+      prayer: "Semoga Allah Ta’ala memudahkan kaum muslimin dan muslimat untuk dapat berpartisipasi dalam amal jariyah ini.\n\nJazaakumullahu khairan.",
+      bank: "BSI / Bank Syariah Indonesia", account: "718 33 77 218", accountName: "Masjid Jabal Rahmah",
+      cpBro: "Tengku Idrus Abu Abdurrohman", waBro: "https://wa.me/6281372126411",
+      cpSis: "Ummu Intan - Mba Tri", waSis: "https://wa.me/6282288272450",
+      committee: "Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam",
+      hashtags: "",
+      donations: [
+        { no: 21, name: "Hamba Allah", amount: 1050000 }, { no: 22, name: "Hamba Allah", amount: 400000 },
+        { no: 23, name: "Hamba Allah", amount: 100000 }, { no: 24, name: "Hamba Allah", amount: 500000 },
+        { no: 25, name: "Hamba Allah", amount: 500000 }, { no: 26, name: "Hamba Allah", amount: 100000 },
+        { no: 27, name: "Hamba Allah", amount: 2100000 }
+      ]
+    };
+
+    let d = (() => {
+      try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return Object.assign(clone(initial), s); } catch (e) {}
+      return clone(initial);
+    })();
+    const fields = ["headline", "org", "priceM", "meters", "bought", "startNo", "opening", "intro", "prayer", "bank", "account", "accountName", "cpBro", "waBro", "cpSis", "waSis", "committee", "hashtags"];
+    const numericFields = ["priceM", "meters", "bought", "startNo", "opening"];
+    const num = v => Math.max(0, Number(v) || 0);
+    const rupiah = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n) || 0);
+    const target = () => num(d.meters) * num(d.priceM);
+    const pad = n => String(num(n)).padStart(3, "0");
+    const buyable = c => num(d.priceM) ? Math.floor(c / num(d.priceM)) : 0;
+    const total = () => num(d.opening) + d.donations.reduce((a, x) => a + num(x.amount), 0);
+
+    d.donations.forEach((x, i) => { if (x.no == null) x.no = num(d.startNo) + i; });
+    function pull() { fields.forEach(k => d[k] = numericFields.includes(k) ? num($("inf-" + k).value) : $("inf-" + k).value); }
+    function push() { fields.forEach(k => $("inf-" + k).value = d[k] ?? ""); }
+
+    function renderDonations() {
+      $("inf-donations").innerHTML = d.donations.map((x, i) => `
+        <div class="donation">
+          <div class="field"><label>No.</label><input data-ino="${i}" type="number" min="0" value="${num(x.no)}"></div>
+          <div class="field"><label>Nama donatur</label><input data-iname="${i}" value="${esc(x.name)}" placeholder="Hamba Allah"></div>
+          <div class="field amount"><label>Nominal (Rp)</label><input data-iamount="${i}" type="number" min="0" value="${num(x.amount)}"></div>
+          <button class="danger remove" data-idel="${i}" type="button">Hapus</button>
+        </div>`).join("") || '<p class="note">Belum ada daftar donasi.</p>';
+      document.querySelectorAll("[data-ino]").forEach(el => el.addEventListener("input", () => { d.donations[+el.dataset.ino].no = num(el.value); update(); }));
+      document.querySelectorAll("[data-iname]").forEach(el => el.addEventListener("input", () => { d.donations[+el.dataset.iname].name = el.value; update(); }));
+      document.querySelectorAll("[data-iamount]").forEach(el => el.addEventListener("input", () => { d.donations[+el.dataset.iamount].amount = num(el.value); update(); }));
+      document.querySelectorAll("[data-idel]").forEach(el => el.onclick = () => { d.donations.splice(+el.dataset.idel, 1); renderDonations(); update(); });
+    }
+
+    function caption() {
+      const t = target(), collected = total(), remaining = Math.max(0, t - collected), m = buyable(collected), sisa = collected - m * num(d.priceM);
+      const lines = [
+        "📢 " + d.headline, "🕌", "﷽", "السلام عليكم ورحمة الله وبركاته", "", d.intro, "",
+        "Adapun biaya yang diperlukan yaitu " + rupiah(t) + " (" + num(d.meters) + " meter x " + rupiah(d.priceM) + " per meter).", "",
+        "Alhamdulillah, berikut update infaq donasi yang telah terkumpul:"
+      ];
+      if (d.donations.length) {
+        lines.push("");
+        d.donations.forEach(x => lines.push(`${pad(x.no)}. ${x.name || "Hamba Allah"} ${rupiah(x.amount)}`));
+      } else lines.push("", "Belum ada daftar donatur yang ditampilkan.");
+      lines.push("", "Kebutuhan: " + rupiah(t), "Terkumpul: " + rupiah(collected), "Kekurangan: " + rupiah(remaining),
+        "Dengan dana terkumpul saat ini, dapat dibeli sekitar " + m + " meter karpet (sisa " + rupiah(sisa) + ").");
+      if (num(d.bought) > 0) lines.push("Karpet yang sudah dibeli: " + num(d.bought) + " meter dari " + num(d.meters) + " meter.");
+      lines.push("", "Infaq pengadaan karpet tahap 1 dapat disalurkan langsung ke sekretariat MJR ataupun transfer melalui rekening:", "",
+        d.bank, d.account, "An. " + d.accountName, "➖➖➖➖➖➖➖➖➖➖", "Contact Person:", "Ikhwan", d.cpBro, d.waBro, "",
+        "Akhwat", d.cpSis, d.waSis, "", d.prayer, "", d.committee);
+      if (d.hashtags) lines.push("", d.hashtags);
+      return lines.join("\n");
+    }
+
+    function update() {
+      const t = target(), c = total(), r = Math.max(0, t - c), p = t ? Math.min(100, c / t * 100) : 0, m = buyable(c), sisa = c - m * num(d.priceM);
+      $("inf-targetView").value = rupiah(t);
+      $("inf-vTarget").textContent = rupiah(t);
+      $("inf-vCollected").textContent = rupiah(c);
+      $("inf-vRemaining").textContent = rupiah(r);
+      $("inf-vBuyable").textContent = m + " meter";
+      $("inf-vLeftover").textContent = rupiah(sisa);
+      $("inf-vPercent").textContent = p.toFixed(2).replace(".", ",") + "%";
+      $("inf-bar").style.width = p + "%";
+      const w = $("inf-warning");
+      if (c > t && t) { w.hidden = false; w.textContent = "Perhatian: total infaq melebihi target sebesar " + rupiah(c - t) + "."; }
+      else if (!t) { w.hidden = false; w.textContent = "Masukkan harga per meter dan jumlah meter untuk menghitung target."; }
+      else { w.hidden = true; }
+      $("inf-output").textContent = caption();
+    }
+
+    fields.forEach(k => $("inf-" + k).addEventListener("input", () => { pull(); update(); }));
+    $("inf-add").onclick = () => { pull(); const next = d.donations.length ? Math.max(...d.donations.map(x => num(x.no))) + 1 : num(d.startNo); d.donations.push({ no: next, name: "Hamba Allah", amount: 0 }); renderDonations(); update(); };
+    $("inf-renum").onclick = () => { pull(); d.donations.forEach((x, i) => x.no = num(d.startNo) + i); renderDonations(); update(); };
+    $("inf-clearDonations").onclick = () => { if (confirm("Hapus seluruh daftar donatur?")) { d.donations = []; renderDonations(); update(); } };
+    $("inf-save").onclick = () => { pull(); localStorage.setItem(KEY, JSON.stringify(d)); $("inf-status").textContent = "Data berhasil disimpan di browser."; showToast("Data Infaq Karpet disimpan!"); };
+    $("inf-reset").onclick = () => { if (confirm("Kembalikan data Infaq Karpet ke contoh awal?")) { d = clone(initial); push(); renderDonations(); update(); localStorage.removeItem(KEY); showToast("Data Infaq di-reset!"); } };
+    $("inf-copy").onclick = () => copyTextValue(caption(), "Pengumuman Infaq disalin!");
+    $("inf-download").onclick = () => {
+      const blob = new Blob([caption()], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Update_Infaq_Karpet_MJR.txt";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+
+    push();
+    renderDonations();
+    update();
+  })();
+
+  /* ==================== TAB 4: UPDATE WEBSITE MJR (FULL HTML + SEMUA TEKS, FONT & FAVICON) ==================== */
+  (function initWebUpdater() {
+    const KEY = "mjr_site_config_v3";
+    const clone = o => JSON.parse(JSON.stringify(o));
+
+    const defaultConfig = {
+      font_family: "Plus Jakarta Sans",
+      nama_masjid: "Masjid Jabal Rahmah",
+      tagline: "Bengkong Nusantara, Batam",
+      alamat: "Komplek Bengkong Nusantara, Blok D No.1, Sadai, Kec. Bengkong, Kota Batam, Kepulauan Riau, 29444",
+      email: "mjrbatam@gmail.com",
+      logo_url: "logo.jpg",
+      banner_url: "",
+      qris_url: "qris rev.jpg",
+      texts: {
+        nav_beranda: "Beranda",
+        nav_jadwal: "Jadwal Sholat",
+        nav_kajian: "Kajian",
+        nav_donasi: "Donasi",
+        nav_dok: "Dokumentasi",
+        nav_kontak: "Kontak",
+        nav_cta: "Infaq",
+        hero_badge: "Assalamu’alaikum Warahmatullahi Wabarakatuh",
+        hero_title_1: "Bertumbuh Bersama",
+        hero_title_accent: "Ilmu, Ibadah",
+        hero_title_2: "& Jamaah",
+        hero_desc: "Ruang ibadah yang tenang dan nyaman, pusat kajian ilmu yang menyejukkan, serta wadah kepedulian sosial untuk masyarakat sekitar.",
+        hero_btn_1: "Jadwal Kajian",
+        hero_btn_2: "Salurkan Infaq",
+        sholat_title: "Jadwal Sholat Hari Ini",
+        sholat_next_label: "Selanjutnya",
+        kajian_badge: "#Kajian",
+        kajian_title: "Agenda & Jadwal Kajian",
+        kajian_desc: "Ikuti majelis ilmu bersama para asatidzah untuk menambah pemahaman agama dan mempererat ukhuwah.",
+        kajian_btn: "Lihat Detail",
+        kajian_empty: "Belum ada jadwal kajian di kategori ini.",
+        infaq_badge: "#Infaq & Pembangunan",
+        infaq_title: "Mari Berkontribusi Membangun Rumah Allah",
+        infaq_desc: "Setiap rupiah yang Anda infaqkan dikelola secara transparan untuk pengembangan fasilitas ibadah, area wudhu, dan pendidikan Al-Quran.",
+        infaq_copy_btn: "Salin No. Rek",
+        qris_box_title: "Scan QRIS Infaq",
+        qris_btn: "Perbesar Kode QRIS",
+        toast_copy_msg: "Nomor rekening berhasil disalin",
+        donasi_badge: "#Update Donasi",
+        donasi_title: "Program & Laporan Donasi",
+        donasi_desc: "Rincian lengkap berbagai program kebaikan dan pembaruan dana masuk terbaru dari jamaah.",
+        donasi_cta: "Salurkan →",
+        dok_badge: "#Dokumentasi",
+        dok_title: "Dokumentasi Kegiatan",
+        dok_desc: "Kumpulan momen kegiatan ibadah, kajian, pendidikan, dan bakti sosial Masjid Jabal Rahmah.",
+        footer_desc: "Pusat ibadah, kajian ilmu, dan kegiatan sosial masyarakat yang ramah untuk seluruh kalangan.",
+        footer_addr_title: "Alamat",
+        footer_social_title: "Media Sosial",
+        footer_note: "Dibangun dengan semangat berbagi & kebersamaan."
+      },
+      jadwal_sholat: [
+        { nama: "Subuh", jam: "04:42" },
+        { nama: "Dzuhur", jam: "12:04" },
+        { nama: "Ashar", jam: "15:26" },
+        { nama: "Maghrib", jam: "18:06" },
+        { nama: "Isya", jam: "19:18" }
+      ],
+      daftar_kajian: [
+        {
+          id: 1,
+          kategori: "Tahsin",
+          judul: "Tahsin Al-Qur'an Karim",
+          pemateri: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله",
+          waktu: "Setiap Senin Malam • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf."
+        },
+        {
+          id: 2,
+          kategori: "Tahsin",
+          judul: "Kelas Tahsin Private",
+          pemateri: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله",
+          waktu: "Setiap Senin Malam • Ba'da Maghrib",
+          lokasi: "Ruang Kelas TPQ / Masjid Jabal Rahmah",
+          deskripsi: "Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf."
+        },
+        {
+          id: 3,
+          kategori: "Rutin",
+          judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz",
+          pemateri: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله",
+          waktu: "Setiap Selasa Malam • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah."
+        },
+        {
+          id: 4,
+          kategori: "Rutin",
+          judul: "Kitab Aqidah Thahawiyah",
+          pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
+          waktu: "Setiap Rabu Malam • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi."
+        },
+        {
+          id: 5,
+          kategori: "Rutin",
+          judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah",
+          pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله",
+          waktu: "Setiap Kamis Malam • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat."
+        },
+        {
+          id: 6,
+          kategori: "Rutin",
+          judul: "Khutbah dan Shalat Jum'at",
+          pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
+          waktu: "Jum'at • Waktu Shalat Jum'at",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah."
+        },
+        {
+          id: 7,
+          kategori: "Rutin",
+          judul: "Kitab Suwar Min Hayati Tabi'in",
+          pemateri: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله",
+          waktu: "Setiap Jum'at Malam • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga."
+        },
+        {
+          id: 8,
+          kategori: "Rutin",
+          judul: "Kitab Silsilah A'malul Qulub",
+          pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
+          waktu: "Setiap Sabtu Pagi • Ba'da Subuh",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Pembahasan amalan-amalan hati seperti ikhlas, tawakal, cinta, takut, dan berharap kepada Allah."
+        },
+        {
+          id: 9,
+          kategori: "Rutin",
+          judul: "Ahadits Ishlahil Qulub",
+          pemateri: "Al-Ustadz Abu Fairuz, Lc., M.A. حَفِظَهُ الله",
+          waktu: "Sabtu Malam (Pekan 1 & 4) • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Kajian hadis-hadis Nabi ﷺ tentang penyucian, perbaikan, dan amalan hati."
+        },
+        {
+          id: 10,
+          kategori: "Rutin",
+          judul: "Kitab Tafsir Al-Qur'an",
+          pemateri: "Al-Ustadz Ferry Ansor, B.A. حَفِظَهُ الله",
+          waktu: "Sabtu Malam (Pekan 2 & 3) • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Penjelasan makna ayat-ayat Al-Qur'an agar dapat dipahami dan diamalkan dalam kehidupan."
+        },
+        {
+          id: 11,
+          kategori: "Rutin",
+          judul: "Syarah Kitab Al-Kabair",
+          pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله",
+          waktu: "Setiap Ahad Pagi • Ba'da Subuh",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Penjelasan tentang dosa-dosa besar, bahaya dan akibatnya, serta peringatan agar seorang muslim menjauhinya."
+        },
+        {
+          id: 12,
+          kategori: "Rutin",
+          judul: "Syarah Riyadhush Shalihin",
+          pemateri: "Al-Ustadz Abu Ahmad Supiandi حَفِظَهُ الله",
+          waktu: "Setiap Ahad Malam • Ba'da Maghrib",
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: "Penjelasan hadis-hadis pilihan tentang keimanan, ibadah, akhlak, dan amalan saleh."
+        },
+        {
+          id: 13,
+          kategori: "Tematik",
+          judul: "Kajian Islam Anak (KAI)",
+          pemateri: "Al-Ustadz Muhammad Ridwan, S.Li. & Al-Ustadz Zulkifli, S.Pd., Gr. حَفِظَهُمَا الله",
+          waktu: "Sesuai Jadwal KAI • Pagi",
+          lokasi: "Masjid Jabal Rahmah",
+          deskripsi: "Pembinaan adab dan pengenalan ilmu agama untuk anak-anak dengan cara yang menyenangkan."
+        },
+        {
+          id: 14,
+          kategori: "Tematik",
+          judul: "Kajian Muslimah",
+          pemateri: "Al-Ustadz Mardoni Saputra, Lc. حَفِظَهُ الله",
+          waktu: "Sesuai Jadwal • Ba'da Dhuha / Pagi",
+          lokasi: "Ruang Muslimah Masjid Jabal Rahmah",
+          deskripsi: "Kajian khusus muslimah untuk menambah ilmu agama dan membangun keluarga yang sakinah."
+        },
+        {
+          id: 15,
+          kategori: "Tematik",
+          judul: "Tabligh Akbar: Untukmu yang Ingin Masuk Surga",
+          pemateri: "Al-Ustadz Farhan Abu Furaihan حَفِظَهُ الله",
+          waktu: "Sesuai Jadwal Tabligh Akbar • Ba'da Maghrib",
+          lokasi: "Ruang Utama & Teras Masjid Jabal Rahmah",
+          deskripsi: "Kajian tematik spesial terbuka untuk umum, muslimin dan muslimah."
+        }
+      ],
+      rekening_infaq: {
+        nama_bank: "Bank Syariah Indonesia (BSI)",
+        nomor_rekening: "7183377218",
+        atas_nama: "Masjid Jabal Rahmah"
+      },
+      program_donasi: [
+        {
+          judul: "Pengadaan Karpet Masjid",
+          kategori: "Pengadaan Karpet",
+          terkumpul: 19400000,
+          target: 596400000,
+          update: "Desember 2026",
+          keterangan: "Pengembangan fasilitas ruang ibadah utama dan sarana pendukung jamaah."
+        },
+        {
+          judul: "Pengadaan Kamera",
+          kategori: "Pengadaan Media",
+          terkumpul: 650000,
+          target: 41800000,
+          update: "22 Desember 2026",
+          keterangan: "Pemenuhan Kebutuhan Media dalam mengembangkan dakwah"
+        }
+      ],
+      dokumentasi: [
+        { judul: "", tanggal: "", gambar: "", keterangan: "" },
+        { judul: "", tanggal: "", gambar: "", keterangan: "" },
+        { judul: "", tanggal: "", gambar: "", keterangan: "" }
+      ],
+      sosial: {
+        instagram: "https://instagram.com/",
+        youtube: "https://youtube.com/",
+        whatsapp: "https://wa.me/6281234567890"
+      }
+    };
+
+    function buildFullHtml(cfgObj) {
+      const fontName = cfgObj.font_family || "Plus Jakarta Sans";
+      const fontQuery = encodeURIComponent(fontName).replace(/%20/g, "+");
+      const faviconUrl = cfgObj.logo_url || "logo.jpg";
+      const faviconType = faviconUrl.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
+      const configBlock = `        const SITE_CONFIG = ${JSON.stringify(cfgObj, null, 4)};`;
+
+      return `<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${cfgObj.nama_masjid} — Pusat Ibadah, Ilmu & Jamaah</title>
+    <link rel="icon" type="${faviconType}" href="${faviconUrl}">
+    <link rel="apple-touch-icon" href="${faviconUrl}">
+    <meta name="description" content="Website resmi ${cfgObj.nama_masjid}.">
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=${fontQuery}:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"${fontName}"', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0fdf4', 100: '#dcfce7', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 900: '#064e3b' },
+                        surface: '#FAFAFA'
+                    }
+                }
+            }
+        }
+    <\/script>
+    <style>
+        body { font-family: '${fontName}', sans-serif; background-color: #FAFAFA; color: #0F172A; -webkit-font-smoothing: antialiased; }
+        html.dark body { background-color: #020617; color: #F8FAFC; }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #10b981, #34d399); z-index: 100; transition: width 0.08s linear; pointer-events: none; }
+        @keyframes heroUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.07); } }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+        .hero-animate { opacity: 0; animation: heroUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .hero-delay-1 { animation-delay: 0.1s; } .hero-delay-2 { animation-delay: 0.22s; } .hero-delay-3 { animation-delay: 0.34s; } .hero-delay-4 { animation-delay: 0.46s; }
+        .ken-burns { animation: kenBurns 18s ease-in-out infinite alternate; will-change: transform; }
+        .float-ornament { animation: floatSlow 9s ease-in-out infinite; will-change: transform; }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        @keyframes activePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); } 50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } }
+        .prayer-active-pulse { animation: activePulse 2.8s ease-in-out infinite; }
+        .fade-in { animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-backdrop { background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.25s ease; }
+        .modal-backdrop.is-open { opacity: 1; }
+        .modal-panel { transform: scale(0.95) translateY(10px); opacity: 0; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+        .modal-backdrop.is-open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+            .reveal, .hero-animate { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-900 bg-surface text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-all duration-300" id="site-header">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#beranda" class="flex items-center gap-3 group min-w-0">
+                    <div id="header-logo-container" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden border border-slate-200/50 dark:border-slate-700 transition-transform duration-300 group-hover:scale-105 shrink-0">
+                        <svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span id="site-name-header" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-tight tracking-tight truncate"></span>
+                        <span id="site-tagline-header" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate"></span>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#beranda" data-txt="nav_beranda" class="hover:text-slate-900 dark:hover:text-white transition-colors"></a>
+                    <a href="#jadwal" data-txt="nav_jadwal" class="hover:text-slate-900 dark:hover:text-white transition-colors"></a>
+                    <a href="#kajian" data-txt="nav_kajian" class="hover:text-slate-900 dark:hover:text-white transition-colors"></a>
+                    <a href="#program-donasi" data-txt="nav_donasi" class="hover:text-slate-900 dark:hover:text-white transition-colors"></a>
+                    <a href="#dokumentasi" data-txt="nav_dok" class="hover:text-slate-900 dark:hover:text-white transition-colors"></a>
+                    <a href="#kontak" data-txt="nav_kontak" class="hover:text-slate-900 dark:hover:text-white transition-colors"></a>
+                </nav>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Ganti Mode Gelap/Terang">
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </button>
+                    <a href="#infaq" data-txt="nav_cta" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 dark:hover:bg-brand-500 hover:-translate-y-0.5 transition-all duration-200 shadow-sm"></a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-sm fade-in">
+            <a href="#beranda" data-txt="nav_beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"></a>
+            <a href="#jadwal" data-txt="nav_jadwal" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"></a>
+            <a href="#kajian" data-txt="nav_kajian" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"></a>
+            <a href="#program-donasi" data-txt="nav_donasi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"></a>
+            <a href="#dokumentasi" data-txt="nav_dok" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"></a>
+            <a href="#kontak" data-txt="nav_kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"></a>
+            <div class="pt-2"><a href="#infaq" data-txt="hero_btn_2" class="mobile-link flex items-center justify-center w-full px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 dark:bg-brand-600 rounded-full hover:bg-brand-600 transition-colors"></a></div>
+        </div>
+    </header>
+
+    <main>
+        <section id="beranda" class="pt-6 pb-8 md:pt-10 md:pb-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative rounded-[2rem] overflow-hidden bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
+                    <img id="hero-banner-img" src="" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-80 ken-burns">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent"></div>
+                    <svg class="float-ornament absolute top-6 right-6 sm:top-10 sm:right-10 w-24 h-24 sm:w-36 sm:h-36 text-brand-400/20 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><rect x="20" y="20" width="60" height="60"/><circle cx="50" cy="50" r="14"/>
+                    </svg>
+                    <div class="relative z-10 p-6 sm:p-10 md:p-12 max-w-2xl text-white">
+                        <div class="hero-animate hero-delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 mb-5">
+                            <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                            <span data-txt="hero_badge" class="text-[11px] sm:text-xs font-semibold tracking-wide"></span>
+                        </div>
+                        <h1 class="hero-animate hero-delay-2 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
+                            <span data-txt="hero_title_1"></span> <span data-txt="hero_title_accent" class="text-brand-400"></span> <span data-txt="hero_title_2"></span>
+                        </h1>
+                        <p data-txt="hero_desc" class="hero-animate hero-delay-3 text-sm sm:text-base text-slate-200 leading-relaxed mb-7 max-w-xl"></p>
+                        <div class="hero-animate hero-delay-4 flex flex-wrap items-center gap-3">
+                            <a href="#kajian" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-slate-900 bg-white rounded-full hover:bg-brand-50 hover:-translate-y-0.5 transition-all duration-200 shadow-sm"><span data-txt="hero_btn_1"></span> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+                            <a href="#infaq" data-txt="hero_btn_2" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-brand-600 rounded-full hover:bg-brand-500 hover:-translate-y-0.5 transition-all duration-200 shadow-sm"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jadwal" class="py-4 md:py-6">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8 shadow-sm transition-colors duration-300">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h2 data-txt="sholat_title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"></h2>
+                            <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Memuat tanggal...</p>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold w-fit">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span id="live-clock">--:-- WIB</span>
+                        </div>
+                    </div>
+                    <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kajian" class="py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span data-txt="kajian_badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3"></span>
+                        <h2 data-txt="kajian_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"></h2>
+                        <p data-txt="kajian_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl"></p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="kajian-filters">
+                        <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-brand-600 text-white transition-all duration-200">Semua</button>
+                        <button data-filter="Rutin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Rutin</button>
+                        <button data-filter="Tematik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Tematik</button>
+                        <button data-filter="Tahsin" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 transition-all duration-200">Tahsin</button>
+                    </div>
+                </div>
+                <div id="kajian-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <section id="infaq" class="py-10 md:py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal bg-slate-900 dark:bg-slate-900/90 dark:border dark:border-slate-800 rounded-[2rem] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none float-ornament"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <span data-txt="infaq_badge" class="inline-block px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-semibold mb-4"></span>
+                                <h2 data-txt="infaq_title" class="text-2xl sm:text-3xl font-bold tracking-tight mb-3"></h2>
+                                <p data-txt="infaq_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                            </div>
+                            <div id="infaq-slider" class="relative bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 overflow-hidden">
+                                <div id="infaq-slide-content" class="transition-opacity duration-300 min-h-[168px]"></div>
+                                <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/10">
+                                    <div id="infaq-dots" class="flex items-center gap-2"></div>
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="prevInfaqSlide()" aria-label="Slide sebelumnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+                                        <button onclick="nextInfaqSlide()" aria-label="Slide berikutnya" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/5 border border-white/10 rounded-2xl p-5">
+                                <div>
+                                    <p id="bank-name" class="text-xs text-slate-300 font-medium"></p>
+                                    <p id="bank-number" class="text-2xl font-extrabold tracking-tight text-white mt-0.5 tabular-nums"></p>
+                                    <p id="bank-holder" class="text-xs text-slate-400 mt-0.5"></p>
+                                </div>
+                                <button onclick="copyRekening()" class="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-900 bg-white rounded-xl hover:bg-brand-50 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    <span data-txt="infaq_copy_btn"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                            <div class="bg-white text-slate-900 rounded-3xl p-6 shadow-xl w-full max-w-xs text-center transition-transform duration-300 hover:-translate-y-1">
+                                <span data-txt="qris_box_title" class="text-[11px] font-bold uppercase tracking-wider text-slate-400"></span>
+                                <div class="aspect-square mt-4 mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-3 flex items-center justify-center overflow-hidden">
+                                    <img id="qris-img" src="" alt="QRIS" class="w-full h-full object-contain">
+                                </div>
+                                <p id="qris-label" class="text-sm font-bold text-slate-900"></p>
+                                <button onclick="openQrisModal()" data-txt="qris_btn" class="mt-3 w-full py-2.5 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-900 hover:text-white transition-all duration-200"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="program-donasi" class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span data-txt="donasi_badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3"></span>
+                        <h2 data-txt="donasi_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"></h2>
+                        <p data-txt="donasi_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl"></p>
+                    </div>
+                </div>
+                <div id="donasi-grid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <section id="dokumentasi" class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span data-txt="dok_badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3"></span>
+                        <h2 data-txt="dok_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"></h2>
+                        <p data-txt="dok_desc" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl"></p>
+                    </div>
+                </div>
+                <div id="dokumentasi-grid" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="kontak" class="reveal mt-16 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 pt-14 pb-8 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-100 dark:border-slate-800">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div id="footer-logo-container" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center overflow-hidden shrink-0"></div>
+                        <span id="footer-name" class="font-bold text-slate-900 dark:text-white text-base"></span>
+                    </div>
+                    <p data-txt="footer_desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm"></p>
+                </div>
+                <div class="md:col-span-4">
+                    <h4 data-txt="footer_addr_title" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4"></h4>
+                    <p id="footer-address" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3"></p>
+                    <p id="footer-email" class="text-sm text-slate-500 dark:text-slate-400"></p>
+                </div>
+                <div class="md:col-span-3">
+                    <h4 data-txt="footer_social_title" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4"></h4>
+                    <div class="flex flex-col space-y-2.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <a id="social-ig" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">Instagram</a>
+                        <a id="social-yt" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">YouTube</a>
+                        <a id="social-wa" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <p id="footer-copyright"></p>
+                <p data-txt="footer_note"></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="kajian-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
+            <button onclick="closeKajianModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-3"></span>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-2"></h3>
+            <p id="modal-speaker" class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-5"></p>
+            <div class="space-y-3 bg-surface dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700 mb-6 text-sm">
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-200"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span id="modal-time"></span></div>
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-200"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span id="modal-location"></span></div>
+            </div>
+            <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-7"></p>
+            <button onclick="closeKajianModal()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">Tutup Informasi</button>
+        </div>
+    </div>
+
+    <div id="qris-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 relative text-center">
+            <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            <span data-txt="qris_box_title" class="text-xs font-bold uppercase tracking-wider text-slate-400"></span>
+            <h3 id="qris-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-4"></h3>
+            <div class="aspect-square bg-white rounded-2xl border border-slate-100 p-4 flex items-center justify-center mb-5"><img id="qris-modal-img" src="" alt="QRIS Diperbesar" class="w-full h-full object-contain"></div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Dapat di-scan menggunakan semua aplikasi e-Wallet & Mobile Banking.</p>
+        </div>
+    </div>
+
+    <div id="foto-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
+            <button onclick="closeFotoModal()" aria-label="Tutup Foto" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-200 transition-colors shadow"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            <div class="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4 max-h-[65vh] flex items-center justify-center"><img id="foto-modal-img" src="" alt="Dokumentasi Kegiatan" class="w-full h-full object-contain max-h-[65vh]"></div>
+            <span id="foto-modal-date" class="text-xs font-semibold text-brand-600 dark:text-brand-400"></span>
+            <h3 id="foto-modal-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5 mb-1"></h3>
+            <p id="foto-modal-desc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700/50">
+            <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span id="toast-msg"></span>
+        </div>
+    </div>
+
+    <script>
+${configBlock}
+        const DEFAULT_BANNER_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="1200" height="600" fill="url(#bg)"/><circle cx="960" cy="140" r="240" fill="#10b981" opacity="0.14"/><path d="M880 260 C820 310 780 370 780 460 V540 H980 V460 C980 370 940 310 880 260 Z" fill="#10b981" opacity="0.2"/></svg>');
+        const DEFAULT_QRIS_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffffff"/><rect x="18" y="18" width="52" height="52" rx="6" fill="none" stroke="#0f172a" stroke-width="10"/><rect x="34" y="34" width="20" height="20" fill="#0f172a"/><rect x="130" y="18" width="52" height="52" rx="6" fill="none" stroke="#0f172a" stroke-width="10"/><rect x="146" y="34" width="20" height="20" fill="#0f172a"/><rect x="18" y="130" width="52" height="52" rx="6" fill="none" stroke="#0f172a" stroke-width="10"/><rect x="34" y="146" width="20" height="20" fill="#0f172a"/></svg>');
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') htmlEl.classList.add('dark');
+        function toggleTheme() { htmlEl.classList.toggle('dark'); localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light'); }
+        function formatRupiah(num) { return 'Rp ' + Number(num || 0).toLocaleString('id-ID'); }
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('scroll-progress').style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+            document.getElementById('site-header').classList.toggle('shadow-sm', scrollTop > 12);
+        }
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } });
+        }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+        function observeReveals() { document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el)); }
+        function applyConfig() {
+            const t = SITE_CONFIG.texts || {};
+            document.querySelectorAll('[data-txt]').forEach(el => {
+                const key = el.getAttribute('data-txt');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+            document.getElementById('toast-msg').textContent = t.toast_copy_msg || 'Nomor rekening berhasil disalin';
+            document.title = SITE_CONFIG.nama_masjid + ' — Pusat Ibadah, Ilmu & Jamaah';
+            document.getElementById('site-name-header').textContent = SITE_CONFIG.nama_masjid;
+            document.getElementById('site-tagline-header').textContent = SITE_CONFIG.tagline;
+            document.getElementById('footer-name').textContent = SITE_CONFIG.nama_masjid;
+            document.getElementById('footer-address').textContent = SITE_CONFIG.alamat;
+            document.getElementById('footer-email').textContent = SITE_CONFIG.email;
+            document.getElementById('footer-copyright').innerHTML = '&copy; ' + new Date().getFullYear() + ' ' + SITE_CONFIG.nama_masjid + '. Hak cipta dilindungi.';
+            if (SITE_CONFIG.logo_url) {
+                const logoImg = '<img src="' + SITE_CONFIG.logo_url + '" alt="Logo" class="w-full h-full object-cover">';
+                document.getElementById('header-logo-container').innerHTML = logoImg;
+                document.getElementById('footer-logo-container').innerHTML = logoImg;
+            }
+            document.getElementById('hero-banner-img').src = SITE_CONFIG.banner_url || DEFAULT_BANNER_SVG;
+            const qrisSrc = SITE_CONFIG.qris_url || DEFAULT_QRIS_SVG;
+            document.getElementById('qris-img').src = qrisSrc;
+            document.getElementById('qris-modal-img').src = qrisSrc;
+            document.getElementById('qris-label').textContent = SITE_CONFIG.nama_masjid;
+            document.getElementById('qris-modal-title').textContent = SITE_CONFIG.nama_masjid;
+            document.getElementById('bank-name').textContent = SITE_CONFIG.rekening_infaq.nama_bank;
+            document.getElementById('bank-number').textContent = SITE_CONFIG.rekening_infaq.nomor_rekening;
+            document.getElementById('bank-holder').textContent = 'a.n. ' + SITE_CONFIG.rekening_infaq.atas_nama;
+            document.getElementById('social-ig').href = SITE_CONFIG.sosial.instagram;
+            document.getElementById('social-yt').href = SITE_CONFIG.sosial.youtube;
+            document.getElementById('social-wa').href = SITE_CONFIG.sosial.whatsapp;
+        }
+        function updateClockAndPrayers() {
+            const nextLabel = (SITE_CONFIG.texts && SITE_CONFIG.texts.sholat_next_label) || 'Selanjutnya';
+            const now = new Date();
+            document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('live-clock').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' WIB';
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            let nextIdx = SITE_CONFIG.jadwal_sholat.findIndex(p => { const [h, m] = p.jam.split(':').map(Number); return (h * 60 + m) > currentMinutes; });
+            if (nextIdx === -1) nextIdx = 0;
+            document.getElementById('prayer-grid').innerHTML = SITE_CONFIG.jadwal_sholat.map((p, idx) => {
+                const isNext = idx === nextIdx;
+                return '<div class="rounded-2xl p-4 text-center transition-all duration-300 border hover:-translate-y-1 ' + (isNext ? 'bg-slate-900 dark:bg-brand-600 text-white border-slate-900 shadow-md prayer-active-pulse' : 'bg-surface dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-slate-700') + '"><div class="flex items-center justify-center gap-1.5 mb-1"><span class="text-xs font-semibold ' + (isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400') + '">' + p.nama + '</span></div><p class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums">' + p.jam + '</p><p class="text-[10px] font-medium mt-1 ' + (isNext ? 'text-slate-300' : 'text-transparent') + '">' + (isNext ? nextLabel : '-') + '</p></div>';
+            }).join('');
+        }
+        let currentInfaqSlide = 0, infaqSlideTimer;
+        function renderInfaqSlide(index) {
+            const list = SITE_CONFIG.program_donasi, contentEl = document.getElementById('infaq-slide-content'), dotsEl = document.getElementById('infaq-dots');
+            if (!list || !list.length || !contentEl) return;
+            const item = list[index], pct = item.target > 0 ? Math.min(100, Math.round((item.terkumpul / item.target) * 100)) : 0;
+            contentEl.style.opacity = '0';
+            setTimeout(() => {
+                contentEl.innerHTML = '<div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-0.5 rounded-full bg-brand-500/20 text-brand-300 text-[11px] font-semibold">#' + item.kategori + '</span><span class="text-[11px] text-slate-400">Update: ' + item.update + '</span></div><h3 class="text-base sm:text-lg font-bold text-white mb-1">' + item.judul + '</h3><p class="text-xs text-slate-300 mb-4 line-clamp-2">' + item.keterangan + '</p><div class="flex items-end justify-between gap-4 mb-2.5"><div><p class="text-[11px] text-slate-400 font-medium">Dana Terkumpul</p><p class="text-xl sm:text-2xl font-extrabold text-white mt-0.5 tabular-nums">' + formatRupiah(item.terkumpul) + '</p></div><div class="text-right"><p class="text-[11px] text-slate-400 font-medium">Target Kebutuhan</p><p class="text-sm font-semibold text-slate-200 mt-0.5 tabular-nums">' + formatRupiah(item.target) + '</p></div></div><div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full transition-all duration-700" style="width: ' + pct + '%"></div></div><p class="text-xs text-brand-400 font-semibold mt-2 tabular-nums">' + pct + '% tercapai</p>';
+                contentEl.style.opacity = '1';
+            }, 150);
+            if (dotsEl) dotsEl.innerHTML = list.map((_, i) => '<button onclick="goToInfaqSlide(' + i + ')" class="h-1.5 rounded-full transition-all duration-300 ' + (i === index ? 'w-6 bg-brand-400' : 'w-1.5 bg-white/30') + '"></button>').join('');
+        }
+        function nextInfaqSlide() { currentInfaqSlide = (currentInfaqSlide + 1) % SITE_CONFIG.program_donasi.length; renderInfaqSlide(currentInfaqSlide); resetInfaqTimer(); }
+        function prevInfaqSlide() { currentInfaqSlide = (currentInfaqSlide - 1 + SITE_CONFIG.program_donasi.length) % SITE_CONFIG.program_donasi.length; renderInfaqSlide(currentInfaqSlide); resetInfaqTimer(); }
+        function goToInfaqSlide(index) { currentInfaqSlide = index; renderInfaqSlide(currentInfaqSlide); resetInfaqTimer(); }
+        function resetInfaqTimer() { clearInterval(infaqSlideTimer); infaqSlideTimer = setInterval(() => { currentInfaqSlide = (currentInfaqSlide + 1) % SITE_CONFIG.program_donasi.length; renderInfaqSlide(currentInfaqSlide); }, 5000); }
+        function initInfaqSlider() { renderInfaqSlide(0); resetInfaqTimer(); const s = document.getElementById('infaq-slider'); if (s) { s.addEventListener('mouseenter', () => clearInterval(infaqSlideTimer)); s.addEventListener('mouseleave', () => resetInfaqTimer()); } }
+        function renderKajian(filter = 'Semua') {
+            const btnTxt = (SITE_CONFIG.texts && SITE_CONFIG.texts.kajian_btn) || 'Lihat Detail';
+            const emptyTxt = (SITE_CONFIG.texts && SITE_CONFIG.texts.kajian_empty) || 'Belum ada jadwal kajian di kategori ini.';
+            const list = filter === 'Semua' ? SITE_CONFIG.daftar_kajian : SITE_CONFIG.daftar_kajian.filter(item => item.kategori === filter);
+            document.getElementById('kajian-grid').innerHTML = list.length ? list.map((item, idx) => '<article style="animation-delay:' + (idx * 65) + 'ms" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 opacity-0 fade-in"><div><span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 ' + (item.kategori === 'Tematik' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' : item.kategori === 'Tahsin' ? 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400' : 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400') + '">#' + item.kategori + '</span><h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">' + item.judul + '</h3><p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-4">' + item.pemateri + '</p><div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6"><span>' + item.waktu + '</span></div></div><button onclick="openKajianModal(' + item.id + ')" class="w-full py-2.5 px-4 rounded-xl bg-surface dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-900 dark:hover:bg-brand-600 hover:text-white transition-all duration-200">' + btnTxt + '</button></article>').join('') : '<p class="col-span-full text-center text-sm text-slate-500 py-8">' + emptyTxt + '</p>';
+        }
+        function renderDonasi() {
+            const ctaTxt = (SITE_CONFIG.texts && SITE_CONFIG.texts.donasi_cta) || 'Salurkan →';
+            const c = document.getElementById('donasi-grid'); if (!c || !SITE_CONFIG.program_donasi) return;
+            c.innerHTML = SITE_CONFIG.program_donasi.map(item => {
+                const pct = item.target > 0 ? Math.min(100, Math.round((item.terkumpul / item.target) * 100)) : 0;
+                return '<article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300"><div><div class="flex items-center justify-between gap-2 mb-3"><span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400">#' + item.kategori + '</span><span class="text-[11px] text-slate-400">Update: ' + item.update + '</span></div><h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">' + item.judul + '</h3><p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6">' + item.keterangan + '</p></div><div><div class="flex items-end justify-between text-xs mb-2"><span class="font-bold text-slate-900 dark:text-white tabular-nums">' + formatRupiah(item.terkumpul) + '</span><span class="text-slate-400 tabular-nums">dari ' + formatRupiah(item.target) + '</span></div><div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full" style="width: ' + pct + '%"></div></div><div class="flex items-center justify-between mt-2.5"><span class="text-xs font-semibold text-brand-600 dark:text-brand-400 tabular-nums">' + pct + '% tercapai</span><a href="#infaq" class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-brand-600">' + ctaTxt + '</a></div></div></article>';
+            }).join('');
+        }
+        function renderDokumentasi() {
+            const c = document.getElementById('dokumentasi-grid'); if (!c || !SITE_CONFIG.dokumentasi) return;
+            c.innerHTML = SITE_CONFIG.dokumentasi.map((item, idx) => '<article onclick="openFotoModal(' + idx + ')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-brand-500/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300"><div class="aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden"><img src="' + item.gambar + '" alt="' + item.judul + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div><div class="p-5"><span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">' + item.tanggal + '</span><h3 class="text-base font-bold text-slate-900 dark:text-white mt-1 mb-1.5">' + item.judul + '</h3><p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">' + item.keterangan + '</p></div></article>').join('');
+        }
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('bg-slate-900', 'dark:bg-brand-600', 'text-white'); b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300'); });
+                btn.classList.add('bg-slate-900', 'dark:bg-brand-600', 'text-white'); btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+                renderKajian(btn.dataset.filter);
+            });
+        });
+        function showModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); requestAnimationFrame(() => m.classList.add('is-open')); document.body.style.overflow = 'hidden'; }
+        function hideModal(id) { const m = document.getElementById(id); m.classList.remove('is-open'); setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow = ''; }, 220); }
+        function openKajianModal(id) { const it = SITE_CONFIG.daftar_kajian.find(k => k.id === id); if (!it) return; document.getElementById('modal-badge').textContent = '#' + it.kategori; document.getElementById('modal-title').textContent = it.judul; document.getElementById('modal-speaker').textContent = it.pemateri; document.getElementById('modal-time').textContent = it.waktu; document.getElementById('modal-location').textContent = it.lokasi; document.getElementById('modal-desc').textContent = it.deskripsi; showModal('kajian-modal'); }
+        function closeKajianModal() { hideModal('kajian-modal'); }
+        function openQrisModal() { showModal('qris-modal'); }
+        function closeQrisModal() { hideModal('qris-modal'); }
+        function openFotoModal(idx) { const it = SITE_CONFIG.dokumentasi[idx]; if (!it) return; document.getElementById('foto-modal-img').src = it.gambar; document.getElementById('foto-modal-date').textContent = it.tanggal; document.getElementById('foto-modal-title').textContent = it.judul; document.getElementById('foto-modal-desc').textContent = it.keterangan; showModal('foto-modal'); }
+        function closeFotoModal() { hideModal('foto-modal'); }
+        ['kajian-modal', 'qris-modal', 'foto-modal'].forEach(id => document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) hideModal(id); }));
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn'), mobileMenu = document.getElementById('mobile-menu'), menuIconOpen = document.getElementById('menu-icon-open'), menuIconClose = document.getElementById('menu-icon-close');
+        mobileMenuBtn.addEventListener('click', () => { const isHidden = mobileMenu.classList.contains('hidden'); mobileMenu.classList.toggle('hidden'); menuIconOpen.classList.toggle('hidden', isHidden); menuIconClose.classList.toggle('hidden', !isHidden); });
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuIconOpen.classList.remove('hidden'); menuIconClose.classList.add('hidden'); }));
+        let toastTimer;
+        function copyRekening() {
+            const temp = document.createElement('textarea'); temp.value = SITE_CONFIG.rekening_infaq.nomor_rekening; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); document.body.removeChild(temp);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0', 'translate-y-4'); toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-4'); }, 2500);
+        }
+        applyConfig(); updateClockAndPrayers(); initInfaqSlider(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 30000);
+    <\/script>
+</body>
+</html>`;
+    }
+
+    let cfg = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY));
+        if (s && s.nama_masjid) {
+          s.texts = { ...defaultConfig.texts, ...(s.texts || {}) };
+          s.font_family = s.font_family || defaultConfig.font_family;
+          return s;
+        }
+      } catch (e) {}
+      return clone(defaultConfig);
+    })();
+
+    function updateCode() {
+      $("web-code-out").value = buildFullHtml(cfg);
+    }
+
+    function pushBasic() {
+      $("web-font_family").value = cfg.font_family || "Plus Jakarta Sans";
+      document.querySelectorAll("[data-wtxt]").forEach(el => {
+        const k = el.dataset.wtxt;
+        el.value = (cfg.texts && cfg.texts[k] !== undefined) ? cfg.texts[k] : (defaultConfig.texts[k] || "");
+      });
+
+      $("web-nama_masjid").value = cfg.nama_masjid || "";
+      $("web-tagline").value = cfg.tagline || "";
+      $("web-alamat").value = cfg.alamat || "";
+      $("web-email").value = cfg.email || "";
+      $("web-logo_url").value = cfg.logo_url || "";
+      $("web-banner_url").value = cfg.banner_url || "";
+      $("web-qris_url").value = cfg.qris_url || "";
+      $("web-nama_bank").value = cfg.rekening_infaq.nama_bank || "";
+      $("web-nomor_rekening").value = cfg.rekening_infaq.nomor_rekening || "";
+      $("web-atas_nama").value = cfg.rekening_infaq.atas_nama || "";
+      $("web-ig").value = cfg.sosial.instagram || "";
+      $("web-yt").value = cfg.sosial.youtube || "";
+      $("web-wa").value = cfg.sosial.whatsapp || "";
+
+      $("web-sholat-list").innerHTML = cfg.jadwal_sholat.map((p, i) => `
+        <div class="field">
+          <label>${esc(p.nama)}</label>
+          <input data-wsholat="${i}" value="${esc(p.jam)}" placeholder="04:42">
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-wsholat]").forEach(el => {
+        el.addEventListener("input", () => {
+          cfg.jadwal_sholat[+el.dataset.wsholat].jam = el.value.trim();
+          updateCode();
+        });
+      });
+    }
+
+    $("web-font_family").addEventListener("change", () => {
+      cfg.font_family = $("web-font_family").value;
+      updateCode();
+      showToast(`Font diubah ke ${cfg.font_family}`);
+    });
+
+    document.querySelectorAll("[data-wtxt]").forEach(el => {
+      el.addEventListener("input", () => {
+        cfg.texts = cfg.texts || {};
+        cfg.texts[el.dataset.wtxt] = el.value;
+        updateCode();
+      });
+    });
+
+    function renderDonasiList() {
+      $("web-donasi-list").innerHTML = cfg.program_donasi.map((d, i) => `
+        <div class="card-item">
+          <div class="session-top">
+            <strong>Program Donasi ${i + 1}</strong>
+            <button type="button" class="danger" data-wddel="${i}" style="padding:5px 10px;font-size:12px;">Hapus</button>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Judul Program</label><input data-wd="judul" data-wi="${i}" value="${esc(d.judul)}"></div>
+            <div class="field"><label>Kategori (tanpa #)</label><input data-wd="kategori" data-wi="${i}" value="${esc(d.kategori)}"></div>
+          </div>
+          <div class="grid3">
+            <div class="field"><label>Terkumpul (angka Rp)</label><input type="number" min="0" data-wd="terkumpul" data-wi="${i}" value="${Number(d.terkumpul) || 0}"></div>
+            <div class="field"><label>Target (angka Rp)</label><input type="number" min="0" data-wd="target" data-wi="${i}" value="${Number(d.target) || 0}"></div>
+            <div class="field"><label>Tanggal Update</label><input data-wd="update" data-wi="${i}" value="${esc(d.update)}" placeholder="22 Desember 2026"></div>
+          </div>
+          <div class="field" style="margin-bottom:0"><label>Keterangan Singkat</label><input data-wd="keterangan" data-wi="${i}" value="${esc(d.keterangan)}"></div>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-wd]").forEach(el => {
+        el.addEventListener("input", () => {
+          const k = el.dataset.wd;
+          const idx = +el.dataset.wi;
+          cfg.program_donasi[idx][k] = (k === "terkumpul" || k === "target") ? Math.max(0, Number(el.value) || 0) : el.value;
+          updateCode();
+        });
+      });
+      document.querySelectorAll("[data-wddel]").forEach(btn => {
+        btn.onclick = () => {
+          cfg.program_donasi.splice(+btn.dataset.wddel, 1);
+          renderDonasiList();
+          updateCode();
+        };
+      });
+    }
+
+    function renderDokList() {
+      $("web-dok-list").innerHTML = cfg.dokumentasi.map((d, i) => `
+        <div class="card-item">
+          <div class="session-top">
+            <strong>Dokumentasi ${i + 1}</strong>
+            <button type="button" class="danger" data-wkdel="${i}" style="padding:5px 10px;font-size:12px;">Hapus</button>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Judul Kegiatan</label><input data-wk="judul" data-wi="${i}" value="${esc(d.judul)}" placeholder="Contoh: Kajian Rutin Senin"></div>
+            <div class="field"><label>Tanggal</label><input data-wk="tanggal" data-wi="${i}" value="${esc(d.tanggal)}" placeholder="Contoh: 22 Desember 2026"></div>
+          </div>
+          <div class="field"><label>Nama File Gambar (di GitHub) / Link URL</label><input data-wk="gambar" data-wi="${i}" value="${esc(d.gambar)}" placeholder="Contoh: foto1.jpg atau https://..."></div>
+          <div class="field" style="margin-bottom:0"><label>Keterangan</label><input data-wk="keterangan" data-wi="${i}" value="${esc(d.keterangan)}" placeholder="Keterangan singkat kegiatan..."></div>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-wk]").forEach(el => {
+        el.addEventListener("input", () => {
+          cfg.dokumentasi[+el.dataset.wi][el.dataset.wk] = el.value;
+          updateCode();
+        });
+      });
+      document.querySelectorAll("[data-wkdel]").forEach(btn => {
+        btn.onclick = () => {
+          cfg.dokumentasi.splice(+btn.dataset.wkdel, 1);
+          renderDokList();
+          updateCode();
+        };
+      });
+    }
+
+    function renderKajianList() {
+      $("web-kajian-list").innerHTML = cfg.daftar_kajian.map((k, i) => `
+        <div class="card-item">
+          <div class="session-top">
+            <strong>Kajian #${i + 1}</strong>
+            <button type="button" class="danger" data-wkjdel="${i}" style="padding:5px 10px;font-size:12px;">Hapus</button>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="${i}" value="${esc(k.judul)}"></div>
+            <div class="field">
+              <label>Kategori</label>
+              <select data-wkj="kategori" data-wi="${i}">
+                <option value="Rutin" ${k.kategori === "Rutin" ? "selected" : ""}>Rutin</option>
+                <option value="Tematik" ${k.kategori === "Tematik" ? "selected" : ""}>Tematik</option>
+                <option value="Tahsin" ${k.kategori === "Tahsin" ? "selected" : ""}>Tahsin</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="${i}" value="${esc(k.pemateri)}"></div>
+            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="${i}" value="${esc(k.waktu)}"></div>
+          </div>
+          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="${i}" value="${esc(k.lokasi)}"></div>
+          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="${i}" rows="2">${esc(k.deskripsi)}</textarea></div>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-wkj]").forEach(el => {
+        el.addEventListener("input", () => {
+          cfg.daftar_kajian[+el.dataset.wi][el.dataset.wkj] = el.value;
+          updateCode();
+        });
+      });
+      document.querySelectorAll("[data-wkjdel]").forEach(btn => {
+        btn.onclick = () => {
+          cfg.daftar_kajian.splice(+btn.dataset.wkjdel, 1);
+          renderKajianList();
+          updateCode();
+        };
+      });
+    }
+
+    ["nama_masjid", "tagline", "alamat", "email", "logo_url", "banner_url", "qris_url"].forEach(k => {
+      $("web-" + k).addEventListener("input", () => { cfg[k] = $("web-" + k).value; updateCode(); });
+    });
+    ["nama_bank", "nomor_rekening", "atas_nama"].forEach(k => {
+      $("web-" + k).addEventListener("input", () => { cfg.rekening_infaq[k] = $("web-" + k).value; updateCode(); });
+    });
+    $("web-ig").addEventListener("input", () => { cfg.sosial.instagram = $("web-ig").value; updateCode(); });
+    $("web-yt").addEventListener("input", () => { cfg.sosial.youtube = $("web-yt").value; updateCode(); });
+    $("web-wa").addEventListener("input", () => { cfg.sosial.whatsapp = $("web-wa").value; updateCode(); });
+
+    $("web-sync-live").onclick = () => {
+      const liveList = window.MJR_GET_LIVE_JADWAL ? window.MJR_GET_LIVE_JADWAL() : [];
+      if (!liveList.length) return showToast("Data Tab Live kosong!");
+      if (!confirm(`Sinkronkan ${liveList.length} jadwal dari Tab Live ke Daftar Kajian Website?`)) return;
+      cfg.daftar_kajian = liveList.map((it, i) => {
+        const lower = `${it.label || ""} ${it.judul || ""} ${it.jenis || ""}`.toLowerCase();
+        let kategori = "Rutin";
+        if (lower.includes("tahsin")) kategori = "Tahsin";
+        else if (lower.includes("tabligh") || lower.includes("muslimah") || lower.includes("anak") || lower.includes("kai")) kategori = "Tematik";
+        return {
+          id: i + 1,
+          kategori,
+          judul: it.judul || "",
+          pemateri: it.ustadz || "",
+          waktu: `${it.hari || ""} • ${it.waktu || ""}`.trim(),
+          lokasi: "Ruang Utama Masjid Jabal Rahmah",
+          deskripsi: it.doa || it.hadits || "Terbuka untuk umum."
+        };
+      });
+      renderKajianList();
+      updateCode();
+      showToast("Daftar kajian website berhasil disinkronkan!");
+    };
+
+    $("web-download-html").onclick = () => {
+      const blob = new Blob([$("web-code-out").value], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("File index.html berhasil diunduh!");
+    };
+
+    $("web-add-donasi").onclick = () => {
+      cfg.program_donasi.push({ judul: "Program Baru", kategori: "Umum", terkumpul: 0, target: 10000000, update: "Desember 2026", keterangan: "Keterangan program." });
+      renderDonasiList();
+      updateCode();
+    };
+    $("web-add-dok").onclick = () => {
+      cfg.dokumentasi.push({ judul: "", tanggal: "", gambar: "", keterangan: "" });
+      renderDokList();
+      updateCode();
+    };
+    $("web-add-kajian").onclick = () => {
+      const nextId = cfg.daftar_kajian.length ? Math.max(...cfg.daftar_kajian.map(x => Number(x.id) || 0)) + 1 : 1;
+      cfg.daftar_kajian.push({ id: nextId, kategori: "Rutin", judul: "Judul Kajian Baru", pemateri: "Ustadz ...", waktu: "Setiap ... • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Deskripsi singkat kajian." });
+      renderKajianList();
+      updateCode();
+    };
+    $("web-save").onclick = () => {
+      localStorage.setItem(KEY, JSON.stringify(cfg));
+      $("web-status").textContent = "Perubahan website tersimpan di browser.";
+      showToast("Data Website disimpan!");
+    };
+    $("web-reset").onclick = () => {
+      if (!confirm("Kembalikan data website ke data default terbaru (15 kajian)?")) return;
+      localStorage.removeItem(KEY);
+      cfg = clone(defaultConfig);
+      pushBasic();
+      renderDonasiList();
+      renderDokList();
+      renderKajianList();
+      updateCode();
+      showToast("Data Website di-reset!");
+    };
+
+    pushBasic();
+    renderDonasiList();
+    renderDokList();
+    renderKajianList();
+    updateCode();
+  })();
+</script>
+</body>
+</html>
