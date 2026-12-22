@@ -3,439 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pusat Generator Media MJR — Masjid Jabal Rahmah</title>
+  <title>Generator Konten & Website MJR</title>
   <style>
     :root {
-      --g: #175b43;
-      --g2: #247354;
-      --ink: #1d2924;
-      --muted: #65736c;
-      --line: #dce5df;
-      --bg: #f3f6f4;
-      --white: #ffffff;
-      --soft: #eaf2ed;
-      --danger: #a33b36;
-      --accent-bg: #f0fdfa;
+      --g: #059669;
+      --g-dark: #047857;
+      --g-soft: #ecfdf5;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
     }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    header.app-header {
-      background: linear-gradient(120deg, #123f30, #267354);
-      color: #fff;
-      padding: 20px 16px 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .wrap { max-width: 1200px; margin: auto; padding: 0 16px; }
-    header.app-header h1 { font-size: 22px; margin: 0 0 4px; }
-    header.app-header p { margin: 0 0 16px; color: #e0eee6; font-size: 14px; }
-
-    /* NAV TABS */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      border: 0;
-      background: rgba(255,255,255,0.14);
-      color: #eef6f1;
-      padding: 11px 16px;
-      border-radius: 10px 10px 0 0;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn:hover { background: rgba(255,255,255,0.24); }
-    .tab-btn.active {
-      background: var(--bg);
-      color: var(--g);
-    }
-
-    main { padding: 22px 0 46px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.45; }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .brand h1 { margin: 0; font-size: 20px; color: #064e3b; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { padding: 10px 16px; border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.15s; }
+    .tab-btn:hover { border-color: var(--g); color: var(--g-dark); }
+    .tab-btn.active { background: var(--g); color: #fff; border-color: var(--g); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-      gap: 18px;
-      align-items: start;
-    }
-    .panel {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 18px;
-      box-shadow: 0 3px 12px rgba(23, 60, 42, 0.04);
-    }
-    h2 {
-      font-size: 17px;
-      margin: 0 0 14px;
-      color: var(--g);
-      border-bottom: 2px solid var(--soft);
-      padding-bottom: 8px;
-    }
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 13px;
-      margin: 0 0 5px;
-      color: #2f3e37;
-    }
-    input, textarea, select {
-      width: 100%;
-      border: 1px solid #cbd8d0;
-      border-radius: 9px;
-      padding: 9px 11px;
-      font: inherit;
-      font-size: 14px;
-      color: var(--ink);
-      background: #fff;
-      outline: none;
-    }
-    input:disabled { background: #f1f4f2; color: var(--muted); }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--g2);
-      box-shadow: 0 0 0 3px rgba(36, 115, 84, 0.14);
-    }
-    textarea { min-height: 70px; resize: vertical; }
+    .layout { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .preview-sticky { position: sticky; top: 16px; }
+    h2 { margin: 0 0 14px; font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: #0f172a; }
     .field { margin-bottom: 12px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g); box-shadow: 0 0 0 2px rgba(5,150,105,0.12); }
+    input:disabled { background: #f1f5f9; color: #475569; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 9px 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 13.5px;
-      transition: opacity 0.15s;
-    }
-    button:hover { opacity: 0.92; }
-    .primary { background: var(--g); color: #fff; }
-    .secondary { background: var(--soft); color: var(--g); }
-    .danger { background: #faeceb; color: var(--danger); }
-    .ghost { background: #f1f4f2; color: #34443b; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .note { font-size: 12px; color: var(--muted); margin-top: 9px; }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
-
-    /* TAB 1 & TAB 2: DAY CHIPS */
-    .days { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
-    .day {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .day.active { background: var(--g); color: #fff; border-color: var(--g); }
-
-    .session-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 6px;
-    }
-    .session-chip {
-      border: 1px solid #b6ddd3;
-      background: #fff;
-      color: var(--g);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .session-chip.active {
-      background: var(--g2);
-      color: #fff;
-      border-color: var(--g2);
-    }
-
-    .session, .card-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px;
-      margin: 10px 0;
-      background: #fbfdfb;
-    }
-    .session-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .checks { display: flex; gap: 14px; flex-wrap: wrap; margin: 12px 0; }
-    .checks label { display: flex; align-items: center; gap: 6px; font-weight: 500; margin: 0; font-size: 13px; }
-    .checks input { width: auto; }
-    .preview-sticky { position: sticky; top: 14px; }
-    .output-box {
-      white-space: pre-wrap;
-      background: #f8faf8;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 14px;
-      min-height: 280px;
-      font: 13.5px/1.6 Arial, sans-serif;
-      overflow-wrap: anywhere;
-    }
-    .code-area {
-      width: 100%;
-      background: #0f172a;
-      color: #e2e8f0;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 12px;
-      font: 12px/1.5 Consolas, Monaco, "Courier New", monospace;
-      resize: vertical;
-      white-space: pre;
-      overflow-x: auto;
-    }
-
-    /* TAB 2: LIVE */
-    .preset-box {
-      background: var(--accent-bg);
-      border: 1px solid #99f6e4;
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-    .preset-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .output-group { margin-bottom: 16px; }
-    .output-group:last-child { margin-bottom: 0; }
-    .output-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .output-header span { font-size: 13.5px; font-weight: 700; }
-    .output-area {
-      width: 100%;
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
-    details {
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 10px 12px;
-      background: #fafafa;
-    }
-    summary { font-size: 13px; font-weight: 700; cursor: pointer; color: var(--g); }
-    .sub-heading {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--g2);
-      font-weight: 800;
-      margin: 14px 0 8px;
-      padding-bottom: 4px;
-      border-bottom: 1px dashed var(--line);
-    }
-
-    /* TAB 3: INFAQ */
-    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 9px; }
-    .summary2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
-    .stat { background: #f5f8f6; border: 1px solid var(--line); border-radius: 11px; padding: 11px; }
-    .stat span { display: block; color: var(--muted); font-size: 12px; }
-    .stat strong { display: block; font-size: 16px; margin-top: 2px; overflow-wrap: anywhere; }
-    .donation {
-      display: grid;
-      grid-template-columns: 74px 1fr 1fr auto;
-      gap: 8px;
-      align-items: end;
-      border: 1px solid var(--line);
-      padding: 10px;
-      border-radius: 10px;
-      margin: 8px 0;
-    }
-    .donation .field { margin: 0; }
-    .donation input { padding: 8px; }
-    .warning {
-      background: #fff7e7;
-      border: 1px solid #f1d8a7;
-      color: #704d12;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin: 10px 0;
-    }
-    .info-box {
-      background: var(--accent-bg);
-      border: 1px solid #99f6e4;
-      color: #115e59;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 9999;
-    }
+    @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    button.primary { background: var(--g); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    button.primary:hover { background: var(--g-dark); }
+    button.secondary { background: #0f172a; color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    button.ghost { background: #e2e8f0; color: #1e293b; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    button.danger { background: var(--danger); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .days { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .day, .session-chip { padding: 7px 12px; border: 1px solid var(--border); background: #fff; border-radius: 99px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .day.active, .session-chip.active { background: var(--g); color: #fff; border-color: var(--g); }
+    .session, .card-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .session-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .donation { display: grid; grid-template-columns: 70px 1.2fr 1fr auto; gap: 8px; align-items: end; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; background: #f8fafc; }
+    @media (max-width: 640px) { .donation { grid-template-columns: 1fr 1fr; } }
+    .output-group { margin-bottom: 14px; }
+    .output-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+    .code-area, .output-area { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f8fafc; }
+    .output-box { white-space: pre-wrap; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; max-height: 460px; overflow-y: auto; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .summary2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .stat span { display: block; font-size: 11px; color: var(--muted); }
+    .stat strong { font-size: 15px; color: #0f172a; }
+    .warning { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 12px; }
+    .info-box { background: var(--g-soft); border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 14px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: #fff; }
+    summary { font-weight: 700; cursor: pointer; font-size: 14px; }
+    .sub-heading { font-weight: 700; font-size: 13px; margin: 12px 0 8px; color: var(--g-dark); }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 12px; }
+    .checks label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); cursor: pointer; }
+    .checks input[type="checkbox"] { width: auto; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px; opacity: 0; pointer-events: none; transition: 0.25s; font-size: 13px; z-index: 999; }
     .toast.show { opacity: 1; }
-
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-      .preview-sticky { position: static; }
-    }
-    @media (max-width: 540px) {
-      .grid2, .grid3, .summary, .summary2 { grid-template-columns: 1fr; }
-      .donation { grid-template-columns: 70px 1fr; }
-      .donation .amount { grid-column: 2; }
-      .donation .remove { grid-column: 1 / -1; }
-    }
   </style>
 </head>
 <body>
-
-<header class="app-header">
-  <div class="wrap">
-    <h1>Pusat Generator Media MJR</h1>
-    <p>Masjid Jabal Rahmah — Bengkong Nusantara, Batam (4 Alat dalam 1 Halaman)</p>
+<main class="container">
+  <div class="topbar">
+    <div class="brand">
+      <h1>Generator Konten &amp; Website MJR</h1>
+      <p>Masjid Jabal Rahmah • Caption Flyer, Deskripsi Live, Infaq Karpet &amp; Update Website</p>
+    </div>
     <div class="tabs">
-      <button class="tab-btn" data-tab="tab-flyer">📢 Caption Flyer Kajian</button>
-      <button class="tab-btn" data-tab="tab-live">🔴 Deskripsi Live & Link Sebar</button>
-      <button class="tab-btn" data-tab="tab-infaq">💝 Update Infaq Karpet</button>
-      <button class="tab-btn active" data-tab="tab-web">🌐 Update Website MJR</button>
+      <button type="button" class="tab-btn" data-tab="tab-flyer">1. Caption Flyer</button>
+      <button type="button" class="tab-btn" data-tab="tab-live">2. Deskripsi Live</button>
+      <button type="button" class="tab-btn" data-tab="tab-infaq">3. Update Infaq Karpet</button>
+      <button type="button" class="tab-btn active" data-tab="tab-web">4. Update Website MJR</button>
     </div>
   </div>
-</header>
 
-<main class="wrap">
-
-  <!-- ==================== TAB 1: CAPTION FLYER KAJIAN ==================== -->
+  <!-- ==================== TAB 1: CAPTION FLYER ==================== -->
   <section id="tab-flyer" class="tab-pane">
     <div class="layout">
       <div class="panel">
-        <h2>1. Pilih hari kajian</h2>
-        <div class="days" id="flyer-days"></div>
-        <div class="field">
-          <label for="flyer-dayTitle">Judul hari / label jadwal</label>
-          <input id="flyer-dayTitle" placeholder="Contoh: JADWAL KAJIAN HARI SENIN" />
-        </div>
-        <div class="field">
-          <label for="flyer-opening">Kalimat pembuka</label>
-          <textarea id="flyer-opening" placeholder="Contoh: InsyaAllah, akan dilaksanakan kajian rutin..."></textarea>
-        </div>
-        <hr />
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-          <h2 style="margin:0;border:0;padding:0">2. Materi dan pemateri</h2>
-          <button class="secondary" id="flyer-addSession" type="button">+ Tambah kajian</button>
-        </div>
+        <h2>1. Pilih Hari &amp; Edit Kajian</h2>
+        <div id="flyer-days" class="days"></div>
+        <div class="field"><label>Judul Hari</label><input id="flyer-dayTitle" /></div>
+        <div class="field"><label>Kalimat Pembuka</label><textarea id="flyer-opening" rows="2"></textarea></div>
         <div id="flyer-sessions"></div>
+        <button type="button" class="secondary" id="flyer-addSession">+ Tambah kajian</button>
         <hr />
-        <h2>3. Pengaturan caption</h2>
-        <div class="grid2">
-          <div class="field"><label for="flyer-location">Lokasi</label><input id="flyer-location" /></div>
-          <div class="field"><label for="flyer-audience">Keterangan peserta</label><input id="flyer-audience" /></div>
-        </div>
-        <div class="field"><label for="flyer-invitation">Ajakan / kalimat penutup utama</label><textarea id="flyer-invitation"></textarea></div>
-        <div class="field"><label for="flyer-closing">Penutup tambahan</label><input id="flyer-closing" /></div>
-        <div class="field"><label for="flyer-hashtags">Hashtag</label><input id="flyer-hashtags" /></div>
+        <h2>2. Pengaturan Umum Flyer</h2>
+        <div class="field"><label>Lokasi</label><input id="flyer-location" /></div>
+        <div class="field"><label>Peserta / Keterangan</label><input id="flyer-audience" /></div>
+        <div class="field"><label>Ajakan</label><textarea id="flyer-invitation" rows="2"></textarea></div>
+        <div class="field"><label>Penutup</label><input id="flyer-closing" /></div>
+        <div class="field"><label>Hashtags</label><input id="flyer-hashtags" /></div>
         <div class="checks">
-          <label><input type="checkbox" id="flyer-bismillah" /> Tampilkan Bismillah</label>
-          <label><input type="checkbox" id="flyer-showTitle" checked /> Tampilkan judul hari</label>
-          <label><input type="checkbox" id="flyer-showOpening" checked /> Tampilkan pembuka</label>
-          <label><input type="checkbox" id="flyer-showDescription" checked /> Tampilkan deskripsi materi</label>
-          <label><input type="checkbox" id="flyer-showAudience" checked /> Tampilkan keterangan peserta</label>
-          <label><input type="checkbox" id="flyer-showInvitation" checked /> Tampilkan ajakan</label>
-          <label><input type="checkbox" id="flyer-showClosing" checked /> Tampilkan penutup</label>
-          <label><input type="checkbox" id="flyer-showHashtags" checked /> Tampilkan hashtag</label>
+          <label><input type="checkbox" id="flyer-bismillah" /> Bismillah</label>
+          <label><input type="checkbox" id="flyer-showTitle" /> Judul</label>
+          <label><input type="checkbox" id="flyer-showOpening" /> Pembuka</label>
+          <label><input type="checkbox" id="flyer-showDescription" /> Deskripsi</label>
+          <label><input type="checkbox" id="flyer-showAudience" /> Peserta</label>
+          <label><input type="checkbox" id="flyer-showInvitation" /> Ajakan</label>
+          <label><input type="checkbox" id="flyer-showClosing" /> Penutup</label>
+          <label><input type="checkbox" id="flyer-showHashtags" /> Hashtag</label>
         </div>
         <div class="actions">
-          <button class="primary" id="flyer-save" type="button">💾 Simpan perubahan</button>
-          <button class="secondary" id="flyer-reset" type="button">↺ Kembalikan data awal</button>
+          <button type="button" class="primary" id="flyer-save">💾 Simpan perubahan</button>
+          <button type="button" class="danger" id="flyer-reset">↺ Reset awal</button>
         </div>
-        <p class="note" id="flyer-status">Perubahan disimpan di browser perangkat ini.</p>
+        <p id="flyer-status" class="note">Perubahan disimpan di browser setelah menekan Simpan.</p>
       </div>
-
       <div class="panel preview-sticky">
-        <h2>4. Preview caption flyer</h2>
-        <div id="flyer-output" class="output-box" aria-live="polite"></div>
+        <h2>3. Preview Caption Flyer</h2>
+        <div id="flyer-output" class="output-box"></div>
         <div class="actions">
-          <button class="primary" id="flyer-copy" type="button">Salin caption</button>
-          <button class="secondary" id="flyer-download" type="button">Unduh caption .txt</button>
+          <button type="button" class="primary" id="flyer-copy">Salin Caption</button>
+          <button type="button" class="secondary" id="flyer-download">Unduh .txt</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 2: DESKRIPSI LIVE & LINK SEBAR ==================== -->
+  <!-- ==================== TAB 2: DESKRIPSI LIVE ==================== -->
   <section id="tab-live" class="tab-pane">
     <div class="layout">
       <div class="panel">
-        <h2>1. Isi & Edit Data Kajian Live</h2>
-        <div class="preset-box">
-          <div class="preset-head">
-            <label style="margin:0;color:#0f766e;">Pilih Hari Kajian</label>
-            <button class="secondary" type="button" id="live-btnQuickAdd" style="padding:5px 10px;font-size:12px;">➕ Tambah Kajian Baru</button>
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <select id="live-daySelect"></select>
-          </div>
-          <div id="live-sessionWrap">
-            <label style="font-size:12px;color:#0f766e;margin-bottom:4px;">Kajian di hari ini:</label>
-            <div class="session-chips" id="live-sessionChips"></div>
-          </div>
-        </div>
-
+        <h2>1. Pilih Jadwal &amp; Edit Live</h2>
         <div class="grid2">
           <div class="field">
-            <label for="live-labelJudul">Label Hari (untuk pengelompokan)</label>
-            <input type="text" id="live-labelJudul" placeholder="Contoh: Senin malam" />
+            <label for="live-daySelect">Filter Hari / Kategori</label>
+            <select id="live-daySelect"></select>
           </div>
-          <div class="field">
-            <label for="live-jenisAcara">Header Link Sebar</label>
-            <input type="text" id="live-jenisAcara" value="LIVE KAJIAN RUTIN" />
+          <div class="field" style="display:flex;align-items:end">
+            <button type="button" class="secondary" id="live-btnQuickAdd" style="width:100%">+ Kajian Baru</button>
           </div>
         </div>
-
+        <div id="live-sessionWrap" class="field">
+          <label>Pilih Kajian</label>
+          <div id="live-sessionChips" class="days"></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="live-labelJudul">Label Hari / Grup</label>
+            <input type="text" id="live-labelJudul" />
+          </div>
+          <div class="field">
+            <label for="live-jenisAcara">Jenis Acara</label>
+            <input type="text" id="live-jenisAcara" />
+          </div>
+        </div>
         <div class="field">
           <label for="live-judul">Judul / Kitab Kajian</label>
           <input type="text" id="live-judul" />
         </div>
-
         <div class="field">
           <label for="live-ustadz">Nama Ustadz / Pemateri</label>
           <input type="text" id="live-ustadz" />
         </div>
-
         <div class="grid2">
           <div class="field">
             <label for="live-hari">Hari / Jadwal</label>
@@ -446,34 +182,28 @@
             <input type="text" id="live-waktu" />
           </div>
         </div>
-
         <div class="field">
           <label for="live-linkYT">Link YouTube (untuk Link Sebar)</label>
           <input type="url" id="live-linkYT" placeholder="https://youtube.com/live/..." />
         </div>
-
         <div class="field">
           <label for="live-linkFB">Link Facebook (untuk Link Sebar)</label>
           <input type="url" id="live-linkFB" placeholder="https://facebook.com/..." />
         </div>
-
         <div class="field">
           <label for="live-hadits">Pengingat / Hadits (Otomatis sesuai kajian)</label>
           <textarea id="live-hadits" rows="3"></textarea>
         </div>
-
         <div class="field">
           <label for="live-doa">Doa Penutup (Otomatis sesuai kajian)</label>
           <textarea id="live-doa" rows="3"></textarea>
         </div>
-
         <div class="field">
           <label for="live-hashtags">Hashtags</label>
           <input type="text" id="live-hashtags" />
         </div>
-
         <details>
-          <summary>Pengaturan Tambahan (Lokasi, Sosmed & Donasi)</summary>
+          <summary>Pengaturan Tambahan (Lokasi, Sosmed &amp; Donasi)</summary>
           <div style="margin-top: 12px;">
             <div class="field"><label for="live-lokasi">Lokasi</label><textarea id="live-lokasi" rows="2"></textarea></div>
             <div class="field"><label for="live-sosmed">Sosial Media (di Caption)</label><textarea id="live-sosmed" rows="3"></textarea></div>
@@ -481,7 +211,6 @@
             <button class="primary" type="button" id="live-btnSaveSettings">Simpan Pengaturan Tambahan</button>
           </div>
         </details>
-
         <div class="actions">
           <button class="primary" type="button" id="live-btnSave">💾 Simpan Perubahan</button>
           <button class="secondary" type="button" id="live-btnAddNew">➕ Simpan sbg Jadwal Baru</button>
@@ -501,7 +230,6 @@
           </div>
           <textarea id="live-outJudul" class="output-area" rows="2" readonly></textarea>
         </div>
-
         <div class="output-group">
           <div class="output-header">
             <span>📝 Caption / Description</span>
@@ -509,7 +237,6 @@
           </div>
           <textarea id="live-outCaption" class="output-area" rows="15" readonly></textarea>
         </div>
-
         <div class="output-group">
           <div class="output-header">
             <span>📢 Link Sebar (WhatsApp / Telegram)</span>
@@ -607,9 +334,9 @@
   <section id="tab-web" class="tab-pane active">
     <div class="layout">
       <div class="panel">
-        <h2>1. Edit Konten, Tulisan & Font Website MJR</h2>
+        <h2>1. Edit Konten, Tulisan &amp; Font Website MJR</h2>
         <div class="info-box">
-          <strong>Cara pakai:</strong> Ubah font, teks, logo, donasi, dokumentasi, atau kajian di bawah, lalu klik <strong>Salin Full index.html</strong> atau <strong>Unduh index.html</strong> di kanan. Langsung ganti seluruh isi file <code>index.html</code> di GitHub/VS Code kamu. Logo tab browser (<em>favicon</em>) otomatis mengikuti kolom <strong>File Logo</strong>.
+          <strong>Cara pakai:</strong> Ubah font, teks, logo, donasi, dokumentasi, kajian, hitung mundur, atau slide hadits di bawah, lalu klik <strong>Salin Full index.html</strong> atau <strong>Unduh index.html</strong> di kanan. Langsung ganti seluruh isi file <code>index.html</code> di GitHub/VS Code kamu. Logo tab browser (<em>favicon</em>) otomatis mengikuti kolom <strong>File Logo</strong>.
         </div>
 
         <details open>
@@ -635,8 +362,8 @@
           </div>
         </details>
 
-        <details open>
-          <summary>B. Semua Tulisan & Label Website</summary>
+        <details>
+          <summary>B. Semua Tulisan &amp; Label Website</summary>
           <div style="margin-top:10px">
             <div class="sub-heading">Menu Navigasi Atas</div>
             <div class="grid3">
@@ -679,7 +406,7 @@
               <div class="field"><label>Teks Kosong (Jika tidak ada)</label><input data-wtxt="kajian_empty"></div>
             </div>
 
-            <div class="sub-heading">Bagian Infaq & QRIS Utama</div>
+            <div class="sub-heading">Bagian Infaq &amp; QRIS Utama</div>
             <div class="grid2">
               <div class="field"><label>Badge Infaq</label><input data-wtxt="infaq_badge"></div>
               <div class="field"><label>Judul Infaq</label><input data-wtxt="infaq_title"></div>
@@ -718,7 +445,7 @@
         </details>
 
         <details>
-          <summary>C. Program Donasi & Slide Infaq Beranda</summary>
+          <summary>C. Program Donasi &amp; Slide Infaq Beranda</summary>
           <div style="margin-top:10px">
             <div id="web-donasi-list"></div>
             <button type="button" class="secondary" id="web-add-donasi">+ Tambah Program Donasi</button>
@@ -746,7 +473,7 @@
         </details>
 
         <details>
-          <summary>F. Jadwal Sholat, Identitas, Logo & Rekening</summary>
+          <summary>F. Jadwal Sholat, Identitas, Logo &amp; Rekening</summary>
           <div style="margin-top:12px">
             <div class="grid2">
               <div class="field"><label>Nama Masjid</label><input id="web-nama_masjid"></div>
@@ -755,10 +482,20 @@
             <div class="field"><label>Alamat</label><textarea id="web-alamat" rows="2"></textarea></div>
             <div class="grid2">
               <div class="field"><label>Email</label><input id="web-email"></div>
-              <div class="field"><label>File Logo & Favicon Tab (di GitHub / URL)</label><input id="web-logo_url"></div>
+              <div class="field"><label>File Logo &amp; Favicon Tab (di GitHub / URL)</label><input id="web-logo_url"></div>
             </div>
-            <div class="grid2">
-              <div class="field"><label>Banner Hero (kosongkan = default)</label><input id="web-banner_url"></div>
+            <div class="grid3">
+              <div class="field"><label>Banner Hero (kosongkan = animasi langit)</label><input id="web-banner_url"></div>
+              <div class="field">
+                <label>Animasi Langit Hero</label>
+                <select id="web-hero_sky_mode">
+                  <option value="auto">Otomatis (Sesuai Jam)</option>
+                  <option value="pagi">Selalu Pagi</option>
+                  <option value="siang">Selalu Siang</option>
+                  <option value="sore">Selalu Sore</option>
+                  <option value="malam">Selalu Malam</option>
+                </select>
+              </div>
               <div class="field"><label>File QRIS (di GitHub / URL)</label><input id="web-qris_url"></div>
             </div>
             <div class="grid3">
@@ -771,8 +508,54 @@
               <div class="field"><label>YouTube URL</label><input id="web-yt"></div>
               <div class="field"><label>WhatsApp URL</label><input id="web-wa"></div>
             </div>
-            <label style="margin-top:6px">Jadwal Sholat (Jam WIB)</label>
+            <label style="margin-top:6px;display:block;font-size:12px;font-weight:600;color:var(--muted)">Jadwal Sholat (Jam WIB)</label>
             <div id="web-sholat-list" class="grid3"></div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>G. Hitung Mundur Otomatis (Jadwal Shalat → Kajian Terdekat)</summary>
+          <div style="margin-top:12px">
+            <p class="note" style="margin-top:0">Otomatis menghitung mundur menuju <strong>shalat berikutnya</strong> berdasarkan jam di bagian <strong>F. Jadwal Sholat</strong>. Jika seluruh jadwal shalat hari ini sudah terlewat (setelah Isya), hitung mundur akan beralih ke <strong>jadwal kajian terdekat</strong> di bawah ini.</p>
+            <div class="checks" style="margin:6px 0 12px;">
+              <label><input type="checkbox" id="web-countdown-enabled" checked /> Aktifkan widget hitung mundur di website</label>
+            </div>
+            <div class="field">
+              <label>Judul Kajian Terdekat</label>
+              <input id="web-kajian-next-judul" placeholder="Contoh: Kajian Rutin: Kitab Aqidah Thahawiyah" />
+            </div>
+            <div class="field">
+              <label>Tema / Keterangan Kajian</label>
+              <input id="web-kajian-next-tema" placeholder="Contoh: Bersama Al-Ustadz Rahmat Nur Hidayat" />
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label>Tanggal Kajian</label>
+                <input type="date" id="web-kajian-next-tanggal" />
+              </div>
+              <div class="field">
+                <label>Jam Kajian (WIB)</label>
+                <input type="time" id="web-kajian-next-jam" />
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>H. Slide Hadits / Reminder Otomatis</summary>
+          <div style="margin-top:12px">
+            <p class="note" style="margin-top:0">Masukkan <strong>5–10 sepenggal hadits/reminder</strong> beserta sumbernya. Ditampilkan bergantian otomatis di website dengan animasi <em>fade</em> halus dan indikator titik (<em>dots</em>).</p>
+            <div class="grid2" style="align-items:end;margin-bottom:10px;">
+              <div class="field" style="margin-bottom:0">
+                <label>Durasi ganti otomatis (detik)</label>
+                <input type="number" min="2" max="60" id="web-hadits-durasi" />
+              </div>
+              <div class="checks" style="margin:0 0 8px;">
+                <label><input type="checkbox" id="web-hadits-enabled" checked /> Aktifkan slide hadits</label>
+              </div>
+            </div>
+            <div id="web-hadits-list"></div>
+            <button type="button" class="secondary" id="web-add-hadits">+ Tambah Hadits / Reminder</button>
           </div>
         </details>
 
@@ -797,7 +580,6 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <div id="toast" class="toast">Tersalin!</div>
@@ -1295,9 +1077,9 @@
     update();
   })();
 
-  /* ==================== TAB 4: UPDATE WEBSITE MJR (FULL HTML + SEMUA TEKS, FONT & FAVICON) ==================== */
+  /* ==================== TAB 4: UPDATE WEBSITE MJR ==================== */
   (function initWebUpdater() {
-    const KEY = "mjr_site_config_v3";
+    const KEY = "mjr_site_config_v4";
     const clone = o => JSON.parse(JSON.stringify(o));
 
     const defaultConfig = {
@@ -1309,6 +1091,24 @@
       logo_url: "logo.jpg",
       banner_url: "",
       qris_url: "qris rev.jpg",
+      hero_sky_mode: "auto",
+      countdown_enabled: true,
+      kajian_terdekat: {
+        judul: "Kajian Rutin: Kitab Aqidah Thahawiyah",
+        tema: "Bersama Al-Ustadz Rahmat Nur Hidayat",
+        tanggal: "2026-12-23",
+        jam: "18:30"
+      },
+      hadits_enabled: true,
+      hadits_durasi: 6,
+      daftar_hadits: [
+        { teks: "Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.", sumber: "HR. Al-Bukhari" },
+        { teks: "Barang siapa yang menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.", sumber: "HR. Muslim" },
+        { teks: "Barang siapa yang Allah kehendaki kebaikan padanya, niscaya Allah akan memahamkannya dalam perkara agama.", sumber: "HR. Al-Bukhari & Muslim" },
+        { teks: "Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Allah melihat kepada hati dan amalan kalian.", sumber: "HR. Muslim" },
+        { teks: "Sedekah tidaklah mengurangi harta sedikit pun.", sumber: "HR. Muslim" },
+        { teks: "Senyummu di hadapan saudaramu adalah sedekah.", sumber: "HR. At-Tirmidzi" }
+      ],
       texts: {
         nav_beranda: "Beranda",
         nav_jadwal: "Jadwal Sholat",
@@ -1358,141 +1158,21 @@
         { nama: "Isya", jam: "19:18" }
       ],
       daftar_kajian: [
-        {
-          id: 1,
-          kategori: "Tahsin",
-          judul: "Tahsin Al-Qur'an Karim",
-          pemateri: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله",
-          waktu: "Setiap Senin Malam • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf."
-        },
-        {
-          id: 2,
-          kategori: "Tahsin",
-          judul: "Kelas Tahsin Private",
-          pemateri: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله",
-          waktu: "Setiap Senin Malam • Ba'da Maghrib",
-          lokasi: "Ruang Kelas TPQ / Masjid Jabal Rahmah",
-          deskripsi: "Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf."
-        },
-        {
-          id: 3,
-          kategori: "Rutin",
-          judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz",
-          pemateri: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله",
-          waktu: "Setiap Selasa Malam • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah."
-        },
-        {
-          id: 4,
-          kategori: "Rutin",
-          judul: "Kitab Aqidah Thahawiyah",
-          pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
-          waktu: "Setiap Rabu Malam • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi."
-        },
-        {
-          id: 5,
-          kategori: "Rutin",
-          judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah",
-          pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله",
-          waktu: "Setiap Kamis Malam • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat."
-        },
-        {
-          id: 6,
-          kategori: "Rutin",
-          judul: "Khutbah dan Shalat Jum'at",
-          pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
-          waktu: "Jum'at • Waktu Shalat Jum'at",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah."
-        },
-        {
-          id: 7,
-          kategori: "Rutin",
-          judul: "Kitab Suwar Min Hayati Tabi'in",
-          pemateri: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله",
-          waktu: "Setiap Jum'at Malam • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga."
-        },
-        {
-          id: 8,
-          kategori: "Rutin",
-          judul: "Kitab Silsilah A'malul Qulub",
-          pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله",
-          waktu: "Setiap Sabtu Pagi • Ba'da Subuh",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Pembahasan amalan-amalan hati seperti ikhlas, tawakal, cinta, takut, dan berharap kepada Allah."
-        },
-        {
-          id: 9,
-          kategori: "Rutin",
-          judul: "Ahadits Ishlahil Qulub",
-          pemateri: "Al-Ustadz Abu Fairuz, Lc., M.A. حَفِظَهُ الله",
-          waktu: "Sabtu Malam (Pekan 1 & 4) • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Kajian hadis-hadis Nabi ﷺ tentang penyucian, perbaikan, dan amalan hati."
-        },
-        {
-          id: 10,
-          kategori: "Rutin",
-          judul: "Kitab Tafsir Al-Qur'an",
-          pemateri: "Al-Ustadz Ferry Ansor, B.A. حَفِظَهُ الله",
-          waktu: "Sabtu Malam (Pekan 2 & 3) • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Penjelasan makna ayat-ayat Al-Qur'an agar dapat dipahami dan diamalkan dalam kehidupan."
-        },
-        {
-          id: 11,
-          kategori: "Rutin",
-          judul: "Syarah Kitab Al-Kabair",
-          pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله",
-          waktu: "Setiap Ahad Pagi • Ba'da Subuh",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Penjelasan tentang dosa-dosa besar, bahaya dan akibatnya, serta peringatan agar seorang muslim menjauhinya."
-        },
-        {
-          id: 12,
-          kategori: "Rutin",
-          judul: "Syarah Riyadhush Shalihin",
-          pemateri: "Al-Ustadz Abu Ahmad Supiandi حَفِظَهُ الله",
-          waktu: "Setiap Ahad Malam • Ba'da Maghrib",
-          lokasi: "Ruang Utama Masjid Jabal Rahmah",
-          deskripsi: "Penjelasan hadis-hadis pilihan tentang keimanan, ibadah, akhlak, dan amalan saleh."
-        },
-        {
-          id: 13,
-          kategori: "Tematik",
-          judul: "Kajian Islam Anak (KAI)",
-          pemateri: "Al-Ustadz Muhammad Ridwan, S.Li. & Al-Ustadz Zulkifli, S.Pd., Gr. حَفِظَهُمَا الله",
-          waktu: "Sesuai Jadwal KAI • Pagi",
-          lokasi: "Masjid Jabal Rahmah",
-          deskripsi: "Pembinaan adab dan pengenalan ilmu agama untuk anak-anak dengan cara yang menyenangkan."
-        },
-        {
-          id: 14,
-          kategori: "Tematik",
-          judul: "Kajian Muslimah",
-          pemateri: "Al-Ustadz Mardoni Saputra, Lc. حَفِظَهُ الله",
-          waktu: "Sesuai Jadwal • Ba'da Dhuha / Pagi",
-          lokasi: "Ruang Muslimah Masjid Jabal Rahmah",
-          deskripsi: "Kajian khusus muslimah untuk menambah ilmu agama dan membangun keluarga yang sakinah."
-        },
-        {
-          id: 15,
-          kategori: "Tematik",
-          judul: "Tabligh Akbar: Untukmu yang Ingin Masuk Surga",
-          pemateri: "Al-Ustadz Farhan Abu Furaihan حَفِظَهُ الله",
-          waktu: "Sesuai Jadwal Tabligh Akbar • Ba'da Maghrib",
-          lokasi: "Ruang Utama & Teras Masjid Jabal Rahmah",
-          deskripsi: "Kajian tematik spesial terbuka untuk umum, muslimin dan muslimah."
-        }
+        { id: 1, kategori: "Tahsin", judul: "Tahsin Al-Qur'an Karim", pemateri: "Al-Ustadz Abu Fawwaz حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf." },
+        { id: 2, kategori: "Tahsin", judul: "Kelas Tahsin Private", pemateri: "Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله", waktu: "Setiap Senin Malam • Ba'da Maghrib", lokasi: "Ruang Kelas TPQ / Masjid Jabal Rahmah", deskripsi: "Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf." },
+        { id: 3, kategori: "Rutin", judul: "Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz", pemateri: "Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله", waktu: "Setiap Selasa Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah." },
+        { id: 4, kategori: "Rutin", judul: "Kitab Aqidah Thahawiyah", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Rabu Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi." },
+        { id: 5, kategori: "Rutin", judul: "Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah", pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", waktu: "Setiap Kamis Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat." },
+        { id: 6, kategori: "Rutin", judul: "Khutbah dan Shalat Jum'at", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Jum'at • Waktu Shalat Jum'at", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah." },
+        { id: 7, kategori: "Rutin", judul: "Kitab Suwar Min Hayati Tabi'in", pemateri: "Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله", waktu: "Setiap Jum'at Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga." },
+        { id: 8, kategori: "Rutin", judul: "Kitab Silsilah A'malul Qulub", pemateri: "Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله", waktu: "Setiap Sabtu Pagi • Ba'da Subuh", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Pembahasan amalan-amalan hati seperti ikhlas, tawakal, cinta, takut, dan berharap kepada Allah." },
+        { id: 9, kategori: "Rutin", judul: "Ahadits Ishlahil Qulub", pemateri: "Al-Ustadz Abu Fairuz, Lc., M.A. حَفِظَهُ الله", waktu: "Sabtu Malam (Pekan 1 & 4) • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Kajian hadis-hadis Nabi ﷺ tentang penyucian, perbaikan, dan amalan hati." },
+        { id: 10, kategori: "Rutin", judul: "Kitab Tafsir Al-Qur'an", pemateri: "Al-Ustadz Ferry Ansor, B.A. حَفِظَهُ الله", waktu: "Sabtu Malam (Pekan 2 & 3) • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan makna ayat-ayat Al-Qur'an agar dapat dipahami dan diamalkan dalam kehidupan." },
+        { id: 11, kategori: "Rutin", judul: "Syarah Kitab Al-Kabair", pemateri: "Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله", waktu: "Setiap Ahad Pagi • Ba'da Subuh", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan tentang dosa-dosa besar, bahaya dan akibatnya, serta peringatan agar seorang muslim menjauhinya." },
+        { id: 12, kategori: "Rutin", judul: "Syarah Riyadhush Shalihin", pemateri: "Al-Ustadz Abu Ahmad Supiandi حَفِظَهُ الله", waktu: "Setiap Ahad Malam • Ba'da Maghrib", lokasi: "Ruang Utama Masjid Jabal Rahmah", deskripsi: "Penjelasan hadis-hadis pilihan tentang keimanan, ibadah, akhlak, dan amalan saleh." },
+        { id: 13, kategori: "Tematik", judul: "Kajian Islam Anak (KAI)", pemateri: "Al-Ustadz Muhammad Ridwan, S.Li. & Al-Ustadz Zulkifli, S.Pd., Gr. حَفِظَهُمَا الله", waktu: "Sesuai Jadwal KAI • Pagi", lokasi: "Masjid Jabal Rahmah", deskripsi: "Pembinaan adab dan pengenalan ilmu agama untuk anak-anak dengan cara yang menyenangkan." },
+        { id: 14, kategori: "Tematik", judul: "Kajian Muslimah", pemateri: "Al-Ustadz Mardoni Saputra, Lc. حَفِظَهُ الله", waktu: "Sesuai Jadwal • Ba'da Dhuha / Pagi", lokasi: "Ruang Muslimah Masjid Jabal Rahmah", deskripsi: "Kajian khusus muslimah untuk menambah ilmu agama dan membangun keluarga yang sakinah." },
+        { id: 15, kategori: "Tematik", judul: "Tabligh Akbar: Untukmu yang Ingin Masuk Surga", pemateri: "Al-Ustadz Farhan Abu Furaihan حَفِظَهُ الله", waktu: "Sesuai Jadwal Tabligh Akbar • Ba'da Maghrib", lokasi: "Ruang Utama & Teras Masjid Jabal Rahmah", deskripsi: "Kajian tematik spesial terbuka untuk umum, muslimin dan muslimah." }
       ],
       rekening_infaq: {
         nama_bank: "Bank Syariah Indonesia (BSI)",
@@ -1500,22 +1180,8 @@
         atas_nama: "Masjid Jabal Rahmah"
       },
       program_donasi: [
-        {
-          judul: "Pengadaan Karpet Masjid",
-          kategori: "Pengadaan Karpet",
-          terkumpul: 19400000,
-          target: 596400000,
-          update: "Desember 2026",
-          keterangan: "Pengembangan fasilitas ruang ibadah utama dan sarana pendukung jamaah."
-        },
-        {
-          judul: "Pengadaan Kamera",
-          kategori: "Pengadaan Media",
-          terkumpul: 650000,
-          target: 41800000,
-          update: "22 Desember 2026",
-          keterangan: "Pemenuhan Kebutuhan Media dalam mengembangkan dakwah"
-        }
+        { judul: "Pengadaan Karpet Masjid", kategori: "Pengadaan Karpet", terkumpul: 19400000, target: 596400000, update: "Desember 2026", keterangan: "Pengembangan fasilitas ruang ibadah utama dan sarana pendukung jamaah." },
+        { judul: "Pengadaan Kamera", kategori: "Pengadaan Media", terkumpul: 650000, target: 41800000, update: "22 Desember 2026", keterangan: "Pemenuhan Kebutuhan Media dalam mengembangkan dakwah" }
       ],
       dokumentasi: [
         { judul: "", tanggal: "", gambar: "", keterangan: "" },
@@ -1580,10 +1246,33 @@
         .prayer-active-pulse { animation: activePulse 2.8s ease-in-out infinite; }
         .fade-in { animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .hadits-fade { transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; }
         .modal-backdrop { background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.25s ease; }
         .modal-backdrop.is-open { opacity: 1; }
         .modal-panel { transform: scale(0.95) translateY(10px); opacity: 0; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
         .modal-backdrop.is-open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
+        /* --- ANIMASI LANGIT HERO DINAMIS --- */
+        .hero-sky-card { transition: background 1.2s ease; }
+        .hero-sky-card.pagi { background: linear-gradient(125deg, #064e3b 0%, #0d9488 55%, #f59e0b 120%); }
+        .hero-sky-card.siang { background: linear-gradient(125deg, #065f46 0%, #0f766e 45%, #0284c7 110%); }
+        .hero-sky-card.sore { background: linear-gradient(125deg, #062820 0%, #115e59 42%, #c2410c 85%, #f59e0b 115%); }
+        .hero-sky-card.malam { background: linear-gradient(125deg, #043227 0%, #03191b 55%, #030912 100%); }
+        .sky-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .sky-dome { position: absolute; right: 14%; bottom: -35px; width: 240px; height: 220px; background: rgba(0,0,0,0.22); border-radius: 50% 50% 0 0 / 70% 70% 0 0; transition: background 1.2s ease; }
+        .hero-sky-card.sore .sky-dome { background: rgba(15,10,8,0.45); }
+        .sky-sun { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245,158,11,0) 100%); box-shadow: 0 0 80px 25px rgba(251,191,36,0.45); opacity: 0; transition: all 1.2s cubic-bezier(0.22,1,0.36,1); }
+        .hero-sky-card.pagi .sky-sun { opacity: 1; right: 12%; top: 38%; transform: scale(0.95); }
+        .hero-sky-card.siang .sky-sun { opacity: 1; right: 14%; top: 12%; transform: scale(1.1); animation: skyPulse 4s ease-in-out infinite alternate; }
+        .hero-sky-card.sore .sky-sun { opacity: 1; right: 19%; top: 58%; transform: scale(1.15); background: radial-gradient(circle, #fed7aa 0%, #ea580c 60%, rgba(234,88,12,0) 100%); box-shadow: 0 0 90px 30px rgba(234,88,12,0.55); }
+        @keyframes skyPulse { from { box-shadow: 0 0 70px 20px rgba(251,191,36,0.4); } to { box-shadow: 0 0 100px 35px rgba(253,224,71,0.55); } }
+        .sky-moon { position: absolute; right: 15%; top: 16%; width: 78px; height: 78px; border-radius: 50%; box-shadow: -18px 10px 0 0 #e2e8f0; filter: drop-shadow(0 0 18px rgba(226,232,240,0.55)); opacity: 0; transform: translateY(20px) rotate(-15deg); transition: all 1.2s ease; }
+        .hero-sky-card.malam .sky-moon { opacity: 1; transform: translateY(0) rotate(-15deg); }
+        .sky-star { position: absolute; background: #fff; border-radius: 50%; opacity: 0; transition: opacity 1s ease; }
+        .hero-sky-card.malam .sky-star { animation: skyTwinkle 3s ease-in-out infinite alternate; }
+        @keyframes skyTwinkle { 0% { opacity: 0.2; transform: scale(0.8); } 100% { opacity: 0.95; transform: scale(1.2); } }
+        .sky-cloud { position: absolute; background: rgba(255,255,255,0.14); border-radius: 999px; filter: blur(2px); opacity: 0; transition: opacity 1s ease; }
+        .hero-sky-card.pagi .sky-cloud, .hero-sky-card.siang .sky-cloud, .hero-sky-card.sore .sky-cloud { opacity: 1; animation: skyDrift 18s ease-in-out infinite alternate; }
+        @keyframes skyDrift { from { transform: translateX(0); } to { transform: translateX(-35px); } }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
             .reveal, .hero-animate { opacity: 1 !important; transform: none !important; }
@@ -1640,9 +1329,16 @@
     <main>
         <section id="beranda" class="pt-6 pb-8 md:pt-10 md:pb-12">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="relative rounded-[2rem] overflow-hidden bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
-                    <img id="hero-banner-img" src="" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-80 ken-burns">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent"></div>
+                <div id="heroCard" class="hero-sky-card malam relative rounded-[2rem] overflow-hidden border border-slate-200/60 dark:border-slate-800 shadow-sm min-h-[360px] sm:min-h-[440px] flex items-end">
+                    <img id="hero-banner-img" src="" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-80 ken-burns hidden">
+                    <div id="skyLayer" class="sky-layer">
+                        <div class="sky-sun"></div>
+                        <div class="sky-moon"></div>
+                        <div class="sky-cloud" style="width:160px;height:36px;right:8%;top:28%;"></div>
+                        <div class="sky-cloud" style="width:110px;height:26px;right:24%;top:42%;animation-delay:-6s;"></div>
+                        <div class="sky-dome"></div>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent z-[2] pointer-events-none"></div>
                     <svg class="float-ornament absolute top-6 right-6 sm:top-10 sm:right-10 w-24 h-24 sm:w-36 sm:h-36 text-brand-400/20 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
                         <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><rect x="20" y="20" width="60" height="60"/><circle cx="50" cy="50" r="14"/>
                     </svg>
@@ -1678,6 +1374,31 @@
                         </div>
                     </div>
                     <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
+
+                    <div id="countdown-banner" class="hidden mt-5 rounded-2xl bg-gradient-to-r from-slate-900 to-brand-900 dark:from-slate-800 dark:to-brand-900/80 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-800">
+                        <div>
+                            <span id="countdown-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-500/25 text-brand-300 text-[11px] font-semibold uppercase tracking-wide mb-1">Menuju Shalat</span>
+                            <p id="countdown-title" class="text-sm sm:text-base font-bold text-white leading-snug"></p>
+                            <p id="countdown-subtitle" class="text-xs text-slate-300 mt-0.5"></p>
+                        </div>
+                        <div class="shrink-0 text-left sm:text-right">
+                            <p class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Sisa Waktu</p>
+                            <p id="countdown-timer" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-300 tabular-nums">--:--:--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hadits-section" class="py-3 md:py-5 hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="hadits-card" class="reveal bg-gradient-to-br from-brand-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-brand-900/20 rounded-3xl border border-brand-200/60 dark:border-slate-800 p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-400 text-[11px] font-bold uppercase tracking-wider mb-4">Pengingat &amp; Hadits</span>
+                    <div class="min-h-[88px] flex flex-col items-center justify-center">
+                        <p id="hadits-text" class="hadits-fade text-base sm:text-lg md:text-xl font-semibold text-slate-800 dark:text-slate-100 leading-relaxed max-w-3xl mx-auto"></p>
+                        <p id="hadits-source" class="hadits-fade text-xs sm:text-sm font-bold text-brand-700 dark:text-brand-400 mt-3"></p>
+                    </div>
+                    <div id="hadits-dots" class="flex items-center justify-center gap-2 mt-5"></div>
                 </div>
             </div>
         </section>
@@ -1887,7 +1608,16 @@ ${configBlock}
                 document.getElementById('header-logo-container').innerHTML = logoImg;
                 document.getElementById('footer-logo-container').innerHTML = logoImg;
             }
-            document.getElementById('hero-banner-img').src = SITE_CONFIG.banner_url || DEFAULT_BANNER_SVG;
+            const bannerImg = document.getElementById('hero-banner-img');
+            const skyLayerEl = document.getElementById('skyLayer');
+            if (SITE_CONFIG.banner_url) {
+                bannerImg.src = SITE_CONFIG.banner_url;
+                bannerImg.classList.remove('hidden');
+                if (skyLayerEl) skyLayerEl.classList.add('hidden');
+            } else {
+                bannerImg.classList.add('hidden');
+                if (skyLayerEl) skyLayerEl.classList.remove('hidden');
+            }
             const qrisSrc = SITE_CONFIG.qris_url || DEFAULT_QRIS_SVG;
             document.getElementById('qris-img').src = qrisSrc;
             document.getElementById('qris-modal-img').src = qrisSrc;
@@ -1900,11 +1630,62 @@ ${configBlock}
             document.getElementById('social-yt').href = SITE_CONFIG.sosial.youtube;
             document.getElementById('social-wa').href = SITE_CONFIG.sosial.whatsapp;
         }
+        function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+        function updateCountdownBanner(now) {
+            const banner = document.getElementById('countdown-banner');
+            if (!banner) return;
+            if (SITE_CONFIG.countdown_enabled === false) { banner.classList.add('hidden'); return; }
+            const badgeEl = document.getElementById('countdown-badge');
+            const titleEl = document.getElementById('countdown-title');
+            const subEl = document.getElementById('countdown-subtitle');
+            const timerEl = document.getElementById('countdown-timer');
+            const list = SITE_CONFIG.jadwal_sholat || [];
+            let nextPrayer = null;
+            for (const p of list) {
+                if (!p.jam) continue;
+                const [h, m] = p.jam.split(':').map(Number);
+                const t = new Date(now);
+                t.setHours(h, m, 0, 0);
+                if (t > now) { nextPrayer = { nama: p.nama, jam: p.jam, target: t }; break; }
+            }
+            if (nextPrayer) {
+                const diff = nextPrayer.target - now;
+                const hrs = Math.floor(diff / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                badgeEl.textContent = 'Menuju Waktu Shalat';
+                titleEl.textContent = 'Shalat ' + nextPrayer.nama + ' (' + nextPrayer.jam + ' WIB)';
+                subEl.textContent = 'Mari bersiap menunaikan shalat tepat waktu di masjid.';
+                timerEl.textContent = pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs);
+                banner.classList.remove('hidden');
+                return;
+            }
+            const k = SITE_CONFIG.kajian_terdekat || {};
+            if (k.tanggal && k.jam) {
+                const kTarget = new Date(k.tanggal + 'T' + k.jam + ':00');
+                const diff = kTarget - now;
+                badgeEl.textContent = 'Kajian Terdekat';
+                titleEl.textContent = k.judul || 'Kajian Masjid Jabal Rahmah';
+                subEl.textContent = (k.tema ? k.tema + ' • ' : '') + kTarget.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' pukul ' + k.jam + ' WIB';
+                if (diff > 0) {
+                    const days = Math.floor(diff / 86400000);
+                    const hrs = Math.floor((diff % 86400000) / 3600000);
+                    const mins = Math.floor((diff % 3600000) / 60000);
+                    const secs = Math.floor((diff % 60000) / 1000);
+                    timerEl.textContent = (days > 0 ? days + 'h ' : '') + pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs);
+                } else {
+                    timerEl.textContent = 'Sedang / Telah Berlangsung';
+                }
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
         function updateClockAndPrayers() {
             const nextLabel = (SITE_CONFIG.texts && SITE_CONFIG.texts.sholat_next_label) || 'Selanjutnya';
             const now = new Date();
             document.getElementById('current-date-label').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('live-clock').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' WIB';
+            document.getElementById('live-clock').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds()) + ' WIB';
             const currentMinutes = now.getHours() * 60 + now.getMinutes();
             let nextIdx = SITE_CONFIG.jadwal_sholat.findIndex(p => { const [h, m] = p.jam.split(':').map(Number); return (h * 60 + m) > currentMinutes; });
             if (nextIdx === -1) nextIdx = 0;
@@ -1912,6 +1693,51 @@ ${configBlock}
                 const isNext = idx === nextIdx;
                 return '<div class="rounded-2xl p-4 text-center transition-all duration-300 border hover:-translate-y-1 ' + (isNext ? 'bg-slate-900 dark:bg-brand-600 text-white border-slate-900 shadow-md prayer-active-pulse' : 'bg-surface dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-slate-700') + '"><div class="flex items-center justify-center gap-1.5 mb-1"><span class="text-xs font-semibold ' + (isNext ? 'text-brand-400 dark:text-brand-100' : 'text-slate-500 dark:text-slate-400') + '">' + p.nama + '</span></div><p class="text-xl sm:text-2xl font-bold tracking-tight tabular-nums">' + p.jam + '</p><p class="text-[10px] font-medium mt-1 ' + (isNext ? 'text-slate-300' : 'text-transparent') + '">' + (isNext ? nextLabel : '-') + '</p></div>';
             }).join('');
+            updateCountdownBanner(now);
+        }
+        let currentHaditsIdx = 0, haditsTimer;
+        function renderHaditsSlide(index) {
+            const list = (SITE_CONFIG.daftar_hadits || []).filter(h => h && h.teks);
+            const sec = document.getElementById('hadits-section');
+            if (!sec || SITE_CONFIG.hadits_enabled === false || !list.length) { if (sec) sec.classList.add('hidden'); return; }
+            sec.classList.remove('hidden');
+            const textEl = document.getElementById('hadits-text');
+            const srcEl = document.getElementById('hadits-source');
+            const dotsEl = document.getElementById('hadits-dots');
+            const item = list[index % list.length];
+            textEl.style.opacity = '0'; textEl.style.transform = 'translateY(6px)';
+            srcEl.style.opacity = '0'; srcEl.style.transform = 'translateY(6px)';
+            setTimeout(() => {
+                textEl.textContent = '“' + item.teks + '”';
+                srcEl.textContent = item.sumber ? '— ' + item.sumber : '';
+                textEl.style.opacity = '1'; textEl.style.transform = 'translateY(0)';
+                srcEl.style.opacity = '1'; srcEl.style.transform = 'translateY(0)';
+            }, 250);
+            dotsEl.innerHTML = list.map((_, i) => '<button onclick="goToHaditsSlide(' + i + ')" aria-label="Hadits ' + (i + 1) + '" class="h-2 rounded-full transition-all duration-300 ' + (i === (index % list.length) ? 'w-6 bg-brand-600 dark:bg-brand-400' : 'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-brand-400') + '"></button>').join('');
+        }
+        function resetHaditsTimer() {
+            clearInterval(haditsTimer);
+            const list = (SITE_CONFIG.daftar_hadits || []).filter(h => h && h.teks);
+            if (SITE_CONFIG.hadits_enabled === false || list.length <= 1) return;
+            const durasiMs = Math.max(2, Number(SITE_CONFIG.hadits_durasi) || 6) * 1000;
+            haditsTimer = setInterval(() => {
+                currentHaditsIdx = (currentHaditsIdx + 1) % list.length;
+                renderHaditsSlide(currentHaditsIdx);
+            }, durasiMs);
+        }
+        function goToHaditsSlide(idx) {
+            currentHaditsIdx = idx;
+            renderHaditsSlide(currentHaditsIdx);
+            resetHaditsTimer();
+        }
+        function initHaditsSlider() {
+            renderHaditsSlide(0);
+            resetHaditsTimer();
+            const card = document.getElementById('hadits-card');
+            if (card) {
+                card.addEventListener('mouseenter', () => clearInterval(haditsTimer));
+                card.addEventListener('mouseleave', () => resetHaditsTimer());
+            }
         }
         let currentInfaqSlide = 0, infaqSlideTimer;
         function renderInfaqSlide(index) {
@@ -1973,7 +1799,39 @@ ${configBlock}
             const toast = document.getElementById('toast'); toast.classList.remove('opacity-0', 'translate-y-4'); toast.classList.add('opacity-100', 'translate-y-0');
             clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-4'); }, 2500);
         }
-        applyConfig(); updateClockAndPrayers(); initInfaqSlider(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 30000);
+        function initHeroSky() {
+            const heroCard = document.getElementById('heroCard');
+            const skyLayer = document.getElementById('skyLayer');
+            if (!heroCard || !skyLayer) return;
+            for (let i = 0; i < 24; i++) {
+                const star = document.createElement('div');
+                star.className = 'sky-star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.right = (Math.random() * 48) + '%';
+                star.style.top = (Math.random() * 65) + '%';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                skyLayer.appendChild(star);
+            }
+            const detectMode = () => {
+                const h = new Date().getHours();
+                if (h >= 5 && h < 11) return 'pagi';
+                if (h >= 11 && h < 15) return 'siang';
+                if (h >= 15 && h < 18) return 'sore';
+                return 'malam';
+            };
+            const applyMode = () => {
+                const setting = SITE_CONFIG.hero_sky_mode || 'auto';
+                const mode = setting === 'auto' ? detectMode() : setting;
+                heroCard.classList.remove('pagi', 'siang', 'sore', 'malam');
+                heroCard.classList.add(mode);
+            };
+            applyMode();
+            setInterval(applyMode, 600000);
+        }
+        initHeroSky();
+        applyConfig(); updateClockAndPrayers(); initHaditsSlider(); initInfaqSlider(); renderKajian('Semua'); renderDonasi(); renderDokumentasi(); observeReveals(); setInterval(updateClockAndPrayers, 1000);
     <\/script>
 </body>
 </html>`;
@@ -1985,6 +1843,11 @@ ${configBlock}
         if (s && s.nama_masjid) {
           s.texts = { ...defaultConfig.texts, ...(s.texts || {}) };
           s.font_family = s.font_family || defaultConfig.font_family;
+          s.kajian_terdekat = { ...defaultConfig.kajian_terdekat, ...(s.kajian_terdekat || {}) };
+          if (s.countdown_enabled === undefined) s.countdown_enabled = true;
+          if (s.hadits_enabled === undefined) s.hadits_enabled = true;
+          if (!s.hadits_durasi) s.hadits_durasi = 6;
+          if (!Array.isArray(s.daftar_hadits)) s.daftar_hadits = clone(defaultConfig.daftar_hadits);
           return s;
         }
       } catch (e) {}
@@ -2009,12 +1872,22 @@ ${configBlock}
       $("web-logo_url").value = cfg.logo_url || "";
       $("web-banner_url").value = cfg.banner_url || "";
       $("web-qris_url").value = cfg.qris_url || "";
+      $("web-hero_sky_mode").value = cfg.hero_sky_mode || "auto";
       $("web-nama_bank").value = cfg.rekening_infaq.nama_bank || "";
       $("web-nomor_rekening").value = cfg.rekening_infaq.nomor_rekening || "";
       $("web-atas_nama").value = cfg.rekening_infaq.atas_nama || "";
       $("web-ig").value = cfg.sosial.instagram || "";
       $("web-yt").value = cfg.sosial.youtube || "";
       $("web-wa").value = cfg.sosial.whatsapp || "";
+
+      $("web-countdown-enabled").checked = cfg.countdown_enabled !== false;
+      $("web-kajian-next-judul").value = (cfg.kajian_terdekat && cfg.kajian_terdekat.judul) || "";
+      $("web-kajian-next-tema").value = (cfg.kajian_terdekat && cfg.kajian_terdekat.tema) || "";
+      $("web-kajian-next-tanggal").value = (cfg.kajian_terdekat && cfg.kajian_terdekat.tanggal) || "";
+      $("web-kajian-next-jam").value = (cfg.kajian_terdekat && cfg.kajian_terdekat.jam) || "";
+
+      $("web-hadits-enabled").checked = cfg.hadits_enabled !== false;
+      $("web-hadits-durasi").value = cfg.hadits_durasi || 6;
 
       $("web-sholat-list").innerHTML = cfg.jadwal_sholat.map((p, i) => `
         <div class="field">
@@ -2043,6 +1916,42 @@ ${configBlock}
         updateCode();
       });
     });
+
+    $("web-countdown-enabled").addEventListener("change", () => { cfg.countdown_enabled = $("web-countdown-enabled").checked; updateCode(); });
+    $("web-kajian-next-judul").addEventListener("input", () => { cfg.kajian_terdekat = cfg.kajian_terdekat || {}; cfg.kajian_terdekat.judul = $("web-kajian-next-judul").value; updateCode(); });
+    $("web-kajian-next-tema").addEventListener("input", () => { cfg.kajian_terdekat = cfg.kajian_terdekat || {}; cfg.kajian_terdekat.tema = $("web-kajian-next-tema").value; updateCode(); });
+    $("web-kajian-next-tanggal").addEventListener("input", () => { cfg.kajian_terdekat = cfg.kajian_terdekat || {}; cfg.kajian_terdekat.tanggal = $("web-kajian-next-tanggal").value; updateCode(); });
+    $("web-kajian-next-jam").addEventListener("input", () => { cfg.kajian_terdekat = cfg.kajian_terdekat || {}; cfg.kajian_terdekat.jam = $("web-kajian-next-jam").value; updateCode(); });
+
+    $("web-hadits-enabled").addEventListener("change", () => { cfg.hadits_enabled = $("web-hadits-enabled").checked; updateCode(); });
+    $("web-hadits-durasi").addEventListener("input", () => { cfg.hadits_durasi = Math.max(2, Number($("web-hadits-durasi").value) || 6); updateCode(); });
+
+    function renderHaditsList() {
+      cfg.daftar_hadits = cfg.daftar_hadits || [];
+      $("web-hadits-list").innerHTML = cfg.daftar_hadits.map((h, i) => `
+        <div class="card-item">
+          <div class="session-top">
+            <strong>Hadits / Reminder ${i + 1}</strong>
+            <button type="button" class="danger" data-whdel="${i}" style="padding:5px 10px;font-size:12px;">Hapus</button>
+          </div>
+          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="${i}" rows="2">${esc(h.teks)}</textarea></div>
+          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="${i}" value="${esc(h.sumber)}" placeholder="Contoh: HR. Al-Bukhari"></div>
+        </div>
+      `).join("") || `<p class="note">Belum ada hadits/reminder. Klik "+ Tambah Hadits / Reminder".</p>`;
+      document.querySelectorAll("[data-wh]").forEach(el => {
+        el.addEventListener("input", () => {
+          cfg.daftar_hadits[+el.dataset.wi][el.dataset.wh] = el.value;
+          updateCode();
+        });
+      });
+      document.querySelectorAll("[data-whdel]").forEach(btn => {
+        btn.onclick = () => {
+          cfg.daftar_hadits.splice(+btn.dataset.whdel, 1);
+          renderHaditsList();
+          updateCode();
+        };
+      });
+    }
 
     function renderDonasiList() {
       $("web-donasi-list").innerHTML = cfg.program_donasi.map((d, i) => `
@@ -2154,6 +2063,10 @@ ${configBlock}
     ["nama_masjid", "tagline", "alamat", "email", "logo_url", "banner_url", "qris_url"].forEach(k => {
       $("web-" + k).addEventListener("input", () => { cfg[k] = $("web-" + k).value; updateCode(); });
     });
+    $("web-hero_sky_mode").addEventListener("change", () => {
+      cfg.hero_sky_mode = $("web-hero_sky_mode").value;
+      updateCode();
+    });
     ["nama_bank", "nomor_rekening", "atas_nama"].forEach(k => {
       $("web-" + k).addEventListener("input", () => { cfg.rekening_infaq[k] = $("web-" + k).value; updateCode(); });
     });
@@ -2195,6 +2108,13 @@ ${configBlock}
       showToast("File index.html berhasil diunduh!");
     };
 
+    $("web-add-hadits").onclick = () => {
+      cfg.daftar_hadits = cfg.daftar_hadits || [];
+      if (cfg.daftar_hadits.length >= 10) return showToast("Maksimal 10 hadits/reminder disarankan!");
+      cfg.daftar_hadits.push({ teks: "", sumber: "" });
+      renderHaditsList();
+      updateCode();
+    };
     $("web-add-donasi").onclick = () => {
       cfg.program_donasi.push({ judul: "Program Baru", kategori: "Umum", terkumpul: 0, target: 10000000, update: "Desember 2026", keterangan: "Keterangan program." });
       renderDonasiList();
@@ -2217,10 +2137,11 @@ ${configBlock}
       showToast("Data Website disimpan!");
     };
     $("web-reset").onclick = () => {
-      if (!confirm("Kembalikan data website ke data default terbaru (15 kajian)?")) return;
+      if (!confirm("Kembalikan data website ke data default terbaru (15 kajian + hadits)?")) return;
       localStorage.removeItem(KEY);
       cfg = clone(defaultConfig);
       pushBasic();
+      renderHaditsList();
       renderDonasiList();
       renderDokList();
       renderKajianList();
@@ -2229,6 +2150,7 @@ ${configBlock}
     };
 
     pushBasic();
+    renderHaditsList();
     renderDonasiList();
     renderDokList();
     renderKajianList();
