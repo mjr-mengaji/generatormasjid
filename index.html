@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- saved from url=(0075)file:///C:/Users/ghaza_j226byt/Downloads/MJR_MEDIA_CENTER_MULTI_KAJIAN.html -->
-<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generator Konten &amp; Website MJR</title>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Konten & Website MJR</title>
   <style>
     :root {
       --g: #059669;
@@ -277,48 +277,39 @@
       <p>Masjid Jabal Rahmah • Caption Flyer, Deskripsi Live, Infaq Karpet &amp; Update Website</p>
     </div>
     <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="tab-flyer">1. Caption Flyer</button>
+      <button type="button" class="tab-btn" data-tab="tab-flyer">1. Caption Flyer</button>
       <button type="button" class="tab-btn" data-tab="tab-live">2. Deskripsi Live</button>
       <button type="button" class="tab-btn" data-tab="tab-infaq">3. Update Infaq Karpet</button>
-      <button type="button" class="tab-btn" data-tab="tab-web">4. Update Website MJR</button>
+      <button type="button" class="tab-btn active" data-tab="tab-web">4. Update Website MJR</button>
     </div>
   </div>
 
   <!-- ==================== TAB 1: CAPTION FLYER ==================== -->
-  <section id="tab-flyer" class="tab-pane active">
+  <section id="tab-flyer" class="tab-pane">
     <div class="layout">
-      <div class="panel" style="">
-        <h2>1. Pilih Hari &amp; Edit Daftar Kajian</h2>
-        <p class="note">Satu hari bisa memuat beberapa kajian. Setiap kajian memiliki kolom ustadz/pemateri sendiri. Tambahkan sebanyak yang diperlukan, termasuk 4 kajian atau lebih dalam satu hari.</p>
-        <div id="flyer-days" class="days"><button type="button" class="day " data-fday="0">Senin</button><button type="button" class="day " data-fday="1">Selasa</button><button type="button" class="day " data-fday="2">Rabu</button><button type="button" class="day " data-fday="3">Kamis</button><button type="button" class="day active" data-fday="4">Jumat</button><button type="button" class="day " data-fday="5">Sabtu</button><button type="button" class="day " data-fday="6">Ahad</button></div>
-        <div class="field"><label>Judul Hari</label><input id="flyer-dayTitle"></div>
+      <div class="panel">
+        <h2>1. Pilih Hari &amp; Edit Kajian</h2>
+        <div id="flyer-days" class="days"></div>
+        <div class="field"><label>Judul Hari</label><input id="flyer-dayTitle" /></div>
         <div class="field"><label>Kalimat Pembuka</label><textarea id="flyer-opening" rows="2"></textarea></div>
-        <div id="flyer-sessionCount" class="note">1 kajian terdaftar pada hari Jumat.</div>
-        <div id="flyer-sessions">
-        <div class="session">
-          <div class="session-top"><strong>Kajian 1</strong><button class="danger" data-fremove="0" type="button">Hapus kajian</button></div>
-          <div class="field"><label>Nama kajian / kitab</label><input data-ffield="title" data-findex="0" value="Suwar Min Hayati Shahabah"></div>
-          <div class="field"><label>Nama pemateri</label><input data-ffield="speaker" data-findex="0" value="Ustadz Ahmad Wahib"></div>
-          <div class="field"><label>Waktu kajian</label><input data-ffield="time" data-findex="0" value="Ba'da Maghrib s.d. selesai"></div>
-          <div class="field"><label>Deskripsi materi</label><textarea data-ffield="description" data-findex="0">Kisah kehidupan para sahabat Nabi ﷺ yang penuh keteladanan dan pelajaran berharga.</textarea></div>
-        </div></div>
-        <button type="button" class="secondary" id="flyer-addSession">＋ Tambah kajian / ustadz pada hari ini</button>
-        <hr>
+        <div id="flyer-sessions"></div>
+        <button type="button" class="secondary" id="flyer-addSession">+ Tambah kajian</button>
+        <hr />
         <h2>2. Pengaturan Umum Flyer</h2>
-        <div class="field"><label>Lokasi</label><input id="flyer-location"></div>
-        <div class="field"><label>Peserta / Keterangan</label><input id="flyer-audience"></div>
+        <div class="field"><label>Lokasi</label><input id="flyer-location" /></div>
+        <div class="field"><label>Peserta / Keterangan</label><input id="flyer-audience" /></div>
         <div class="field"><label>Ajakan</label><textarea id="flyer-invitation" rows="2"></textarea></div>
-        <div class="field"><label>Penutup</label><input id="flyer-closing"></div>
-        <div class="field"><label>Hashtags</label><input id="flyer-hashtags"></div>
+        <div class="field"><label>Penutup</label><input id="flyer-closing" /></div>
+        <div class="field"><label>Hashtags</label><input id="flyer-hashtags" /></div>
         <div class="checks">
-          <label><input type="checkbox" id="flyer-bismillah"> Bismillah</label>
-          <label><input type="checkbox" id="flyer-showTitle"> Judul</label>
-          <label><input type="checkbox" id="flyer-showOpening"> Pembuka</label>
-          <label><input type="checkbox" id="flyer-showDescription"> Deskripsi</label>
-          <label><input type="checkbox" id="flyer-showAudience"> Peserta</label>
-          <label><input type="checkbox" id="flyer-showInvitation"> Ajakan</label>
-          <label><input type="checkbox" id="flyer-showClosing"> Penutup</label>
-          <label><input type="checkbox" id="flyer-showHashtags"> Hashtag</label>
+          <label><input type="checkbox" id="flyer-bismillah" /> Bismillah</label>
+          <label><input type="checkbox" id="flyer-showTitle" /> Judul</label>
+          <label><input type="checkbox" id="flyer-showOpening" /> Pembuka</label>
+          <label><input type="checkbox" id="flyer-showDescription" /> Deskripsi</label>
+          <label><input type="checkbox" id="flyer-showAudience" /> Peserta</label>
+          <label><input type="checkbox" id="flyer-showInvitation" /> Ajakan</label>
+          <label><input type="checkbox" id="flyer-showClosing" /> Penutup</label>
+          <label><input type="checkbox" id="flyer-showHashtags" /> Hashtag</label>
         </div>
         <div class="actions">
           <button type="button" class="primary" id="flyer-save">💾 Simpan perubahan</button>
@@ -326,28 +317,9 @@
         </div>
         <p id="flyer-status" class="note">Perubahan disimpan di browser setelah menekan Simpan.</p>
       </div>
-      <div class="panel preview-sticky" style="">
+      <div class="panel preview-sticky">
         <h2>3. Preview Caption Flyer</h2>
-        <div id="flyer-output" class="output-box">*📢 INFO KAJIAN RUTIN MASJID JABAL RAHMAH*
-
-*JADWAL KAJIAN HARI JUMAT*
-
-InsyaAllah, akan dilaksanakan kajian rutin bersama:
-
-🎙️ *Bersama: Ustadz Ahmad Wahib*
-📖 *Materi: Suwar Min Hayati Shahabah*
-Kisah kehidupan para sahabat Nabi ﷺ yang penuh keteladanan dan pelajaran berharga.
-⏰ Ba'da Maghrib s.d. selesai
-
-📍 Masjid Jabal Rahmah, Bengkong Nusantara – Batam
-
-*Terbuka untuk umum, muslimin dan muslimah. GRATIS!*
-
-Mari manfaatkan kesempatan ini untuk menuntut ilmu agama. Ajak keluarga, kerabat, dan sahabat untuk hadir bersama.
-
-Jazakumullahu khairan.
-
-#MasjidJabalRahmah #KajianRutin #MajelisIlmu #BatamMengaji</div>
+        <div id="flyer-output" class="output-box"></div>
         <div class="actions">
           <button type="button" class="primary" id="flyer-copy">Salin Caption</button>
           <button type="button" class="secondary" id="flyer-download">Unduh .txt</button>
@@ -359,68 +331,56 @@ Jazakumullahu khairan.
   <!-- ==================== TAB 2: DESKRIPSI LIVE ==================== -->
   <section id="tab-live" class="tab-pane">
     <div class="layout">
-      <div class="panel" style="">
+      <div class="panel">
         <h2>1. Pilih Jadwal &amp; Edit Live</h2>
-        <p class="note">Pilih hari untuk melihat seluruh kajian pada hari tersebut. Satu hari boleh memiliki beberapa jadwal live; setiap jadwal menyimpan judul, ustadz, waktu, dan materi masing-masing.</p>
         <div class="grid2">
           <div class="field">
             <label for="live-daySelect">Filter Hari / Kategori</label>
-            <select id="live-daySelect"><option value="Senin">Senin</option><option value="Selasa">Selasa</option><option value="Rabu">Rabu</option><option value="Kamis">Kamis</option><option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option><option value="Ahad" selected="">Ahad</option><option value="KAI">KAI</option><option value="Muslimah">Muslimah</option><option value="Tabligh Akbar">Tabligh Akbar</option></select>
+            <select id="live-daySelect"></select>
           </div>
           <div class="field" style="display:flex;align-items:end">
-            <button type="button" class="secondary" id="live-btnQuickAdd" style="width:100%">＋ Tambah kajian di hari terpilih</button>
+            <button type="button" class="secondary" id="live-btnQuickAdd" style="width:100%">+ Kajian Baru</button>
           </div>
         </div>
-        <div id="live-sessionWrap" class="field" style="display: block;">
-          <label>Daftar kajian pada hari terpilih</label>
-          <p id="live-sessionCount" class="note">4 jadwal live terdaftar pada hari Ahad. Klik salah satu untuk mengedit, atau tambah jadwal baru.</p>
-          <div id="live-sessionChips" class="days"><button type="button" class="session-chip " data-lidx="10">Syarah Kitab Al-Kabair — Ust. Abu Nida, S.Pd.I.</button><button type="button" class="session-chip " data-lidx="11">Syarah Riyadhush Shalihin — Ust. Abu Ahmad Supiandi</button><button type="button" class="session-chip " data-lidx="19">Kajian Islam Anak — Ust. Muhammad Ridwan, S.Li.</button><button type="button" class="session-chip active" data-lidx="20">Kajian Islam Anak — Ust. Zulkifli, S.Pd., Gr.</button></div>
+        <div id="live-sessionWrap" class="field">
+          <label>Pilih Kajian</label>
+          <div id="live-sessionChips" class="days"></div>
         </div>
         <div class="grid2">
           <div class="field">
             <label for="live-labelJudul">Label Hari / Grup</label>
-            <input type="text" id="live-labelJudul">
+            <input type="text" id="live-labelJudul" />
           </div>
           <div class="field">
             <label for="live-jenisAcara">Jenis Acara</label>
-            <input type="text" id="live-jenisAcara">
+            <input type="text" id="live-jenisAcara" />
           </div>
         </div>
         <div class="field">
           <label for="live-judul">Judul / Kitab Kajian</label>
-          <input type="text" id="live-judul">
+          <input type="text" id="live-judul" />
         </div>
         <div class="field">
           <label for="live-ustadz">Nama Ustadz / Pemateri</label>
-          <input type="text" id="live-ustadz">
+          <input type="text" id="live-ustadz" />
         </div>
         <div class="grid2">
           <div class="field">
             <label for="live-hari">Hari / Jadwal</label>
-            <input type="text" id="live-hari">
+            <input type="text" id="live-hari" />
           </div>
           <div class="field">
             <label for="live-waktu">Jam / Waktu</label>
-            <input type="text" id="live-waktu">
-          </div>
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="live-tglMasehi">Tanggal Masehi (untuk Khutbah Jumat)</label>
-            <input type="text" id="live-tglMasehi" placeholder="Jumat, 18 Desember 2026">
-          </div>
-          <div class="field">
-            <label for="live-tglHijri">Tanggal Hijriyah (untuk Khutbah Jumat)</label>
-            <input type="text" id="live-tglHijri" placeholder="09 Rajab 1448 H">
+            <input type="text" id="live-waktu" />
           </div>
         </div>
         <div class="field">
           <label for="live-linkYT">Link YouTube (untuk Link Sebar)</label>
-          <input type="url" id="live-linkYT" placeholder="https://youtube.com/live/...">
+          <input type="url" id="live-linkYT" placeholder="https://youtube.com/live/..." />
         </div>
         <div class="field">
           <label for="live-linkFB">Link Facebook (untuk Link Sebar)</label>
-          <input type="url" id="live-linkFB" placeholder="https://facebook.com/...">
+          <input type="url" id="live-linkFB" placeholder="https://facebook.com/..." />
         </div>
         <div class="field">
           <label for="live-hadits">Pengingat / Hadits (Otomatis sesuai kajian)</label>
@@ -432,7 +392,7 @@ Jazakumullahu khairan.
         </div>
         <div class="field">
           <label for="live-hashtags">Hashtags</label>
-          <input type="text" id="live-hashtags">
+          <input type="text" id="live-hashtags" />
         </div>
         <details>
           <summary>Pengaturan Tambahan (Lokasi, Sosmed &amp; Donasi)</summary>
@@ -445,7 +405,7 @@ Jazakumullahu khairan.
         </details>
         <div class="actions">
           <button class="primary" type="button" id="live-btnSave">💾 Simpan Perubahan</button>
-          <button class="secondary" type="button" id="live-btnAddNew">➕ Tambahkan ke daftar hari ini</button>
+          <button class="secondary" type="button" id="live-btnAddNew">➕ Simpan sbg Jadwal Baru</button>
           <button class="ghost" type="button" id="live-btnClearLinks">Kosongkan Link</button>
           <button class="danger" type="button" id="live-btnDelete">🗑️ Hapus Jadwal</button>
           <button class="danger" type="button" id="live-btnResetAll">↺ Reset Default</button>
@@ -453,49 +413,28 @@ Jazakumullahu khairan.
         <p class="note">*Perubahan disimpan otomatis di localStorage browser.</p>
       </div>
 
-      <div class="panel preview-sticky" style="">
+      <div class="panel preview-sticky">
         <h2>2. Hasil Siap Salin</h2>
         <div class="output-group">
           <div class="output-header">
             <span>📌 Judul Kajian</span>
             <button class="primary" type="button" onclick="copyById('live-outJudul', 'Judul kajian disalin!')">Salin Judul</button>
           </div>
-          <textarea id="live-outJudul" class="output-area" rows="2" readonly=""></textarea>
+          <textarea id="live-outJudul" class="output-area" rows="2" readonly></textarea>
         </div>
         <div class="output-group">
           <div class="output-header">
             <span>📝 Caption / Description</span>
             <button class="primary" type="button" onclick="copyById('live-outCaption', 'Caption disalin!')">Salin Caption</button>
           </div>
-          <textarea id="live-outCaption" class="output-area" rows="15" readonly=""></textarea>
+          <textarea id="live-outCaption" class="output-area" rows="15" readonly></textarea>
         </div>
         <div class="output-group">
           <div class="output-header">
             <span>📢 Link Sebar (WhatsApp / Telegram)</span>
             <button class="primary" type="button" onclick="copyById('live-outLinkSebar', 'Link sebar disalin!')">Salin Link Sebar</button>
           </div>
-          <textarea id="live-outLinkSebar" class="output-area" rows="11" readonly=""></textarea>
-        </div>
-        <div class="output-group">
-          <div class="output-header">
-            <span>🕌 Deskripsi Khutbah Jum'at</span>
-            <button class="primary" type="button" onclick="copyById('live-outKhutbah', 'Deskripsi khutbah disalin!')">Salin Khutbah</button>
-          </div>
-          <textarea id="live-outKhutbah" class="output-area" rows="16" readonly=""></textarea>
-        </div>
-        <div class="output-group">
-          <div class="output-header">
-            <span>🧕 Deskripsi Kajian Muslimah</span>
-            <button class="primary" type="button" onclick="copyById('live-outMuslimah', 'Deskripsi kajian muslimah disalin!')">Salin Kajian Muslimah</button>
-          </div>
-          <textarea id="live-outMuslimah" class="output-area" rows="14" readonly=""></textarea>
-        </div>
-        <div class="output-group">
-          <div class="output-header">
-            <span>🧒 Deskripsi Kajian Islam Anak</span>
-            <button class="primary" type="button" onclick="copyById('live-outAnak', 'Deskripsi kajian anak disalin!')">Salin Kajian Anak</button>
-          </div>
-          <textarea id="live-outAnak" class="output-area" rows="14" readonly=""></textarea>
+          <textarea id="live-outLinkSebar" class="output-area" rows="11" readonly></textarea>
         </div>
       </div>
     </div>
@@ -506,65 +445,47 @@ Jazakumullahu khairan.
     <div class="layout">
       <div class="panel">
         <h2>1. Informasi pengadaan</h2>
-        <div class="field"><label>Judul pengumuman</label><input id="inf-headline"></div>
-        <div class="field"><label>Nama masjid / panitia</label><input id="inf-org"></div>
+        <div class="field"><label>Judul pengumuman</label><input id="inf-headline" /></div>
+        <div class="field"><label>Nama masjid / panitia</label><input id="inf-org" /></div>
         <div class="grid2">
-          <div class="field"><label>Harga per meter (Rp)</label><input id="inf-priceM" type="number" min="0"></div>
-          <div class="field"><label>Jumlah meter kebutuhan</label><input id="inf-meters" type="number" min="0"></div>
+          <div class="field"><label>Harga per meter (Rp)</label><input id="inf-priceM" type="number" min="0" /></div>
+          <div class="field"><label>Jumlah meter kebutuhan</label><input id="inf-meters" type="number" min="0" /></div>
         </div>
         <div class="grid2">
-          <div class="field"><label>Target kebutuhan (otomatis)</label><input id="inf-targetView" disabled=""></div>
-          <div class="field"><label>Saldo awal minggu lalu (Rp)</label><input id="inf-opening" type="number" min="0"><small class="note">Saldo sebelumnya yang dibawa ke laporan minggu ini: Rp14.650.000.</small></div>
+          <div class="field"><label>Target kebutuhan (otomatis)</label><input id="inf-targetView" disabled /></div>
+          <div class="field"><label>Saldo awal minggu lalu (Rp)</label><input id="inf-opening" type="number" min="0" /><small class="note">Saldo sebelumnya yang dibawa ke laporan minggu ini: Rp14.650.000.</small></div>
         </div>
-        <div class="field"><label>Meter karpet yang sudah dibeli</label><input id="inf-bought" type="number" min="0"></div>
+        <div class="field"><label>Meter karpet yang sudah dibeli</label><input id="inf-bought" type="number" min="0" /></div>
         <div class="field"><label>Narasi pembuka</label><textarea id="inf-intro"></textarea></div>
         <div class="field"><label>Kalimat doa / penutup</label><textarea id="inf-prayer"></textarea></div>
-        <hr>
+        <hr />
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
           <h2 style="margin:0;border:0;padding:0">2. Daftar donasi</h2>
           <button class="secondary" id="inf-add" type="button">+ Tambah donasi</button>
         </div>
         <div class="grid2" style="margin-top:12px">
-          <div class="field"><label>Nomor awal</label><input id="inf-startNo" type="number" min="0"></div>
+          <div class="field"><label>Nomor awal</label><input id="inf-startNo" type="number" min="0" /></div>
           <div class="field" style="display:flex;align-items:end">
             <button class="ghost" id="inf-renum" type="button" style="width:100%">Atur ulang nomor dari nomor awal</button>
           </div>
         </div>
-        <div id="inf-donations">
-        <div class="donation">
-          <div class="field"><label>No.</label><input data-ino="0" type="number" min="0" value="28"></div>
-          <div class="field"><label>Nama donatur</label><input data-iname="0" value="Hamba Allah" placeholder="Hamba Allah"></div>
-          <div class="field amount"><label>Nominal (Rp)</label><input data-iamount="0" type="number" min="0" value="1000000"></div>
-          <button class="danger remove" data-idel="0" type="button">Hapus</button>
-        </div>
-        <div class="donation">
-          <div class="field"><label>No.</label><input data-ino="1" type="number" min="0" value="29"></div>
-          <div class="field"><label>Nama donatur</label><input data-iname="1" value="Hamba Allah" placeholder="Hamba Allah"></div>
-          <div class="field amount"><label>Nominal (Rp)</label><input data-iamount="1" type="number" min="0" value="150000"></div>
-          <button class="danger remove" data-idel="1" type="button">Hapus</button>
-        </div>
-        <div class="donation">
-          <div class="field"><label>No.</label><input data-ino="2" type="number" min="0" value="30"></div>
-          <div class="field"><label>Nama donatur</label><input data-iname="2" value="Hamba Allah" placeholder="Hamba Allah"></div>
-          <div class="field amount"><label>Nominal (Rp)</label><input data-iamount="2" type="number" min="0" value="200000"></div>
-          <button class="danger remove" data-idel="2" type="button">Hapus</button>
-        </div></div>
+        <div id="inf-donations"></div>
         <div class="actions"><button class="danger" id="inf-clearDonations" type="button">Hapus semua daftar</button></div>
-        <hr>
+        <hr />
         <h2>3. Informasi penyaluran</h2>
-        <div class="field"><label>Nama bank</label><input id="inf-bank"></div>
-        <div class="field"><label>Nomor rekening</label><input id="inf-account"></div>
-        <div class="field"><label>Atas nama rekening</label><input id="inf-accountName"></div>
+        <div class="field"><label>Nama bank</label><input id="inf-bank" /></div>
+        <div class="field"><label>Nomor rekening</label><input id="inf-account" /></div>
+        <div class="field"><label>Atas nama rekening</label><input id="inf-accountName" /></div>
         <div class="grid2">
-          <div class="field"><label>Kontak ikhwan</label><input id="inf-cpBro"></div>
-          <div class="field"><label>Link WhatsApp ikhwan</label><input id="inf-waBro"></div>
+          <div class="field"><label>Kontak ikhwan</label><input id="inf-cpBro" /></div>
+          <div class="field"><label>Link WhatsApp ikhwan</label><input id="inf-waBro" /></div>
         </div>
         <div class="grid2">
-          <div class="field"><label>Kontak akhwat</label><input id="inf-cpSis"></div>
-          <div class="field"><label>Link WhatsApp akhwat</label><input id="inf-waSis"></div>
+          <div class="field"><label>Kontak akhwat</label><input id="inf-cpSis" /></div>
+          <div class="field"><label>Link WhatsApp akhwat</label><input id="inf-waSis" /></div>
         </div>
-        <div class="field"><label>Nama panitia / penanggung jawab</label><input id="inf-committee"></div>
-        <div class="field"><label>Hashtag (opsional)</label><input id="inf-hashtags"></div>
+        <div class="field"><label>Nama panitia / penanggung jawab</label><input id="inf-committee" /></div>
+        <div class="field"><label>Hashtag (opsional)</label><input id="inf-hashtags" /></div>
         <div class="actions">
           <button class="primary" id="inf-save" type="button">💾 Simpan data</button>
           <button class="secondary" id="inf-reset" type="button">↺ Kembalikan data contoh</button>
@@ -575,65 +496,24 @@ Jazakumullahu khairan.
       <div class="panel preview-sticky">
         <h2>4. Ringkasan perolehan</h2>
         <div class="summary">
-          <div class="stat"><span>Kebutuhan</span><strong id="inf-vTarget">Rp&nbsp;596.400.000</strong></div>
-          <div class="stat"><span>Total saldo terkumpul</span><strong id="inf-vCollected">Rp&nbsp;20.750.000</strong></div>
-          <div class="stat"><span>Kekurangan</span><strong id="inf-vRemaining">Rp&nbsp;575.650.000</strong></div>
+          <div class="stat"><span>Kebutuhan</span><strong id="inf-vTarget">Rp0</strong></div>
+          <div class="stat"><span>Total saldo terkumpul</span><strong id="inf-vCollected">Rp0</strong></div>
+          <div class="stat"><span>Kekurangan</span><strong id="inf-vRemaining">Rp0</strong></div>
         </div>
         <div class="summary2">
-          <div class="stat"><span>Estimasi karpet terpenuhi</span><strong id="inf-vBuyable">19 meter</strong></div>
-          <div class="stat"><span>Sisa belum cukup 1m</span><strong id="inf-vLeftover">Rp&nbsp;800.000</strong></div>
+          <div class="stat"><span>Estimasi karpet terpenuhi</span><strong id="inf-vBuyable">0 meter</strong></div>
+          <div class="stat"><span>Sisa belum cukup 1m</span><strong id="inf-vLeftover">Rp0</strong></div>
         </div>
         <div class="stat" style="margin-bottom:14px">
           <span>Persentase tercapai</span>
-          <strong id="inf-vPercent">3,48%</strong>
+          <strong id="inf-vPercent">0%</strong>
           <div style="height:8px;background:#e3ebe5;border-radius:99px;margin-top:8px;overflow:hidden">
-            <div id="inf-bar" style="height: 100%; width: 3.47921%; background: var(--g); border-radius: 99px;"></div>
+            <div id="inf-bar" style="height:100%;width:0%;background:var(--g);border-radius:99px"></div>
           </div>
         </div>
-        <div id="inf-warning" class="warning" hidden=""></div>
+        <div id="inf-warning" class="warning" hidden></div>
         <h2>Preview pengumuman</h2>
-        <div id="inf-output" class="output-box" aria-live="polite">📢 UPDATE INFAQ PENGADAAN KARPET TAHAP 1 MASJID JABAL RAHMAH
-🕌
-﷽
-السلام عليكم ورحمة الله وبركاته
-
-Kami dari Pengurus Masjid Jabal Rahmah Bengkong Nusantara Batam, membuka kesempatan bagi kaum muslimin dan muslimah sekalian untuk ikut serta dalam amal jariyah, yaitu pengadaan karpet tahap 1 Masjid Jabal Rahmah.
-
-Adapun biaya yang diperlukan yaitu Rp&nbsp;596.400.000 (568 meter x Rp&nbsp;1.050.000 per meter).
-
-Alhamdulillah, berikut update infaq donasi yang telah terkumpul:
-
-028. Hamba Allah Rp&nbsp;1.000.000
-029. Hamba Allah Rp&nbsp;150.000
-030. Hamba Allah Rp&nbsp;200.000
-
-Saldo awal minggu lalu: Rp&nbsp;19.400.000
-Infaq masuk minggu ini: Rp&nbsp;1.350.000
-Total saldo terkumpul: Rp&nbsp;20.750.000
-Kebutuhan: Rp&nbsp;596.400.000
-Kekurangan: Rp&nbsp;575.650.000
-Dengan total saldo terkumpul saat ini, estimasi karpet yang dapat dipenuhi adalah 19 meter (sisa saldo Rp&nbsp;800.000).
-
-Infaq pengadaan karpet tahap 1 dapat disalurkan langsung ke sekretariat MJR ataupun transfer melalui rekening:
-
-BSI / Bank Syariah Indonesia
-7183377218
-An. Masjid Jabal Rahmah
-➖➖➖➖➖➖➖➖➖➖
-Contact Person:
-Ikhwan
-Tengku Idrus Abu Abdurrohman
-https://wa.me/6281372126411
-
-Akhwat
-Ummu Intan - Mba Tri
-https://wa.me/6282288272450
-
-Semoga Allah Ta’ala memudahkan kaum muslimin dan muslimat untuk dapat berpartisipasi dalam amal jariyah ini.
-
-Jazaakumullahu khairan.
-
-Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</div>
+        <div id="inf-output" class="output-box" aria-live="polite"></div>
         <div class="actions">
           <button class="primary" id="inf-copy" type="button">Salin pengumuman</button>
           <button class="secondary" id="inf-download" type="button">Unduh .txt</button>
@@ -643,7 +523,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
   </section>
 
   <!-- ==================== TAB 4: UPDATE WEBSITE MJR ==================== -->
-  <section id="tab-web" class="tab-pane">
+  <section id="tab-web" class="tab-pane active">
     <div class="layout">
       <div class="panel">
         <h2>1. Edit Konten, Tulisan &amp; Font Website MJR</h2>
@@ -651,7 +531,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
           <strong>Cara pakai:</strong> Ubah font, teks, logo, donasi, dokumentasi, kajian, hitung mundur, atau slide hadits di bawah, lalu klik <strong>Salin Full index.html</strong> atau <strong>Unduh index.html</strong> di kanan. Langsung ganti seluruh isi file <code>index.html</code> di GitHub/VS Code kamu. Logo tab browser (<em>favicon</em>) otomatis mengikuti kolom <strong>File Logo</strong>.
         </div>
 
-        <details open="">
+        <details open>
           <summary>A. Pilihan Font Website (Google Fonts)</summary>
           <div style="margin-top:10px">
             <div class="field">
@@ -759,41 +639,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
         <details>
           <summary>C. Program Donasi &amp; Slide Infaq Beranda</summary>
           <div style="margin-top:10px">
-            <div id="web-donasi-list">
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Program Donasi 1</strong>
-            <button type="button" class="danger" data-wddel="0" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Program</label><input data-wd="judul" data-wi="0" value="Pengadaan Karpet Masjid"></div>
-            <div class="field"><label>Kategori (tanpa #)</label><input data-wd="kategori" data-wi="0" value="Pengadaan Karpet"></div>
-          </div>
-          <div class="grid3">
-            <div class="field"><label>Terkumpul (angka Rp)</label><input type="number" min="0" data-wd="terkumpul" data-wi="0" value="19400000"></div>
-            <div class="field"><label>Target (angka Rp)</label><input type="number" min="0" data-wd="target" data-wi="0" value="596400000"></div>
-            <div class="field"><label>Tanggal Update</label><input data-wd="update" data-wi="0" value="Desember 2026" placeholder="22 Desember 2026"></div>
-          </div>
-          <div class="field" style="margin-bottom:0"><label>Keterangan Singkat</label><input data-wd="keterangan" data-wi="0" value="Pengembangan fasilitas ruang ibadah utama dan sarana pendukung jamaah."></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Program Donasi 2</strong>
-            <button type="button" class="danger" data-wddel="1" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Program</label><input data-wd="judul" data-wi="1" value="Pengadaan Kamera"></div>
-            <div class="field"><label>Kategori (tanpa #)</label><input data-wd="kategori" data-wi="1" value="Pengadaan Media"></div>
-          </div>
-          <div class="grid3">
-            <div class="field"><label>Terkumpul (angka Rp)</label><input type="number" min="0" data-wd="terkumpul" data-wi="1" value="650000"></div>
-            <div class="field"><label>Target (angka Rp)</label><input type="number" min="0" data-wd="target" data-wi="1" value="41800000"></div>
-            <div class="field"><label>Tanggal Update</label><input data-wd="update" data-wi="1" value="22 Desember 2026" placeholder="22 Desember 2026"></div>
-          </div>
-          <div class="field" style="margin-bottom:0"><label>Keterangan Singkat</label><input data-wd="keterangan" data-wi="1" value="Pemenuhan Kebutuhan Media dalam mengembangkan dakwah"></div>
-        </div>
-      </div>
+            <div id="web-donasi-list"></div>
             <button type="button" class="secondary" id="web-add-donasi">+ Tambah Program Donasi</button>
           </div>
         </details>
@@ -802,46 +648,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
           <summary>D. Dokumentasi Kegiatan (Foto / Galeri)</summary>
           <div style="margin-top:10px">
             <p class="note" style="margin-top:0">Untuk kolom <strong>Gambar</strong>, isi nama file yang sudah di-upload ke GitHub (contoh: <code>kegiatan-1.jpg</code>) atau paste link URL gambar (<code>https://...</code>).</p>
-            <div id="web-dok-list">
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Dokumentasi 1</strong>
-            <button type="button" class="danger" data-wkdel="0" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kegiatan</label><input data-wk="judul" data-wi="0" value="" placeholder="Contoh: Kajian Rutin Senin"></div>
-            <div class="field"><label>Tanggal</label><input data-wk="tanggal" data-wi="0" value="" placeholder="Contoh: 22 Desember 2026"></div>
-          </div>
-          <div class="field"><label>Nama File Gambar (di GitHub) / Link URL</label><input data-wk="gambar" data-wi="0" value="" placeholder="Contoh: foto1.jpg atau https://..."></div>
-          <div class="field" style="margin-bottom:0"><label>Keterangan</label><input data-wk="keterangan" data-wi="0" value="" placeholder="Keterangan singkat kegiatan..."></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Dokumentasi 2</strong>
-            <button type="button" class="danger" data-wkdel="1" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kegiatan</label><input data-wk="judul" data-wi="1" value="" placeholder="Contoh: Kajian Rutin Senin"></div>
-            <div class="field"><label>Tanggal</label><input data-wk="tanggal" data-wi="1" value="" placeholder="Contoh: 22 Desember 2026"></div>
-          </div>
-          <div class="field"><label>Nama File Gambar (di GitHub) / Link URL</label><input data-wk="gambar" data-wi="1" value="" placeholder="Contoh: foto1.jpg atau https://..."></div>
-          <div class="field" style="margin-bottom:0"><label>Keterangan</label><input data-wk="keterangan" data-wi="1" value="" placeholder="Keterangan singkat kegiatan..."></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Dokumentasi 3</strong>
-            <button type="button" class="danger" data-wkdel="2" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kegiatan</label><input data-wk="judul" data-wi="2" value="" placeholder="Contoh: Kajian Rutin Senin"></div>
-            <div class="field"><label>Tanggal</label><input data-wk="tanggal" data-wi="2" value="" placeholder="Contoh: 22 Desember 2026"></div>
-          </div>
-          <div class="field"><label>Nama File Gambar (di GitHub) / Link URL</label><input data-wk="gambar" data-wi="2" value="" placeholder="Contoh: foto1.jpg atau https://..."></div>
-          <div class="field" style="margin-bottom:0"><label>Keterangan</label><input data-wk="keterangan" data-wi="2" value="" placeholder="Keterangan singkat kegiatan..."></div>
-        </div>
-      </div>
+            <div id="web-dok-list"></div>
             <button type="button" class="secondary" id="web-add-dok">+ Tambah Dokumentasi</button>
           </div>
         </details>
@@ -853,367 +660,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
               <button type="button" class="primary" id="web-sync-live">🔄 Sinkronkan dari Tab Live</button>
               <button type="button" class="secondary" id="web-add-kajian">+ Tambah Kajian Website</button>
             </div>
-            <div id="web-kajian-list">
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #1</strong>
-            <button type="button" class="danger" data-wkjdel="0" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="0" value="Tahsin Al-Qur'an Karim"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="0">
-                <option value="Rutin">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin" selected="">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="0" value="Al-Ustadz Abu Fawwaz حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="0" value="Setiap Senin Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="0" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="0" rows="2">Pembelajaran untuk memperbaiki bacaan Al-Qur'an sesuai kaidah tajwid dan makharijul huruf.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #2</strong>
-            <button type="button" class="danger" data-wkjdel="1" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="1" value="Kelas Tahsin Private"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="1">
-                <option value="Rutin">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin" selected="">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="1" value="Al-Ustadz Adam Ar-Rohily, S.Pd. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="1" value="Setiap Senin Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="1" value="Ruang Kelas TPQ / Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="1" rows="2">Bimbingan privat membaca Al-Qur'an dengan tartil sesuai kaidah tajwid dan makharijul huruf.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #3</strong>
-            <button type="button" class="danger" data-wkjdel="2" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="2" value="Kitab Al Wajiz Fii Fiqhisunnah Wal Kitabil Aziz"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="2">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="2" value="Al-Ustadz M. Thoha Abu Salman, Lc. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="2" value="Setiap Selasa Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="2" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="2" rows="2">Kitab ringkasan fikih Islam yang membahas hukum-hukum ibadah dan muamalah berdasarkan Al-Qur'an dan As-Sunnah.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #4</strong>
-            <button type="button" class="danger" data-wkjdel="3" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="3" value="Kitab Aqidah Thahawiyah"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="3">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="3" value="Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="3" value="Setiap Rabu Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="3" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="3" rows="2">Penjelasan pokok-pokok akidah Ahlus Sunnah wal Jama'ah berdasarkan kitab karya Imam Abu Ja'far Ath-Thahawi.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #5</strong>
-            <button type="button" class="danger" data-wkjdel="4" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="4" value="Kitab Al-Ishbah Fii Bayan Manhaj Salafi Fii Tarbiyah wal Ishlah"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="4">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="4" value="Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="4" value="Setiap Kamis Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="4" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="4" rows="2">Pembahasan tentang manhaj Salaf dalam pendidikan, pembinaan, dan perbaikan umat.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #6</strong>
-            <button type="button" class="danger" data-wkjdel="5" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="5" value="Khutbah dan Shalat Jum'at"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="5">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="5" value="Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="5" value="Jum'at • Waktu Shalat Jum'at"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="5" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="5" rows="2">Pelaksanaan Khutbah dan Shalat Jum'at berjamaah di Masjid Jabal Rahmah.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #7</strong>
-            <button type="button" class="danger" data-wkjdel="6" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="6" value="Kitab Suwar Min Hayati Tabi'in"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="6">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="6" value="Al-Ustadz Ahmad Wahib, M.A. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="6" value="Setiap Jum'at Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="6" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="6" rows="2">Kisah kehidupan para tabi'in yang penuh keteladanan, kesabaran, ketakwaan, dan pelajaran berharga.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #8</strong>
-            <button type="button" class="danger" data-wkjdel="7" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="7" value="Kitab Silsilah A'malul Qulub"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="7">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="7" value="Al-Ustadz Rahmat Nur Hidayat حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="7" value="Setiap Sabtu Pagi • Ba'da Subuh"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="7" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="7" rows="2">Pembahasan amalan-amalan hati seperti ikhlas, tawakal, cinta, takut, dan berharap kepada Allah.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #9</strong>
-            <button type="button" class="danger" data-wkjdel="8" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="8" value="Ahadits Ishlahil Qulub"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="8">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="8" value="Al-Ustadz Abu Fairuz, Lc., M.A. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="8" value="Sabtu Malam (Pekan 1 &amp; 4) • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="8" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="8" rows="2">Kajian hadis-hadis Nabi ﷺ tentang penyucian, perbaikan, dan amalan hati.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #10</strong>
-            <button type="button" class="danger" data-wkjdel="9" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="9" value="Kitab Tafsir Al-Qur'an"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="9">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="9" value="Al-Ustadz Ferry Ansor, B.A. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="9" value="Sabtu Malam (Pekan 2 &amp; 3) • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="9" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="9" rows="2">Penjelasan makna ayat-ayat Al-Qur'an agar dapat dipahami dan diamalkan dalam kehidupan.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #11</strong>
-            <button type="button" class="danger" data-wkjdel="10" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="10" value="Syarah Kitab Al-Kabair"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="10">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="10" value="Al-Ustadz Abu Nida, S.Pd.I. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="10" value="Setiap Ahad Pagi • Ba'da Subuh"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="10" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="10" rows="2">Penjelasan tentang dosa-dosa besar, bahaya dan akibatnya, serta peringatan agar seorang muslim menjauhinya.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #12</strong>
-            <button type="button" class="danger" data-wkjdel="11" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="11" value="Syarah Riyadhush Shalihin"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="11">
-                <option value="Rutin" selected="">Rutin</option>
-                <option value="Tematik">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="11" value="Al-Ustadz Abu Ahmad Supiandi حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="11" value="Setiap Ahad Malam • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="11" value="Ruang Utama Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="11" rows="2">Penjelasan hadis-hadis pilihan tentang keimanan, ibadah, akhlak, dan amalan saleh.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #13</strong>
-            <button type="button" class="danger" data-wkjdel="12" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="12" value="Kajian Islam Anak (KAI)"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="12">
-                <option value="Rutin">Rutin</option>
-                <option value="Tematik" selected="">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="12" value="Al-Ustadz Muhammad Ridwan, S.Li. &amp; Al-Ustadz Zulkifli, S.Pd., Gr. حَفِظَهُمَا الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="12" value="Sesuai Jadwal KAI • Pagi"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="12" value="Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="12" rows="2">Pembinaan adab dan pengenalan ilmu agama untuk anak-anak dengan cara yang menyenangkan.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #14</strong>
-            <button type="button" class="danger" data-wkjdel="13" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="13" value="Kajian Muslimah"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="13">
-                <option value="Rutin">Rutin</option>
-                <option value="Tematik" selected="">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="13" value="Al-Ustadz Mardoni Saputra, Lc. حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="13" value="Sesuai Jadwal • Ba'da Dhuha / Pagi"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="13" value="Ruang Muslimah Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="13" rows="2">Kajian khusus muslimah untuk menambah ilmu agama dan membangun keluarga yang sakinah.</textarea></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Kajian #15</strong>
-            <button type="button" class="danger" data-wkjdel="14" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Judul Kajian</label><input data-wkj="judul" data-wi="14" value="Tabligh Akbar: Untukmu yang Ingin Masuk Surga"></div>
-            <div class="field">
-              <label>Kategori</label>
-              <select data-wkj="kategori" data-wi="14">
-                <option value="Rutin">Rutin</option>
-                <option value="Tematik" selected="">Tematik</option>
-                <option value="Tahsin">Tahsin</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid2">
-            <div class="field"><label>Pemateri</label><input data-wkj="pemateri" data-wi="14" value="Al-Ustadz Farhan Abu Furaihan حَفِظَهُ الله"></div>
-            <div class="field"><label>Waktu</label><input data-wkj="waktu" data-wi="14" value="Sesuai Jadwal Tabligh Akbar • Ba'da Maghrib"></div>
-          </div>
-          <div class="field"><label>Lokasi</label><input data-wkj="lokasi" data-wi="14" value="Ruang Utama &amp; Teras Masjid Jabal Rahmah"></div>
-          <div class="field" style="margin-bottom:0"><label>Deskripsi</label><textarea data-wkj="deskripsi" data-wi="14" rows="2">Kajian tematik spesial terbuka untuk umum, muslimin dan muslimah.</textarea></div>
-        </div>
-      </div>
+            <div id="web-kajian-list"></div>
           </div>
         </details>
 
@@ -1254,131 +701,52 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
               <div class="field"><label>WhatsApp URL</label><input id="web-wa"></div>
             </div>
             <label style="margin-top:6px;display:block;font-size:12px;font-weight:600;color:var(--muted)">Jadwal Sholat (Jam WIB)</label>
-            <div id="web-sholat-list" class="grid3">
-        <div class="field">
-          <label>Subuh</label>
-          <input data-wsholat="0" value="04:42" placeholder="04:42">
-        </div>
-      
-        <div class="field">
-          <label>Dzuhur</label>
-          <input data-wsholat="1" value="12:04" placeholder="04:42">
-        </div>
-      
-        <div class="field">
-          <label>Ashar</label>
-          <input data-wsholat="2" value="15:26" placeholder="04:42">
-        </div>
-      
-        <div class="field">
-          <label>Maghrib</label>
-          <input data-wsholat="3" value="18:06" placeholder="04:42">
-        </div>
-      
-        <div class="field">
-          <label>Isya</label>
-          <input data-wsholat="4" value="19:18" placeholder="04:42">
-        </div>
-      </div>
+            <div id="web-sholat-list" class="grid3"></div>
           </div>
         </details>
 
-        <details open="">
+        <details open>
           <summary>G. Hitung Mundur Otomatis (Jadwal Shalat → Kajian Terdekat)</summary>
           <div style="margin-top:12px">
             <p class="note" style="margin-top:0">Otomatis menghitung mundur menuju <strong>shalat berikutnya</strong> berdasarkan jam di bagian <strong>F. Jadwal Sholat</strong>. Jika seluruh jadwal shalat hari ini sudah terlewat (setelah Isya), hitung mundur akan beralih ke <strong>jadwal kajian terdekat</strong> di bawah ini.</p>
             <div class="checks" style="margin:6px 0 12px;">
-              <label><input type="checkbox" id="web-countdown-enabled" checked=""> Aktifkan widget hitung mundur di website</label>
+              <label><input type="checkbox" id="web-countdown-enabled" checked /> Aktifkan widget hitung mundur di website</label>
             </div>
             <div class="field">
               <label>Judul Kajian Terdekat</label>
-              <input id="web-kajian-next-judul" placeholder="Contoh: Kajian Rutin: Kitab Aqidah Thahawiyah">
+              <input id="web-kajian-next-judul" placeholder="Contoh: Kajian Rutin: Kitab Aqidah Thahawiyah" />
             </div>
             <div class="field">
               <label>Tema / Keterangan Kajian</label>
-              <input id="web-kajian-next-tema" placeholder="Contoh: Bersama Al-Ustadz Rahmat Nur Hidayat">
+              <input id="web-kajian-next-tema" placeholder="Contoh: Bersama Al-Ustadz Rahmat Nur Hidayat" />
             </div>
             <div class="grid2">
               <div class="field">
                 <label>Tanggal Kajian</label>
-                <input type="date" id="web-kajian-next-tanggal">
+                <input type="date" id="web-kajian-next-tanggal" />
               </div>
               <div class="field">
                 <label>Jam Kajian (WIB)</label>
-                <input type="time" id="web-kajian-next-jam">
+                <input type="time" id="web-kajian-next-jam" />
               </div>
             </div>
           </div>
         </details>
 
-        <details open="">
+        <details open>
           <summary>H. Slide Hadits / Reminder Otomatis</summary>
           <div style="margin-top:12px">
             <p class="note" style="margin-top:0">Masukkan <strong>5–10 sepenggal hadits/reminder</strong> beserta sumbernya. Ditampilkan bergantian otomatis di website dengan animasi <em>fade</em> halus dan indikator titik (<em>dots</em>).</p>
             <div class="grid2" style="align-items:end;margin-bottom:10px;">
               <div class="field" style="margin-bottom:0">
                 <label>Durasi ganti otomatis (detik)</label>
-                <input type="number" min="2" max="60" id="web-hadits-durasi">
+                <input type="number" min="2" max="60" id="web-hadits-durasi" />
               </div>
               <div class="checks" style="margin:0 0 8px;">
-                <label><input type="checkbox" id="web-hadits-enabled" checked=""> Aktifkan slide hadits</label>
+                <label><input type="checkbox" id="web-hadits-enabled" checked /> Aktifkan slide hadits</label>
               </div>
             </div>
-            <div id="web-hadits-list">
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Hadits / Reminder 1</strong>
-            <button type="button" class="danger" data-whdel="0" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="0" rows="2">Sebaik-baik kalian adalah yang belajar Al-Qur’an dan mengajarkannya.</textarea></div>
-          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="0" value="HR. Al-Bukhari" placeholder="Contoh: HR. Al-Bukhari"></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Hadits / Reminder 2</strong>
-            <button type="button" class="danger" data-whdel="1" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="1" rows="2">Barang siapa yang menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.</textarea></div>
-          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="1" value="HR. Muslim" placeholder="Contoh: HR. Al-Bukhari"></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Hadits / Reminder 3</strong>
-            <button type="button" class="danger" data-whdel="2" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="2" rows="2">Barang siapa yang Allah kehendaki kebaikan padanya, niscaya Allah akan memahamkannya dalam perkara agama.</textarea></div>
-          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="2" value="HR. Al-Bukhari &amp; Muslim" placeholder="Contoh: HR. Al-Bukhari"></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Hadits / Reminder 4</strong>
-            <button type="button" class="danger" data-whdel="3" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="3" rows="2">Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Allah melihat kepada hati dan amalan kalian.</textarea></div>
-          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="3" value="HR. Muslim" placeholder="Contoh: HR. Al-Bukhari"></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Hadits / Reminder 5</strong>
-            <button type="button" class="danger" data-whdel="4" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="4" rows="2">Sedekah tidaklah mengurangi harta sedikit pun.</textarea></div>
-          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="4" value="HR. Muslim" placeholder="Contoh: HR. Al-Bukhari"></div>
-        </div>
-      
-        <div class="card-item">
-          <div class="session-top">
-            <strong>Hadits / Reminder 6</strong>
-            <button type="button" class="danger" data-whdel="5" style="padding:5px 10px;font-size:12px;">Hapus</button>
-          </div>
-          <div class="field"><label>Teks Hadits / Reminder</label><textarea data-wh="teks" data-wi="5" rows="2">Senyummu di hadapan saudaramu adalah sedekah.</textarea></div>
-          <div class="field" style="margin-bottom:0"><label>Sumber</label><input data-wh="sumber" data-wi="5" value="HR. At-Tirmidzi" placeholder="Contoh: HR. Al-Bukhari"></div>
-        </div>
-      </div>
+            <div id="web-hadits-list"></div>
             <button type="button" class="secondary" id="web-add-hadits">+ Tambah Hadits / Reminder</button>
           </div>
         </details>
@@ -1399,14 +767,14 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
             <button class="secondary" type="button" id="web-download-html">Unduh index.html</button>
           </div>
         </div>
-        <textarea id="web-code-out" class="code-area" rows="26" readonly=""></textarea>
+        <textarea id="web-code-out" class="code-area" rows="26" readonly></textarea>
         <p class="note">Kamu bisa langsung klik <strong>Unduh index.html</strong> untuk di-upload ke GitHub, atau klik <strong>Salin Full index.html</strong> lalu timpa seluruh isi file di editor.</p>
       </div>
     </div>
   </section>
 </main>
 
-<div id="toast" class="toast">Perubahan jadwal disimpan!</div>
+<div id="toast" class="toast">Tersalin!</div>
 
 <script>
   /* ==================== GLOBAL UTILS & TABS ==================== */
@@ -1502,7 +870,6 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
     }
     function renderSessions() {
       const d = data.days[active];
-      $("flyer-sessionCount").textContent = `${d.sessions.length} kajian terdaftar pada hari ${d.name}.`;
       $("flyer-dayTitle").value = d.title || "";
       $("flyer-opening").value = d.opening || "";
       $("flyer-sessions").innerHTML = d.sessions.map((s, i) => `
@@ -1603,7 +970,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
       return { ...defSet };
     })();
 
-    const ids = ["labelJudul", "jenisAcara", "judul", "ustadz", "hari", "waktu", "linkYT", "linkFB", "lokasi", "sosmed", "donasi", "hadits", "doa", "hashtags", "tglMasehi", "tglHijri"];
+    const ids = ["labelJudul", "jenisAcara", "judul", "ustadz", "hari", "waktu", "linkYT", "linkFB", "lokasi", "sosmed", "donasi", "hadits", "doa", "hashtags"];
     const DAY_ORDER = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Ahad", "KAI", "Muslimah", "Tabligh Akbar", "Lainnya"];
     let activeDay = "Senin";
     let activeIdx = 0;
@@ -1653,7 +1020,6 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
       };
 
       const list = groups[activeDay] || [];
-      $("live-sessionCount").textContent = `${list.length} jadwal live terdaftar pada hari ${activeDay}. Klik salah satu untuk mengedit, atau tambah jadwal baru.`;
       if (!list.some(x => x.idx === activeIdx) && list.length > 0) {
         activeIdx = list[0].idx;
       }
@@ -1694,8 +1060,6 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
       $("live-hashtags").value = it.tags || "";
       $("live-hadits").value = it.hadits || "";
       $("live-doa").value = it.doa || "";
-      $("live-tglMasehi").value = it.tglMasehi || "";
-      $("live-tglHijri").value = it.tglHijri || "";
       gen();
     }
 
@@ -1709,9 +1073,7 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
         jenis: $("live-jenisAcara").value.trim() || "LIVE KAJIAN RUTIN",
         tags: $("live-hashtags").value.trim(),
         hadits: $("live-hadits").value.trim(),
-        doa: $("live-doa").value.trim(),
-        tglMasehi: $("live-tglMasehi").value.trim(),
-        tglHijri: $("live-tglHijri").value.trim()
+        doa: $("live-doa").value.trim()
       };
     }
 
@@ -1729,72 +1091,6 @@ Panitia Pengadaan Karpet Tahap 1 Masjid Jabal Rahmah Bengkong Nusantara Batam</d
       const hdt = $("live-hadits").value.trim();
       const doa = $("live-doa").value.trim();
       const tag = $("live-hashtags").value.trim();
-      const tglM = $("live-tglMasehi").value.trim();
-      const tglH = $("live-tglHijri").value.trim();
-
-      $("live-outKhutbah").value = `﷽
-
-📢 INFO KHATIB JUMAT Masjid Jabal Rahmah
-InsyaAllah Shalat Jumat akan dilaksanakan bersama:
-
-🎙️ ${ust}
-Sebagai khatib Jumat
-🗓️ ${tglM}
-📆 ${tglH}
-📍 Masjid Jabal Rahmah
-Bengkong Nusantara, Batam
-
-Rasulullah ﷺ bersabda:
-${hdt}
-
-✨ Amalan Hari Jumat:
-* Mandi Jumat * Memakai pakaian terbaik
-* Memperbanyak shalawat * Membaca Surah Al-Kahfi
-* Datang lebih awal ke masjid * Menyimak khutbah dengan baik
-* Memperbanyak doa
-🆓 Terbuka untuk umum
-♻️ Silakan ajak keluarga dan kerabat
-جزاكم الله خيرًا وبارك الله فيكم`;
-
-      $("live-outMuslimah").value = `﷽
-📖 Kajian Rutin Muslimah
-Masjid Jabal Rahmah
-
-Dengan mengharap ridha Allah ﷻ, kami mengundang kaum muslimin untuk menghadiri kajian rutin:
-
-🔹 ${hri} ${wkt}
-🎙️ ${ust}
-📍 Masjid Jabal Rahmah
-Bengkong Nusantara, Batam
-
-📡 Live Streaming:
-▶️ YouTube : MJR Mengaji
-▶️ Facebook : Masjid Jabal Rahmah
-▶️ Instagram : @mjr_mengaji
-▶️ TikTok : @mjr_mengaji
-
-🆓 Gratis & terbuka untuk umum
-♻️ Silakan ajak keluarga, saudara, dan teman
-
-${hdt}
-Semoga Allah ﷻ mudahkan langkah kita menuju majelis ilmu.`;
-
-      $("live-outAnak").value = `Assalamu’alaikum warahmatullahi wabarakatuh,
-ummu wa abu, mari ajak putra-putrinya menghadiri kajian anak agar mereka tumbuh dengan mengenal Allah, mencintai Rasulullah ﷺ, serta berakhlak mulia sesuai tuntunan Islam.
-
-📚 Kajian Islam Anak
-🎙️ Bersama: ${ust}
-⏰ ${wkt}
-📍 Masjid Jabal Rahmah
-Kavling Bengkong Nusantara-Batam
-
-Rasulullah ﷺ bersabda:
-${hdt}
-
-Mari manfaatkan masa kecil mereka dengan ilmu yang bermanfaat dan lingkungan yang shalih. Semoga menjadi sebab lahirnya generasi penghafal Al-Qur'an dan pembela agama Allah.
-
-✨ Gratis dan terbuka untuk umum.
-📌 Jangan lupa save dan bagikan poster ini kepada keluarga serta sahabat lainnya`;
 
       $("live-outJudul").value = ust ? `${jdl} Bersama: ${ust}` : jdl;
       $("live-outCaption").value = `📖 LIVE KAJIAN ISLAM\n${jdl}\n\n🎙️ Bersama:\n${ust}\n\n🗓️ ${hri}\n⏰ ${wkt}\n📍 ${lok}\n\n📡 Saksikan LIVE melalui:\n${sos}\n\n💝 Dukung pembangunan Masjid Jabal Rahmah:\n${don}\n\n📚 ${hdt}\n\n🤲 ${doa}\n\n${tag}`;
@@ -1829,7 +1125,7 @@ Mari manfaatkan masa kecil mereka dengan ilmu yang bermanfaat dan lingkungan yan
       activeIdx = jadwal.length - 1;
       localStorage.setItem(KEY_J, JSON.stringify(jadwal));
       renderDayNav(activeIdx);
-      showToast(`Jadwal baru ditambahkan ke ${activeDay}!`);
+      showToast("Jadwal baru ditambahkan!");
     };
     $("live-btnDelete").onclick = () => {
       if (jadwal.length <= 1) return showToast("Minimal harus ada 1 jadwal!");
@@ -3073,6 +2369,5 @@ ${configBlock}
     updateCode();
   })();
 </script>
-
-
-</body></html>
+</body>
+</html>
