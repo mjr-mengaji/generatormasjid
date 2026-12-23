@@ -26,6 +26,37 @@
     * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; }
 
+    /* LOCK SCREEN KEAMANAN */
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; transition: opacity 0.25s ease;
+    }
+    .lock-screen.hidden { opacity: 0; pointer-events: none; }
+    .lock-card {
+      width: 100%; max-width: 360px; background: #fff;
+      border-radius: 20px; padding: 28px 24px; text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lock-card .lock-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--brand-soft); color: var(--brand);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin: 0 auto 14px;
+    }
+    .lock-card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: #0f172a; }
+    .lock-card p { margin: 0 0 18px; font-size: 12px; color: var(--muted); }
+    .lock-card input {
+      text-align: center; font-size: 18px; letter-spacing: 6px;
+      font-weight: 800; padding: 12px; margin-bottom: 10px;
+    }
+    .lock-error {
+      color: var(--danger); font-size: 12px; font-weight: 600;
+      min-height: 18px; margin-bottom: 10px;
+    }
+
     /* SIDEBAR DESKTOP */
     .sidebar {
       width: var(--sidebar-w);
@@ -43,7 +74,7 @@
       width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #10b981, #047857);
       color: #fff; font-weight: 800; font-size: 13px;
-      display: flex; align-items: center; justify-content: center; shrink: 0;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand h1 { margin: 0; font-size: 14px; font-weight: 800; color: #fff; line-height: 1.2; }
     .brand p { margin: 2px 0 0; font-size: 11px; color: #94a3b8; }
@@ -180,6 +211,18 @@
 </head>
 <body>
 
+  <!-- LAYAR KUNCI KEAMANAN -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2>Akses Media Center</h2>
+      <p>Masukkan kode keamanan untuk membuka dashboard MJR</p>
+      <input type="password" id="lock-input" placeholder="••••" autocomplete="off" />
+      <div id="lock-error" class="lock-error"></div>
+      <button type="button" class="primary" id="lock-btn" style="width:100%;padding:11px">Buka Dashboard</button>
+    </div>
+  </div>
+
   <!-- SIDEBAR DESKTOP -->
   <aside class="sidebar">
     <div class="brand">
@@ -198,6 +241,7 @@
     <div class="sidebar-foot">
       <div>● Auto-save di browser aktif</div>
       <a href="https://masjidjabalrahmah.vercel.app/" target="_blank">Buka Website ↗</a>
+      <button type="button" id="btn-logout-lock" class="danger sm" style="width:100%;margin-top:8px">🔒 Kunci Dashboard</button>
     </div>
   </aside>
 
@@ -489,7 +533,7 @@
             <button class="primary" type="button" id="web-save">💾 Simpan ke Browser</button>
             <button class="danger" type="button" id="web-reset">↺ Reset ke Data Default Terbaru</button>
           </div>
-          <p class="note" id="web-status">Semua perubahan otomatis membentuk file <code>index.html</code> utuh di kanan.</p>
+          <p class="note" id="web-status">Semua perubahan otomatis membentuk kode <code>SITE_CONFIG</code> di kanan.</p>
         </div>
 
         <div class="panel preview-sticky">
@@ -855,6 +899,47 @@
       $("web-save").onclick = () => { localStorage.setItem(KEY, JSON.stringify(cfg)); showToast("Konfigurasi Website disimpan!"); };
       $("web-reset").onclick = () => { if (confirm("Reset ke data default terbaru?")) { localStorage.removeItem(KEY); cfg = JSON.parse(JSON.stringify(defaultConfig)); push(); renderDonasi(); updateCode(); showToast("Di-reset ke terbaru!"); } };
       push(); renderDonasi(); updateCode();
+    })();
+
+    /* ==================== KODE KEAMANAN / LOCK SCREEN ==================== */
+    (function initLock() {
+      const ACCESS_CODE = "2026"; // <-- Ganti kode keamanan di sini
+      const SESSION_KEY = "mjr_unlocked_v1";
+
+      const screen = $("lock-screen");
+      const input = $("lock-input");
+      const btn = $("lock-btn");
+      const err = $("lock-error");
+      const btnLock = $("btn-logout-lock");
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        screen.classList.add("hidden");
+      } else {
+        setTimeout(() => input.focus(), 150);
+      }
+
+      function unlock() {
+        if (input.value.trim() === ACCESS_CODE) {
+          sessionStorage.setItem(SESSION_KEY, "1");
+          screen.classList.add("hidden");
+          err.textContent = "";
+          input.value = "";
+          showToast("Akses diterima!");
+        } else {
+          err.textContent = "Kode keamanan salah. Coba lagi.";
+          input.select();
+        }
+      }
+
+      btn.onclick = unlock;
+      input.addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+      if (btnLock) {
+        btnLock.onclick = () => {
+          sessionStorage.removeItem(SESSION_KEY);
+          screen.classList.remove("hidden");
+          input.focus();
+        };
+      }
     })();
   </script>
 </body>
