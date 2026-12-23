@@ -901,10 +901,12 @@
       push(); renderDonasi(); updateCode();
     })();
 
-    /* ==================== KODE KEAMANAN / LOCK SCREEN ==================== */
+    /* ==================== KODE KEAMANAN / LOCK SCREEN + ALERT EMAIL ==================== */
     (function initLock() {
       const ACCESS_CODE = "2026"; // <-- Ganti kode keamanan di sini
+      const ALERT_ENDPOINT = "https://formspree.io/f/mqpbgydp";
       const SESSION_KEY = "mjr_unlocked_v1";
+      const FAIL_KEY = "mjr_fail_count_v1";
 
       const screen = $("lock-screen");
       const input = $("lock-input");
@@ -912,22 +914,53 @@
       const err = $("lock-error");
       const btnLock = $("btn-logout-lock");
 
+      let failCount = Number(sessionStorage.getItem(FAIL_KEY) || 0);
+
       if (sessionStorage.getItem(SESSION_KEY) === "1") {
         screen.classList.add("hidden");
       } else {
         setTimeout(() => input.focus(), 150);
       }
 
+      async function sendSecurityAlert() {
+        try {
+          await fetch(ALERT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              subject: "⚠️ Peringatan Keamanan: 3x Salah Kode Dashboard MJR",
+              waktu: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+              pesan: "Ada percobaan login gagal sebanyak 3 kali pada MJR Media Center.",
+              perangkat: navigator.userAgent
+            })
+          });
+        } catch (e) {
+          console.error("Gagal kirim alert email:", e);
+        }
+      }
+
       function unlock() {
         if (input.value.trim() === ACCESS_CODE) {
           sessionStorage.setItem(SESSION_KEY, "1");
+          sessionStorage.removeItem(FAIL_KEY);
+          failCount = 0;
           screen.classList.add("hidden");
           err.textContent = "";
           input.value = "";
           showToast("Akses diterima!");
         } else {
-          err.textContent = "Kode keamanan salah. Coba lagi.";
-          input.select();
+          failCount++;
+          sessionStorage.setItem(FAIL_KEY, String(failCount));
+          input.value = "";
+          if (failCount >= 3) {
+            err.textContent = "Salah 3x! Peringatan keamanan telah dikirim ke admin.";
+            sendSecurityAlert();
+            failCount = 0;
+            sessionStorage.removeItem(FAIL_KEY);
+          } else {
+            err.textContent = `Kode salah (${failCount}/3). Coba lagi.`;
+          }
+          input.focus();
         }
       }
 
